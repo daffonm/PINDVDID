@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "innovative-branding",
+      "description": "An abstract design representing creativity.",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageHint": "abstract design"
+    },
+    {
+      "id": "market-positioning",
+      "description": "A scene representing a tech startup environment.",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "tech startup"
+    },
+    {
+      "id": "scaling-strategies",
+      "description": "A graph or chart showing business growth.",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageHint": "business growth"
+    }
+  ]
 }
