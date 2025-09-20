@@ -17,10 +17,9 @@ export default function AuthenticationPage() {
       <div className="relative flex items-center justify-center py-12">
         <Link
           href="/"
-          className="absolute top-8 left-8 flex items-center text-sm font-medium text-muted-foreground hover:text-foreground"
+          className="absolute top-8 left-8 text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Home
+          <ArrowLeft className="h-6 w-6" />
         </Link>
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
