@@ -1,14 +1,26 @@
 "use client";
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { cn } from '@/lib/utils';
 
 interface SignUpStep4Props {
     onContinue: () => void;
 }
 
+const interests = ['Food', 'Photography', 'Technology', 'Travel', 'Art', 'Gaming'];
+
 export function SignUpStep4({ onContinue }: SignUpStep4Props) {
+  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+
+  const toggleInterest = (interest: string) => {
+    setSelectedInterests((prev) =>
+      prev.includes(interest)
+        ? prev.filter((i) => i !== interest)
+        : [...prev, interest]
+    );
+  };
+
   return (
     <>
       <div className="grid gap-2 text-center">
@@ -17,22 +29,17 @@ export function SignUpStep4({ onContinue }: SignUpStep4Props) {
           Select your interests to personalize your experience.
         </p>
       </div>
-      <RadioGroup defaultValue="food" className="grid gap-4 mt-4">
-        <Label
-          htmlFor="food"
-          className="flex items-center space-x-2 border rounded-md p-3 cursor-pointer has-[:checked]:bg-accent"
-        >
-          <RadioGroupItem value="food" id="food" />
-          <span>Food</span>
-        </Label>
-        <Label
-          htmlFor="photography"
-          className="flex items-center space-x-2 border rounded-md p-3 cursor-pointer has-[:checked]:bg-accent"
-        >
-          <RadioGroupItem value="photography" id="photography" />
-          <span>Photography</span>
-        </Label>
-      </RadioGroup>
+      <div className="flex flex-wrap justify-center gap-2 mt-4">
+        {interests.map((interest) => (
+          <Button
+            key={interest}
+            variant={selectedInterests.includes(interest) ? 'default' : 'outline'}
+            onClick={() => toggleInterest(interest)}
+          >
+            {interest}
+          </Button>
+        ))}
+      </div>
       <Button type="button" className="w-full mt-6" onClick={onContinue}>
         Continue
       </Button>
