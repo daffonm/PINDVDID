@@ -13,6 +13,7 @@ import { SignUpStep3 } from '@/components/auth/sign-up-step-3';
 import { SignUpStep4 } from '@/components/auth/sign-up-step-4';
 import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -67,18 +68,36 @@ export default function AuthenticationPage() {
   const renderSignUpStep = () => {
     switch (signUpStep) {
       case 1:
-        return <SignUpStep1 onContinue={() => handleAnimation(2)} />;
+        return <SignUpStep1 />;
       case 2:
-        return <SignUpStep2 onContinue={() => handleAnimation(3)} />;
+        return <SignUpStep2 />;
       case 3:
-        return <SignUpStep3 onContinue={() => handleAnimation(4)} />;
+        return <SignUpStep3 />;
       case 4:
-        return <SignUpStep4 onContinue={() => handleAnimation(5)} />;
+        return <SignUpStep4 />;
       case 5:
-        return <SignUpStep5 onFinish={handleFinishSignUp} />;
+        return <SignUpStep5 />;
       default:
         return null;
     }
+  }
+
+  const renderActionButton = () => {
+    if (signUpStep < 5) {
+      return (
+        <Button type="button" className="w-full" onClick={() => handleAnimation(signUpStep + 1)}>
+          Continue
+        </Button>
+      );
+    }
+    if (signUpStep === 5) {
+      return (
+        <Button type="button" className="w-full" onClick={handleFinishSignUp}>
+          Finish
+        </Button>
+      );
+    }
+    return null;
   }
 
   return (
@@ -105,10 +124,11 @@ export default function AuthenticationPage() {
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
               
-              <div className="flex-grow">
+              <div className="flex-grow flex flex-col justify-between">
                 <div className={cn("transition-all duration-300", animationClass)}>
                   {renderSignUpStep()}
                 </div>
+                <div>{renderActionButton()}</div>
               </div>
 
               <div className="mt-4 text-center text-sm">

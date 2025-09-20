@@ -1,14 +1,9 @@
 "use client";
 
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-interface SignUpStep2Props {
-    onContinue: () => void;
-}
-
-export function SignUpStep2({ onContinue }: SignUpStep2Props) {
+export function SignUpStep2() {
   return (
     <>
       <div className="grid gap-2 text-center">
@@ -26,9 +21,6 @@ export function SignUpStep2({ onContinue }: SignUpStep2Props) {
           <Label htmlFor="confirm-password">Confirm Password</Label>
           <Input id="confirm-password" type="password" required />
         </div>
-        <Button type="button" className="w-full" onClick={onContinue}>
-          Continue
-        </Button>
       </div>
     </>
   );

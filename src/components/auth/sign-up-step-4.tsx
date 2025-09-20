@@ -4,13 +4,9 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-interface SignUpStep4Props {
-    onContinue: () => void;
-}
-
 const interests = ['Food', 'Photography', 'Technology', 'Travel', 'Art', 'Gaming'];
 
-export function SignUpStep4({ onContinue }: SignUpStep4Props) {
+export function SignUpStep4() {
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
 
   const toggleInterest = (interest: string) => {
@@ -40,9 +36,6 @@ export function SignUpStep4({ onContinue }: SignUpStep4Props) {
           </Button>
         ))}
       </div>
-      <Button type="button" className="w-full mt-6" onClick={onContinue}>
-        Continue
-      </Button>
     </>
   );
 }

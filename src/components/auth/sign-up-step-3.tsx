@@ -1,14 +1,9 @@
 "use client";
 
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-interface SignUpStep3Props {
-    onContinue: () => void;
-}
-
-export function SignUpStep3({ onContinue }: SignUpStep3Props) {
+export function SignUpStep3() {
   return (
     <>
       <div className="grid gap-2 text-center">
@@ -30,9 +25,6 @@ export function SignUpStep3({ onContinue }: SignUpStep3Props) {
           <Label htmlFor="phone">Phone Number</Label>
           <Input id="phone" placeholder="Your phone number" required />
         </div>
-        <Button type="button" className="w-full" onClick={onContinue}>
-          Continue
-        </Button>
       </div>
     </>
   );
