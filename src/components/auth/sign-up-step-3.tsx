@@ -26,6 +26,10 @@ export function SignUpStep3({ onContinue }: SignUpStep3Props) {
           <Label htmlFor="name">Name</Label>
           <Input id="name" placeholder="Your full name" required />
         </div>
+        <div className="grid gap-2">
+          <Label htmlFor="phone">Phone Number</Label>
+          <Input id="phone" placeholder="Your phone number" required />
+        </div>
         <Button type="button" className="w-full" onClick={onContinue}>
           Continue
         </Button>
