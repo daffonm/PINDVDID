@@ -12,10 +12,20 @@ import { ArrowLeft } from 'lucide-react';
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
+  const [signUpStep, setSignUpStep] = useState(1);
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
   const authUiImage = getImage('auth-ui-screenshot');
+
+  const handleSignUpClick = () => {
+    setIsSignUp(true);
+    setSignUpStep(1);
+  };
+
+  const handleSignInClick = () => {
+    setIsSignUp(false);
+  };
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
@@ -82,36 +92,48 @@ export default function AuthenticationPage() {
               </div>
               <div className="mt-4 text-center text-sm">
                 Need an PINDVD Account?{' '}
-                <button onClick={() => setIsSignUp(true)} className="underline">
+                <button onClick={handleSignUpClick} className="underline">
                   Create an account
                 </button>
               </div>
             </>
           ) : (
             <>
-              <div className="grid gap-2 text-center">
-                <h1 className="text-3xl font-bold">Create an account</h1>
-                 <p className="text-balance text-muted-foreground">
-                    Enter your email below to create your account
-                </p>
+              <div className="flex justify-center items-center space-x-2 mb-8">
+                  <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                  <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                  <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
-              <div className="grid gap-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="m@example.com"
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full">
-                  Continue
-                </Button>
-              </div>
+
+              {signUpStep === 1 && (
+                <>
+                  <div className="grid gap-2 text-center">
+                    <h1 className="text-3xl font-bold">Create an account</h1>
+                    <p className="text-balance text-muted-foreground">
+                        Enter your email below to create your account
+                    </p>
+                  </div>
+                  <div className="grid gap-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="m@example.com"
+                        required
+                      />
+                    </div>
+                    <Button type="submit" className="w-full" onClick={() => setSignUpStep(2)}>
+                      Continue
+                    </Button>
+                  </div>
+                </>
+              )}
+               {/* Add step 2 and 3 components here later */}
+
               <div className="mt-4 text-center text-sm">
                 Already have an account?{' '}
-                <button onClick={() => setIsSignUp(false)} className="underline">
+                <button onClick={handleSignInClick} className="underline">
                   Sign In
                 </button>
               </div>
