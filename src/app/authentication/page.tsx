@@ -44,6 +44,7 @@ export default function AuthenticationPage() {
         handleAnimation(signUpStep - 1);
       } else {
         setIsSignUp(false);
+        setAnimationClass('animate-in fade-in');
       }
     } else {
       router.push('/');
@@ -53,7 +54,7 @@ export default function AuthenticationPage() {
   const handleSignUpClick = () => {
     setIsSignUp(true);
     setSignUpStep(1);
-    setAnimationClass(''); // No animation for the first step
+    setAnimationClass('animate-in fade-in');
   };
 
   const handleSignInClick = () => {
@@ -115,8 +116,8 @@ export default function AuthenticationPage() {
               <SignInForm onSignUpClick={handleSignUpClick} />
             </div>
           ) : (
-            <div className="flex flex-col justify-center h-[450px]">
-              <div className="flex justify-center items-center space-x-2 mb-8">
+            <div className="flex flex-col justify-center h-[550px]">
+              <div className="flex justify-center items-center space-x-2">
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
@@ -130,14 +131,14 @@ export default function AuthenticationPage() {
                 </div>
               </div>
 
-              <div>{renderActionButton()}</div>
-
-
-              <div className="mt-4 text-center text-sm">
-                Already have an account?{' '}
-                <button onClick={handleSignInClick} className="underline">
-                  Sign In
-                </button>
+              <div className="mt-auto">
+                {renderActionButton()}
+                <div className="mt-4 text-center text-sm">
+                  Already have an account?{' '}
+                  <button onClick={handleSignInClick} className="underline">
+                    Sign In
+                  </button>
+                </div>
               </div>
             </div>
           )}

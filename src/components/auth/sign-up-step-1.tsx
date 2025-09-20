@@ -12,7 +12,7 @@ export function SignUpStep1() {
           Enter your email below to create your account
         </p>
       </div>
-      <div className="grid gap-4">
+      <div className="grid gap-4 mt-8">
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>
           <Input

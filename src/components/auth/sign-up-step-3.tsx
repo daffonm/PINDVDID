@@ -12,7 +12,7 @@ export function SignUpStep3() {
           Help us create your personalized experience
         </p>
       </div>
-      <div className="grid gap-4">
+      <div className="grid gap-4 mt-8">
         <div className="grid gap-2">
           <Label htmlFor="username">Username</Label>
           <Input id="username" placeholder="Your unique username" required />

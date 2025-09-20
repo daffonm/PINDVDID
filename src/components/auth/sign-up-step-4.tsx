@@ -25,7 +25,7 @@ export function SignUpStep4() {
           Select your interests to personalize your experience.
         </p>
       </div>
-      <div className="flex flex-wrap justify-center gap-2 mt-4">
+      <div className="flex flex-wrap justify-center gap-2 mt-8">
         {interests.map((interest) => (
           <Button
             key={interest}
