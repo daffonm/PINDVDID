@@ -45,8 +45,7 @@ export default function AuthenticationPage() {
   };
 
   const handleFinishSignUp = () => {
-    setIsSignUp(false);
-    setSignUpStep(1); 
+    router.push('/pricing');
   };
   
   const renderSignUpStep = () => {
