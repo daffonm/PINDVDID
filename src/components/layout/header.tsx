@@ -2,10 +2,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 const navItems = [
-  { name: 'Explore', href: '/explore' },
-  { name: 'Service', href: '/service' },
-  { name: 'Pricing', href: '/pricing' },
-  { name: 'FAQ', href: '/faq' },
+  { name: 'Services', href: '/services' },
+  { name: 'Work', href: '/work' },
+  { name: 'Method', href: '/method' },
+  { name: 'About', href: '/about' },
+  { name: 'Learn', href: '/learn' },
+  { name: 'Clients', href: '/clients' },
+  { name: 'Press', href: '/press' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -15,7 +18,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center space-x-8">
           <Link href="/" className="text-2xl font-bold text-primary">
-            PINDVD
+            RallyPoint
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-6">
@@ -31,14 +34,6 @@ export function Header() {
               ))}
             </ul>
           </nav>
-        </div>
-        <div className="flex items-center space-x-4">
-          <Button variant="ghost" asChild>
-            <Link href="/login">Log In</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/signup">Sign Up</Link>
-          </Button>
         </div>
       </div>
     </header>

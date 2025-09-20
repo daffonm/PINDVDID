@@ -5,9 +5,9 @@ import { Footer } from '@/components/layout/footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PINDVD | Global Branding Agency',
+  title: 'RallyPoint | Global Branding Agency',
   description:
-    'PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space.',
+    'RallyPoint is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space.',
 };
 
 export default function RootLayout({

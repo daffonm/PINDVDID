@@ -8,7 +8,7 @@ export function Hero() {
           <span className="text-accent">*</span> Ideas worth rallying around
         </h1>
         <p className="mx-auto mt-6 max-w-2xl font-body text-lg text-muted-foreground md:text-xl">
-          Motto® is the leading global branding agency for positioning,
+          PINDVD® is the leading global branding agency for positioning,
           scaling, and reinventing companies in the tech and innovation space.
         </p>
       </div>
