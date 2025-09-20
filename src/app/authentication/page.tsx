@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
@@ -13,20 +12,35 @@ import { SignUpStep2 } from '@/components/auth/sign-up-step-2';
 import { SignUpStep3 } from '@/components/auth/sign-up-step-3';
 import { SignUpStep4 } from '@/components/auth/sign-up-step-4';
 import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
+import { cn } from '@/lib/utils';
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [signUpStep, setSignUpStep] = useState(1);
+  const [animationClass, setAnimationClass] = useState('animate-in fade-in');
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const router = useRouter();
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
   const authUiImage = getImage('auth-ui-screenshot');
 
+  const handleAnimation = (newStep: number) => {
+    const currentDirection = newStep > signUpStep ? 'next' : 'prev';
+    setDirection(currentDirection);
+
+    setAnimationClass(currentDirection === 'next' ? 'animate-out fade-out-to-left' : 'animate-out fade-out-to-right');
+
+    setTimeout(() => {
+      setSignUpStep(newStep);
+      setAnimationClass(currentDirection === 'next' ? 'animate-in fade-in-from-right' : 'animate-in fade-in-from-left');
+    }, 300);
+  };
+
   const handleBackClick = () => {
     if (isSignUp) {
       if (signUpStep > 1) {
-        setSignUpStep(signUpStep - 1);
+        handleAnimation(signUpStep - 1);
       } else {
         setIsSignUp(false);
       }
@@ -37,7 +51,7 @@ export default function AuthenticationPage() {
   
   const handleSignUpClick = () => {
     setIsSignUp(true);
-    setSignUpStep(1);
+    handleAnimation(1);
   };
 
   const handleSignInClick = () => {
@@ -51,13 +65,13 @@ export default function AuthenticationPage() {
   const renderSignUpStep = () => {
     switch (signUpStep) {
       case 1:
-        return <SignUpStep1 onContinue={() => setSignUpStep(2)} />;
+        return <SignUpStep1 onContinue={() => handleAnimation(2)} />;
       case 2:
-        return <SignUpStep2 onContinue={() => setSignUpStep(3)} />;
+        return <SignUpStep2 onContinue={() => handleAnimation(3)} />;
       case 3:
-        return <SignUpStep3 onContinue={() => setSignUpStep(4)} />;
+        return <SignUpStep3 onContinue={() => handleAnimation(4)} />;
       case 4:
-        return <SignUpStep4 onContinue={() => setSignUpStep(5)} />;
+        return <SignUpStep4 onContinue={() => handleAnimation(5)} />;
       case 5:
         return <SignUpStep5 onFinish={handleFinishSignUp} />;
       default:
@@ -87,7 +101,9 @@ export default function AuthenticationPage() {
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
               
-              {renderSignUpStep()}
+              <div className={cn("transition-all duration-300", animationClass)}>
+                {renderSignUpStep()}
+              </div>
 
               <div className="mt-4 text-center text-sm">
                 Already have an account?{' '}

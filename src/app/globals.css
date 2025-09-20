@@ -85,3 +85,60 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes fade-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-out-to-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes fade-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-out-to-right {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+.animate-in.fade-in-from-right {
+  animation: fade-in-from-right 0.3s ease-out;
+}
+.animate-out.fade-out-to-left {
+  animation: fade-out-to-left 0.3s ease-in;
+}
+.animate-in.fade-in-from-left {
+  animation: fade-in-from-left 0.3s ease-out;
+}
+.animate-out.fade-out-to-right {
+  animation: fade-out-to-right 0.3s ease-in;
+}
