@@ -23,6 +23,18 @@
       "description": "Profile picture of sinta",
       "imageUrl": "https://picsum.photos/seed/user4/200/200",
       "imageHint": "woman technology"
+    },
+    {
+      "id": "auth-image",
+      "description": "Woman smiling at a laptop",
+      "imageUrl": "https://picsum.photos/seed/auth-woman/600/400",
+      "imageHint": "woman laptop"
+    },
+    {
+      "id": "auth-ui-screenshot",
+      "description": "Screenshot of a user interface",
+      "imageUrl": "https://picsum.photos/seed/auth-ui/600/400",
+      "imageHint": "ui design"
     }
   ]
 }

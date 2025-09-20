@@ -33,8 +33,12 @@ export function Header() {
           </nav>
         </div>
         <div className="flex items-center space-x-4">
-          <Button variant="ghost">Log In</Button>
-          <Button>Sign Up</Button>
+          <Link href="/authentication">
+            <Button variant="ghost">Log In</Button>
+          </Link>
+          <Link href="/authentication">
+            <Button>Sign Up</Button>
+          </Link>
         </div>
       </div>
     </header>
