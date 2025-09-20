@@ -16,7 +16,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
       <div className="grid gap-2 text-center">
         <h1 className="text-3xl font-bold">Sign into your account</h1>
       </div>
-      <div className="grid gap-4">
+      <div className="grid gap-4 mt-8">
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>
           <Input
