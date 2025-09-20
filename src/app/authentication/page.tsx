@@ -51,11 +51,13 @@ export default function AuthenticationPage() {
   
   const handleSignUpClick = () => {
     setIsSignUp(true);
-    handleAnimation(1);
+    setSignUpStep(1);
+    setAnimationClass(''); // No animation for the first step
   };
 
   const handleSignInClick = () => {
     setIsSignUp(false);
+    setAnimationClass('animate-in fade-in');
   };
 
   const handleFinishSignUp = () => {
@@ -90,7 +92,9 @@ export default function AuthenticationPage() {
         </button>
         <div className="mx-auto grid w-[350px] gap-6">
           {!isSignUp ? (
-            <SignInForm onSignUpClick={handleSignUpClick} />
+            <div className={cn("transition-all duration-300", animationClass)}>
+              <SignInForm onSignUpClick={handleSignUpClick} />
+            </div>
           ) : (
             <>
               <div className="flex justify-center items-center space-x-2 mb-8">
