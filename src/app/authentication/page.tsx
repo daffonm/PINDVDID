@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -16,11 +17,24 @@ import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [signUpStep, setSignUpStep] = useState(1);
+  const router = useRouter();
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
   const authUiImage = getImage('auth-ui-screenshot');
 
+  const handleBackClick = () => {
+    if (isSignUp) {
+      if (signUpStep > 1) {
+        setSignUpStep(signUpStep - 1);
+      } else {
+        setIsSignUp(false);
+      }
+    } else {
+      router.push('/');
+    }
+  };
+  
   const handleSignUpClick = () => {
     setIsSignUp(true);
     setSignUpStep(1);
@@ -55,12 +69,12 @@ export default function AuthenticationPage() {
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
       <div className="relative flex items-center justify-center py-12">
-        <Link
-          href="/"
+        <button
+          onClick={handleBackClick}
           className="absolute top-8 left-8 text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-6 w-6" />
-        </Link>
+        </button>
         <div className="mx-auto grid w-[350px] gap-6">
           {!isSignUp ? (
             <SignInForm onSignUpClick={handleSignUpClick} />
