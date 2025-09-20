@@ -124,12 +124,14 @@ export default function AuthenticationPage() {
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
               
-              <div className="flex-grow flex flex-col justify-between">
+              <div className="flex-grow flex flex-col justify-center">
                 <div className={cn("transition-all duration-300", animationClass)}>
                   {renderSignUpStep()}
                 </div>
-                <div>{renderActionButton()}</div>
               </div>
+
+              <div>{renderActionButton()}</div>
+
 
               <div className="mt-4 text-center text-sm">
                 Already have an account?{' '}
