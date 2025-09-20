@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowLeft } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -104,6 +105,7 @@ export default function AuthenticationPage() {
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 4 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                  <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
 
               {signUpStep === 1 && (
@@ -176,7 +178,36 @@ export default function AuthenticationPage() {
                     </div>
                 </>
                )}
-               {signUpStep === 4 && (
+                {signUpStep === 4 && (
+                <>
+                    <div className="grid gap-2 text-center">
+                        <h1 className="text-3xl font-bold">What are your interests?</h1>
+                        <p className="text-balance text-muted-foreground">
+                            Select your interests to personalize your experience.
+                        </p>
+                    </div>
+                    <RadioGroup defaultValue="food" className="grid gap-4 mt-4">
+                      <Label
+                        htmlFor="food"
+                        className="flex items-center space-x-2 border rounded-md p-3 cursor-pointer has-[:checked]:bg-accent"
+                      >
+                        <RadioGroupItem value="food" id="food" />
+                        <span>Food</span>
+                      </Label>
+                      <Label
+                        htmlFor="photography"
+                        className="flex items-center space-x-2 border rounded-md p-3 cursor-pointer has-[:checked]:bg-accent"
+                      >
+                        <RadioGroupItem value="photography" id="photography" />
+                        <span>Photography</span>
+                      </Label>
+                    </RadioGroup>
+                    <Button type="submit" className="w-full mt-6" onClick={() => setSignUpStep(5)}>
+                        Continue
+                    </Button>
+                </>
+                )}
+               {signUpStep === 5 && (
                 <>
                   <div className="grid gap-2 text-center">
                     <h1 className="text-3xl font-bold">You're all set!</h1>
