@@ -103,6 +103,7 @@ export default function AuthenticationPage() {
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                  <div className={`w-2 h-2 rounded-full ${signUpStep === 4 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
 
               {signUpStep === 1 && (
@@ -132,6 +133,29 @@ export default function AuthenticationPage() {
                {signUpStep === 2 && (
                 <>
                     <div className="grid gap-2 text-center">
+                        <h1 className="text-3xl font-bold">Create a password</h1>
+                        <p className="text-balance text-muted-foreground">
+                            Make sure it's a good one!
+                        </p>
+                    </div>
+                    <div className="grid gap-4">
+                        <div className="grid gap-2">
+                            <Label htmlFor="password">Password</Label>
+                            <Input id="password" type="password" required />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="confirm-password">Confirm Password</Label>
+                            <Input id="confirm-password" type="password" required />
+                        </div>
+                        <Button type="submit" className="w-full" onClick={() => setSignUpStep(3)}>
+                            Continue
+                        </Button>
+                    </div>
+                </>
+               )}
+                {signUpStep === 3 && (
+                <>
+                    <div className="grid gap-2 text-center">
                         <h1 className="text-3xl font-bold">Tell us about yourself</h1>
                         <p className="text-balance text-muted-foreground">
                             Help us create your personalized experience
@@ -146,14 +170,23 @@ export default function AuthenticationPage() {
                             <Label htmlFor="name">Name</Label>
                             <Input id="name" placeholder="Your full name" required />
                         </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="phone">Phone</Label>
-                            <Input id="phone" type="tel" placeholder="Your phone number" required />
-                        </div>
-                        <Button type="submit" className="w-full" onClick={() => setSignUpStep(3)}>
+                        <Button type="submit" className="w-full" onClick={() => setSignUpStep(4)}>
                             Continue
                         </Button>
                     </div>
+                </>
+               )}
+               {signUpStep === 4 && (
+                <>
+                  <div className="grid gap-2 text-center">
+                    <h1 className="text-3xl font-bold">You're all set!</h1>
+                    <p className="text-balance text-muted-foreground">
+                        Click below to finish creating your account.
+                    </p>
+                  </div>
+                  <Button type="submit" className="w-full" onClick={() => setIsSignUp(false)}>
+                    Finish
+                  </Button>
                 </>
                )}
 
