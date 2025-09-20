@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ArrowLeft } from 'lucide-react';
 
 export default function AuthenticationPage() {
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
@@ -13,7 +14,14 @@ export default function AuthenticationPage() {
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
-      <div className="flex items-center justify-center py-12">
+      <div className="relative flex items-center justify-center py-12">
+        <Link
+          href="/"
+          className="absolute top-8 left-8 flex items-center text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Home
+        </Link>
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
             <h1 className="text-3xl font-bold">Sign into your account</h1>
