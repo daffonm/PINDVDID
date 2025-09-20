@@ -96,7 +96,7 @@ export default function AuthenticationPage() {
               <SignInForm onSignUpClick={handleSignUpClick} />
             </div>
           ) : (
-            <>
+            <div className="flex flex-col justify-center h-[450px]">
               <div className="flex justify-center items-center space-x-2 mb-8">
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
@@ -105,8 +105,10 @@ export default function AuthenticationPage() {
                   <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
               </div>
               
-              <div className={cn("transition-all duration-300", animationClass)}>
-                {renderSignUpStep()}
+              <div className="flex-grow">
+                <div className={cn("transition-all duration-300", animationClass)}>
+                  {renderSignUpStep()}
+                </div>
               </div>
 
               <div className="mt-4 text-center text-sm">
@@ -115,7 +117,7 @@ export default function AuthenticationPage() {
                   Sign In
                 </button>
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>
