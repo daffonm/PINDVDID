@@ -118,31 +118,6 @@ const plans = [
   },
 ];
 
-const enterprisePlan = {
-  name: 'Enterprise',
-  description:
-    'The ease and flexibility of WordPress with unmatched scalability, security and data-driven capabilities.',
-  price: 'Starting at $25,000/year',
-  buttonText: 'Learn More',
-  buttonVariant: 'outline',
-  sponsors: [
-    'slack',
-    'samsung',
-    'tc',
-    'vogue',
-    'voxmedia',
-    'meta',
-    'time',
-    'intuit',
-    'siriusxm',
-    'aljazeera',
-    'news-corp',
-    'abercrombie',
-    'capgemini',
-    'conde-nast',
-  ],
-};
-
 export default function PricingPage() {
   return (
     <div className="bg-background text-foreground">
@@ -169,7 +144,7 @@ export default function PricingPage() {
           </Select>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -228,26 +203,6 @@ export default function PricingPage() {
 
             </div>
           ))}
-          <div className="relative flex flex-col rounded-xl border-2 border-border p-6 shadow-lg">
-            <div className="flex items-center space-x-2">
-              <h3 className="text-2xl font-bold">{enterprisePlan.name}</h3>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">{enterprisePlan.description}</p>
-            <div className='mt-auto'>
-              <p className="mt-6 text-sm font-semibold">{enterprisePlan.price}</p>
-              <Button className="mt-4 w-full" size="lg" variant={enterprisePlan.buttonVariant as any}>
-                {enterprisePlan.buttonText}
-              </Button>
-              <Separator className="my-6" />
-              <div className="grid grid-cols-4 gap-x-4 gap-y-2">
-                {enterprisePlan.sponsors.map((sponsor) => (
-                  <div key={sponsor} className="text-center text-xs text-muted-foreground font-semibold">
-                    {sponsor.replace('-', ' & ')}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
