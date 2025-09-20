@@ -1,22 +1,28 @@
 {
   "placeholderImages": [
     {
-      "id": "innovative-branding",
-      "description": "An abstract design representing creativity.",
-      "imageUrl": "https://picsum.photos/seed/1/600/400",
-      "imageHint": "abstract design"
+      "id": "creator-dearaya",
+      "description": "Profile picture of dearaya",
+      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageHint": "woman smiling"
     },
     {
-      "id": "market-positioning",
-      "description": "A scene representing a tech startup environment.",
-      "imageUrl": "https://picsum.photos/seed/2/600/400",
-      "imageHint": "tech startup"
+      "id": "creator-faranov",
+      "description": "Profile picture of faranov",
+      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageHint": "man glasses"
     },
     {
-      "id": "scaling-strategies",
-      "description": "A graph or chart showing business growth.",
-      "imageUrl": "https://picsum.photos/seed/3/600/400",
-      "imageHint": "business growth"
+      "id": "creator-wiraz",
+      "description": "Profile picture of wiraz",
+      "imageUrl": "https://picsum.photos/seed/user3/200/200",
+      "imageHint": "man nature"
+    },
+    {
+      "id": "creator-sinta",
+      "description": "Profile picture of sinta",
+      "imageUrl": "https://picsum.photos/seed/user4/200/200",
+      "imageHint": "woman technology"
     }
   ]
 }

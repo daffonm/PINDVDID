@@ -1,28 +1,59 @@
 import { Hero } from '@/components/sections/hero';
 import { Cta } from '@/components/sections/cta';
 import { ScrollAnimator } from '@/components/ui/scroll-animator';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { Instagram, Youtube, Twitter } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const features = [
+const creators = [
   {
-    title: 'Innovative Branding',
-    description:
-      'We craft brand identities that resonate with your audience and stand the test of time.',
-    imageId: 'innovative-branding',
+    username: '@dearaya',
+    avatarId: 'creator-dearaya',
+    stats: {
+      following: '1.2k',
+      followers: '1.5M',
+      posts: '2.3k',
+    },
+    bio: 'Full-time Creator',
+    contact: 'Ristya',
+    bgColor: 'bg-pink-100',
   },
   {
-    title: 'Market Positioning',
-    description:
-      'Let us position your company to lead in the competitive tech and innovation landscape.',
-    imageId: 'market-positioning',
+    username: '@faranov',
+    avatarId: 'creator-faranov',
+    stats: {
+      following: '800',
+      followers: '950k',
+      posts: '1.8k',
+    },
+    bio: 'Creativepreneur',
+    contact: 'Han',
+    bgColor: 'bg-blue-100',
   },
   {
-    title: 'Scaling Strategies',
-    description:
-      'Our expertise helps you scale your brand from a startup to a global powerhouse.',
-    imageId: 'scaling-strategies',
+    username: '@wiraz',
+    avatarId: 'creator-wiraz',
+    stats: {
+      following: '2.5k',
+      followers: '2.1M',
+      posts: '3.1k',
+    },
+    bio: 'Digital Nomad',
+    contact: 'Wira',
+    bgColor: 'bg-green-100',
+  },
+  {
+    username: '@sinta',
+    avatarId: 'creator-sinta',
+    stats: {
+      following: '500',
+      followers: '500k',
+      posts: '1.2k',
+    },
+    bio: 'Tech Reviewer',
+    contact: 'Sinta',
+    bgColor: 'bg-purple-100',
   },
 ];
 
@@ -37,30 +68,68 @@ export default function Home() {
       </ScrollAnimator>
       <ScrollAnimator>
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature, index) => {
-              const image = getImage(feature.imageId);
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              See how our creators use Lynk to set the new standard for their
+              business.
+            </h2>
+          </div>
+          <div className="relative flex justify-center items-center -space-x-8 md:-space-x-12 lg:-space-x-16">
+            {creators.map((creator, index) => {
+              const avatar = getImage(creator.avatarId);
               return (
-                <Card key={index} className="flex flex-col">
-                  <CardHeader>
-                    {image && (
-                      <Image
-                        src={image.imageUrl}
-                        alt={image.description}
-                        width={600}
-                        height={400}
-                        className="rounded-t-lg object-cover"
-                        data-ai-hint={image.imageHint}
-                      />
-                    )}
-                    <CardTitle className="pt-4">{feature.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
+                <div
+                  key={creator.username}
+                  className="w-48 md:w-64 bg-white border-4 border-gray-800 rounded-3xl shadow-2xl transition-transform duration-300 hover:scale-105 hover:z-10"
+                  style={{ zIndex: index }}
+                >
+                  <div className={`p-4 rounded-t-3xl ${creator.bgColor}`}>
+                    <div className="relative mx-auto w-20 h-20">
+                      {avatar && (
+                        <Image
+                          src={avatar.imageUrl}
+                          alt={creator.username}
+                          width={80}
+                          height={80}
+                          className="rounded-full border-2 border-white"
+                          data-ai-hint={avatar.imageHint}
+                        />
+                      )}
+                    </div>
+                    <div className="text-center mt-2">
+                      <p className="font-bold text-gray-800 text-lg">
+                        {creator.username}
+                      </p>
+                      <div className="flex justify-center space-x-4 text-sm text-gray-600 mt-1">
+                        <span>
+                          <span className="font-bold">
+                            {creator.stats.following}
+                          </span>{' '}
+                          Following
+                        </span>
+                        <span>
+                          <span className="font-bold">
+                            {creator.stats.followers}
+                          </span>{' '}
+                          Followers
+                        </span>
+                      </div>
+                      <p className="text-sm text-gray-500 mt-2">
+                        {creator.bio}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-white rounded-b-3xl">
+                    <div className="flex justify-center space-x-4 my-2 text-gray-600">
+                      <Instagram className="h-5 w-5 hover:text-primary" />
+                      <Youtube className="h-5 w-5 hover:text-primary" />
+                      <Twitter className="h-5 w-5 hover:text-primary" />
+                    </div>
+                    <Button className="w-full mt-4">
+                      Contact {creator.contact}
+                    </Button>
+                  </div>
+                </div>
               );
             })}
           </div>
