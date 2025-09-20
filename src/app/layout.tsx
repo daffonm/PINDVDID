@@ -1,23 +1,30 @@
+"use client";
 import type { Metadata } from 'next';
+import { usePathname } from 'next/navigation';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'PINDVD | Global Branding Agency',
-  description:
-    'PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space.',
-};
+// export const metadata: Metadata = {
+//   title: 'PINDVD | Global Branding Agency',
+//   description:
+//     'PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space.',
+// };
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+  const showHeaderFooter = pathname !== '/authentication';
+
   return (
     <html lang="en">
       <head>
+        <title>PINDVD | Global Branding Agency</title>
+        <meta name="description" content="PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -30,9 +37,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <Header />
+        {showHeaderFooter && <Header />}
         <main>{children}</main>
-        <Footer />
+        {showHeaderFooter && <Footer />}
         <Toaster />
       </body>
     </html>
