@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 const navItems = [
   { name: 'Explore', href: '/explore' },
@@ -30,6 +31,14 @@ export function Header() {
               ))}
             </ul>
           </nav>
+        </div>
+        <div className="flex items-center space-x-4">
+          <Button variant="ghost" asChild>
+            <Link href="/login">Log In</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/signup">Sign Up</Link>
+          </Button>
         </div>
       </div>
     </header>
