@@ -6,6 +6,8 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { NotificationBar } from '@/components/layout/notification-bar';
 import './globals.css';
+import { useEffect } from 'react';
+import { app } from '@/lib/firebase';
 
 // export const metadata: Metadata = {
 //   title: 'PINDVD | Global Branding Agency',
@@ -20,6 +22,10 @@ export default function RootLayout({
 }>) {
   const pathname = usePathname();
   const showHeaderFooter = pathname !== '/authentication';
+
+  useEffect(() => {
+    // This is to initialize the firebase app
+  }, []);
 
   return (
     <html lang="en">
