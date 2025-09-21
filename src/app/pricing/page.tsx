@@ -276,37 +276,41 @@ export default function PricingPage() {
                 {plan.description}
               </p>
 
-              <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
-                Special Offer
+              <div className="flex-grow">
+                <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
+                  Special Offer
+                </div>
+
+                <div className="mt-4 text-center">
+                  <span className="text-4xl font-bold">Rp{plan.price}</span>
+                  <span className="ml-1 text-lg text-muted-foreground line-through">
+                    {plan.originalPrice}
+                  </span>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {plan.billingDesc}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {plan.billingDesc2}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-4 text-center">
-                <span className="text-4xl font-bold">Rp{plan.price}</span>
-                <span className="ml-1 text-lg text-muted-foreground line-through">
-                  {plan.originalPrice}
-                </span>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {plan.billingDesc}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {plan.billingDesc2}
-                </p>
+              <div>
+                <Button className="mt-6 w-full" size="lg">
+                  {plan.buttonText}
+                </Button>
+                <Separator className="my-6" />
+
+                <ul className="space-y-4 text-sm">
+                  <li className="font-bold">{plan.storage} storage</li>
+                  {plan.features.map((feature, index) => (
+                    <li key={index} className="flex items-start">
+                      <Check className="mr-3 h-5 w-5 flex-shrink-0 text-primary" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <Button className="mt-6 w-full" size="lg">
-                {plan.buttonText}
-              </Button>
-              <Separator className="my-6" />
-
-              <ul className="space-y-4 text-sm">
-                <li className="font-bold">{plan.storage} storage</li>
-                {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start">
-                    <Check className="mr-3 h-5 w-5 flex-shrink-0 text-primary" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
@@ -399,3 +403,5 @@ export default function PricingPage() {
     </div>
   );
 }
+
+    
