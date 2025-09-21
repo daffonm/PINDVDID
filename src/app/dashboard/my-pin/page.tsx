@@ -2,19 +2,14 @@
 
 'use client';
 
-import {
-  Button
-} from '@/components/ui/button';
-import {
-  Card,
-  CardContent
-} from '@/components/ui/card';
-import {
-  Input
-} from '@/components/ui/input';
-import {
-  Textarea
-} from '@/components/ui/textarea';
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { collection, getDocs, type DocumentData } from 'firebase/firestore';
+import { auth, db } from '@/lib/firebase';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
   GripVertical,
   MoreHorizontal,
@@ -23,29 +18,71 @@ import {
   Share2,
   Type,
   Wand2,
-  Bell
+  Bell,
 } from 'lucide-react';
 import { PhonePreview } from '@/components/dashboard/phone-preview';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function MyPinPage() {
+  const [user, setUser] = useState<User | null>(null);
+  const [pages, setPages] = useState<DocumentData[]>([]);
+  const [selectedPage, setSelectedPage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      const fetchPages = async () => {
+        try {
+          const pagesCollection = collection(db, `users/${user.uid}/createdPages`);
+          const pagesSnapshot = await getDocs(pagesCollection);
+          const pagesList = pagesSnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
+          setPages(pagesList);
+          if (pagesList.length > 0) {
+            setSelectedPage(pagesList[0].id);
+          }
+        } catch (error) {
+          console.error('Error fetching pages: ', error);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      fetchPages();
+    } else {
+      setLoading(false);
+    }
+  }, [user]);
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2 space-y-6">
         <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold">My Pin</h1>
-            <Button variant="ghost" size="icon">
-                <Bell className="h-6 w-6" />
-            </Button>
+          <h1 className="text-3xl font-bold">My Pin</h1>
+          <Button variant="ghost" size="icon">
+            <Bell className="h-6 w-6" />
+          </Button>
         </div>
-        
+
         <Card>
           <CardContent className="p-4 flex items-center gap-2">
             <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
-               <p className="text-muted-foreground text-sm font-medium pl-2">My Pin:</p>
-               <Input
+              <p className="text-muted-foreground text-sm font-medium pl-2">
+                My Pin:
+              </p>
+              <Input
                 defaultValue="https://pindvd.com/daffonm"
                 className="bg-transparent border-none focus-visible:ring-0 text-sm"
-                />
+              />
             </div>
             <Button variant="outline" size="sm">
               <Share2 className="mr-2 h-4 w-4" />
@@ -72,52 +109,78 @@ export default function MyPinPage() {
             </div>
           </div>
           <div>
-            <Button variant="secondary" className="font-semibold">
-              Home
-            </Button>
+            {loading ? (
+              <div className="flex space-x-2">
+                <Skeleton className="h-9 w-24" />
+                <Skeleton className="h-9 w-24" />
+              </div>
+            ) : pages.length > 0 ? (
+              pages.map((page) => (
+                <Button
+                  key={page.id}
+                  variant={selectedPage === page.id ? 'secondary' : 'ghost'}
+                  className="font-semibold"
+                  onClick={() => setSelectedPage(page.id)}
+                >
+                  {page.name}
+                </Button>
+              ))
+            ) : (
+              <p className="text-sm text-muted-foreground">No pages created yet.</p>
+            )}
           </div>
         </div>
 
-        <Button className="w-full" variant="outline">
-          <Plus className="mr-2 h-4 w-4" />
-          Add new block
-        </Button>
+        {pages.length > 0 && (
+          <>
+            <Button className="w-full" variant="outline">
+              <Plus className="mr-2 h-4 w-4" />
+              Add new block
+            </Button>
 
-        <div className="space-y-4">
-          <h2 className="font-semibold text-lg">Block List</h2>
-          <Card>
-            <CardContent className="p-3 flex items-center gap-3">
-              <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-              <div className="p-2 bg-muted rounded-md">
-                <Type className="h-5 w-5 text-primary" />
-              </div>
-              <p className="flex-grow font-semibold">TEXT</p>
-              <Button variant="ghost" size="icon">
-                <MoreHorizontal className="h-5 w-5" />
-              </Button>
-            </CardContent>
-             <div className="px-3 pb-3">
-                <Textarea placeholder="Enter your text here..." className="bg-muted/50"/>
+            <div className="space-y-4">
+              <h2 className="font-semibold text-lg">Block List</h2>
+              <Card>
+                <CardContent className="p-3 flex items-center gap-3">
+                  <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
+                  <div className="p-2 bg-muted rounded-md">
+                    <Type className="h-5 w-5 text-primary" />
+                  </div>
+                  <p className="flex-grow font-semibold">TEXT</p>
+                  <Button variant="ghost" size="icon">
+                    <MoreHorizontal className="h-5 w-5" />
+                  </Button>
+                </CardContent>
+                <div className="px-3 pb-3">
+                  <Textarea
+                    placeholder="Enter your text here..."
+                    className="bg-muted/50"
+                  />
+                </div>
+              </Card>
             </div>
-          </Card>
-        </div>
+          </>
+        )}
       </div>
 
       <div>
         <PhonePreview />
         <div className="mt-8 flex justify-center items-center gap-4 text-sm text-muted-foreground">
-            <a href="#" className="hover:underline">Terms & Conditions</a>
-            <span>•</span>
-            <a href="#" className="hover:underline">Privacy</a>
-            <span>•</span>
-            <a href="#" className="hover:underline">Contact Us</a>
+          <a href="#" className="hover:underline">
+            Terms & Conditions
+          </a>
+          <span>•</span>
+          <a href="#" className="hover:underline">
+            Privacy
+          </a>
+          <span>•</span>
+          <a href="#" className="hover:underline">
+            Contact Us
+          </a>
         </div>
       </div>
       <div className="fixed bottom-8 right-8">
-        <Button
-          size="icon"
-          className="rounded-full w-14 h-14"
-        >
+        <Button size="icon" className="rounded-full w-14 h-14">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
