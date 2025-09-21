@@ -58,9 +58,9 @@ export default function Home() {
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
-                      width={160}
-                      height={160}
-                      className={`h-24 w-24 object-cover shadow-lg sm:h-32 sm:w-32 md:h-40 md:w-40 ${influencer.shape}`}
+                      width={192}
+                      height={192}
+                      className={`h-28 w-28 object-cover shadow-lg sm:h-40 sm:w-40 md:h-48 md:w-48 ${influencer.shape}`}
                       data-ai-hint={image.imageHint}
                     />
                   </div>
