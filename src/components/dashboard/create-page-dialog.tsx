@@ -90,6 +90,7 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
         title: "Success!",
         description: "Your new page has been created.",
       });
+      onPageCreated();
       reset();
       setIsOpen(false);
       setIsBrowsingCategories(false);
@@ -134,8 +135,8 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
             />
             {errors.name && <p className="col-span-4 text-red-500 text-sm text-right">{errors.name.message}</p>}
           </div>
-          <div className="grid grid-cols-4 items-start gap-4">
-            <Label htmlFor="category" className="text-right pt-2">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="category" className="text-right">
               Category
             </Label>
             <div className="col-span-3">
