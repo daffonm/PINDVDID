@@ -17,7 +17,9 @@ import { SignUpStep4 } from '@/components/auth/sign-up-step-4';
 import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { type SignUpSchema, signUpSchema, signUpStep1Schema, signUpStep2Schema, signUpStep3Schema } from '@/lib/validation/auth';
+import { type SignUpSchema, signUpSchema, signUpStep1Schema, signUpStep2Schema, signUpStep3Schema, signUpStep4Schema } from '@/lib/validation/auth';
+
+const stepSchemas = [signUpStep1Schema, signUpStep2Schema, signUpStep3Schema, signUpStep4Schema, signUpSchema];
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -26,7 +28,7 @@ export default function AuthenticationPage() {
   const router = useRouter();
   
   const methods = useForm<SignUpSchema>({
-    resolver: zodResolver(signUpSchema),
+    resolver: zodResolver(stepSchemas[signUpStep - 1]),
     defaultValues: {
       email: '',
       password: '',
@@ -36,9 +38,10 @@ export default function AuthenticationPage() {
       phone: '',
       interests: [],
     },
+    mode: "onChange"
   });
 
-  const { trigger } = methods;
+  const { trigger, getValues } = methods;
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
@@ -52,6 +55,8 @@ export default function AuthenticationPage() {
       isValid = await trigger(['password', 'confirmPassword']);
     } else if (signUpStep === 3) {
       isValid = await trigger(['username', 'name', 'phone']);
+    } else if (signUpStep === 4) {
+        isValid = await trigger(['interests']);
     } else {
         isValid = true;
     }
@@ -137,6 +142,14 @@ export default function AuthenticationPage() {
     }
     return null;
   }
+  
+  React.useEffect(() => {
+    methods.reset(getValues(), {
+      // @ts-ignore
+      resolver: zodResolver(stepSchemas[signUpStep - 1]),
+    });
+  }, [signUpStep, methods, getValues]);
+
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
@@ -217,5 +230,3 @@ export default function AuthenticationPage() {
     </div>
   );
 }
-
-    

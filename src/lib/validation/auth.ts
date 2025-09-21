@@ -19,10 +19,10 @@ export const signUpStep3Schema = z.object({
   phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
 });
 
-export const signUpSchema = signUpStep1Schema.merge(signUpStep2Schema).merge(signUpStep3Schema).extend({
-  interests: z.array(z.string()).min(1, { message: 'Please select at least one interest.' }),
+export const signUpStep4Schema = z.object({
+    interests: z.array(z.string()).min(1, { message: 'Please select at least one interest.' }),
 });
 
-export type SignUpSchema = z.infer<typeof signUpSchema>;
+export const signUpSchema = signUpStep1Schema.merge(signUpStep2Schema).merge(signUpStep3Schema).merge(signUpStep4Schema);
 
-    
+export type SignUpSchema = z.infer<typeof signUpSchema>;
