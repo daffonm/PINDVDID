@@ -22,7 +22,7 @@ import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore
 import { CategorySelection } from './category-selection';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { X } from 'lucide-react';
+import { X, Trash2 } from 'lucide-react';
 
 const createPageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
@@ -85,6 +85,10 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
     setValue('categories', newCategories, { shouldValidate: true });
   };
 
+  const handleClearCategories = () => {
+    setValue('categories', []);
+  };
+
   const onSubmit = async (data: CreatePageFormValues) => {
     setIsLoading(true);
     try {
@@ -144,11 +148,17 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
           </div>
 
           <div className="space-y-2">
-             <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between">
                 <Label>Category</Label>
-                 <Button variant="link" type="button" className="p-0 h-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
+                {selectedCategories.length > 0 ? (
+                  <Button variant="ghost" size="icon" type="button" className="h-auto p-0" onClick={handleClearCategories}>
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                ) : (
+                  <Button variant="link" type="button" className="p-0 h-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
                     Browse Category
-                </Button>
+                  </Button>
+                )}
             </div>
             <div className="flex items-center min-h-[40px] rounded-md border border-input p-2">
               {selectedCategories.length === 0 ? (
@@ -165,6 +175,7 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
                         </Badge>
                         ))}
                     </div>
+                    <div className="pointer-events-none absolute right-0 top-0 h-full w-8 bg-gradient-to-l from-white dark:from-zinc-950"></div>
                 </ScrollArea>
               )}
             </div>
