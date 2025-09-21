@@ -1,37 +1,23 @@
 
-"use client";
 import type { Metadata } from 'next';
-import { usePathname } from 'next/navigation';
 import { Toaster } from '@/components/ui/toaster';
-import { Header } from '@/components/layout/header';
-import { Footer } from '@/components/layout/footer';
-import { NotificationBar } from '@/components/layout/notification-bar';
 import './globals.css';
-import { useEffect } from 'react';
-import { app } from '@/lib/firebase';
 import { LayoutProvider } from '@/components/layout/layout-provider';
 
-// export const metadata: Metadata = {
-//   title: 'PINDVD | Global Branding Agency',
-//   description:
-//     'PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space.',
-// };
+export const metadata: Metadata = {
+  title: 'PINDVD | Global Branding Agency',
+  description:
+    'PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space.',
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
-  useEffect(() => {
-    // This is to initialize the firebase app
-  }, []);
-
   return (
     <html lang="en">
       <head>
-        <title>PINDVD | Global Branding Agency</title>
-        <meta name="description" content="PINDVD is the leading global branding agency for positioning, scaling, and reinventing companies in the tech and innovation space." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
