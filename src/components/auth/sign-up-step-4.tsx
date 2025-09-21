@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,17 +11,38 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import type { SignUpSchema } from '@/lib/validation/auth';
+import { db } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 
-const interests = ['Food', 'Photography', 'Technology', 'Travel', 'Art', 'Gaming'];
+interface Interest {
+  id: string;
+  name: string;
+}
 
 export function SignUpStep4() {
   const { control, setValue, watch } = useFormContext<SignUpSchema>();
+  const [interests, setInterests] = useState<Interest[]>([]);
   const selectedInterests = watch('interests') || [];
 
-  const toggleInterest = (interest: string) => {
-    const newInterests = selectedInterests.includes(interest)
-      ? selectedInterests.filter((i) => i !== interest)
-      : [...selectedInterests, interest];
+  useEffect(() => {
+    const fetchInterests = async () => {
+      try {
+        const interestsCollection = collection(db, 'interests');
+        const interestsSnapshot = await getDocs(interestsCollection);
+        const interestsList = interestsSnapshot.docs.map(doc => ({ id: doc.id, name: doc.data().name as string }));
+        setInterests(interestsList);
+      } catch (error) {
+        console.error("Error fetching interests: ", error);
+      }
+    };
+
+    fetchInterests();
+  }, []);
+
+  const toggleInterest = (interestName: string) => {
+    const newInterests = selectedInterests.includes(interestName)
+      ? selectedInterests.filter((i) => i !== interestName)
+      : [...selectedInterests, interestName];
     setValue('interests', newInterests, { shouldValidate: true });
   };
 
@@ -41,12 +63,12 @@ export function SignUpStep4() {
                 <div className="flex flex-wrap justify-center gap-2 mt-8">
                 {interests.map((interest) => (
                     <Button
-                    key={interest}
+                    key={interest.id}
                     type="button"
-                    variant={selectedInterests.includes(interest) ? 'default' : 'outline'}
-                    onClick={() => toggleInterest(interest)}
+                    variant={selectedInterests.includes(interest.name) ? 'default' : 'outline'}
+                    onClick={() => toggleInterest(interest.name)}
                     >
-                    {interest}
+                    {interest.name}
                     </Button>
                 ))}
                 </div>
@@ -58,5 +80,3 @@ export function SignUpStep4() {
     </>
   );
 }
-
-    
