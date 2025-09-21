@@ -57,7 +57,7 @@ export function DashboardSidebar() {
             className={cn(
               'flex items-center px-4 py-2 rounded-lg text-sm font-medium',
               pathname === item.href
-                ? 'bg-white text-foreground shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'hover:bg-green-100'
             )}
           >
@@ -77,7 +77,7 @@ export function DashboardSidebar() {
             href={item.href}
             className={cn(
               'flex items-center px-4 py-2 rounded-lg text-sm font-medium',
-              pathname === item.href ? 'bg-white text-foreground' : 'hover:bg-green-100'
+              pathname === item.href ? 'bg-blue-600 text-white' : 'hover:bg-green-100'
             )}
           >
             <item.icon className="h-5 w-5 mr-3" />
