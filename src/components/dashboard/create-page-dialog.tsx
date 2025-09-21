@@ -147,7 +147,7 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
                 </Button>
               </div>
               {isBrowsingCategories && (
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {categories.map((category) => (
                     <Button
                       key={category.id}
