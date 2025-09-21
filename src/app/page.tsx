@@ -69,7 +69,7 @@ export default function Home() {
                 <span className="text-accent">influencers</span>
               </h2>
             </div>
-            <div className="mt-16 overflow-hidden">
+            <div className="mt-16 overflow-hidden scrolling-container">
               <div className="flex animate-scroll-left-infinite space-x-4">
                 {duplicatedInfluencers.map((influencer, index) => {
                   const image = getImage(influencer.id);

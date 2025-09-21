@@ -152,6 +152,10 @@
   }
 }
 
+.scrolling-container:hover .animate-scroll-left-infinite {
+  animation-play-state: paused;
+}
+
 .animate-scroll-left-infinite {
   animation: scroll-left 10s linear infinite;
 }
