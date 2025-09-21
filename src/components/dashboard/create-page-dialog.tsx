@@ -22,6 +22,7 @@ import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore
 import { CategorySelection } from './category-selection';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { X } from 'lucide-react';
 
 const createPageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
@@ -143,9 +144,9 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
           </div>
 
           <div className="space-y-2">
-             <div className="flex items-center">
+             <div className="flex items-center justify-between">
                 <Label>Category</Label>
-                 <Button variant="link" type="button" className="p-0 h-auto ml-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
+                 <Button variant="link" type="button" className="p-0 h-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
                     Browse Category
                 </Button>
             </div>
@@ -156,8 +157,11 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
                 <ScrollArea className="w-full whitespace-nowrap">
                     <div className="flex space-x-2">
                         {selectedCategories.map((category) => (
-                        <Badge key={category} variant="secondary">
+                        <Badge key={category} variant="secondary" className="flex items-center gap-1.5">
                             {category}
+                            <button type="button" onClick={() => toggleCategory(category)} className="rounded-full hover:bg-black/10">
+                                <X className="h-3 w-3" />
+                            </button>
                         </Badge>
                         ))}
                     </div>
