@@ -276,7 +276,7 @@ export default function PricingPage() {
                 {plan.description}
               </p>
 
-              <div className="flex-grow">
+              <div className="flex-grow flex flex-col">
                 <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
                   Special Offer
                 </div>
@@ -293,12 +293,15 @@ export default function PricingPage() {
                     {plan.billingDesc2}
                   </p>
                 </div>
+                
+                <div className="mt-auto">
+                    <Button className="mt-6 w-full" size="lg">
+                    {plan.buttonText}
+                    </Button>
+                </div>
               </div>
 
               <div>
-                <Button className="mt-6 w-full" size="lg">
-                  {plan.buttonText}
-                </Button>
                 <Separator className="my-6" />
 
                 <ul className="space-y-4 text-sm">
@@ -403,5 +406,3 @@ export default function PricingPage() {
     </div>
   );
 }
-
-    
