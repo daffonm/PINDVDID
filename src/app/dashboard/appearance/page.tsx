@@ -59,6 +59,28 @@ export default function AppearancePage() {
       <div className="lg:col-span-2 space-y-8">
         <h1 className="text-3xl font-bold">Appearance</h1>
 
+        <Card>
+          <CardContent className="p-4 flex items-center gap-2">
+            <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
+              <p className="text-muted-foreground text-sm font-medium pl-2">
+                My Pin:
+              </p>
+              <Input
+                defaultValue="https://pindvd.com/daffonm"
+                className="bg-transparent border-none focus-visible:ring-0 text-sm"
+              />
+            </div>
+            <Button variant="outline" size="sm">
+              <Share2 className="mr-2 h-4 w-4" />
+              Share
+            </Button>
+            <Button size="sm">
+              <Wand2 className="mr-2 h-4 w-4" />
+              Customize URL
+            </Button>
+          </CardContent>
+        </Card>
+
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <h3 className="font-medium text-lg">Layout</h3>
@@ -118,28 +140,6 @@ export default function AppearancePage() {
           </RadioGroup>
         </div>
         
-        <Card>
-          <CardContent className="p-4 flex items-center gap-2">
-            <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
-              <p className="text-muted-foreground text-sm font-medium pl-2">
-                My Pin:
-              </p>
-              <Input
-                defaultValue="https://pindvd.com/daffonm"
-                className="bg-transparent border-none focus-visible:ring-0 text-sm"
-              />
-            </div>
-            <Button variant="outline" size="sm">
-              <Share2 className="mr-2 h-4 w-4" />
-              Share
-            </Button>
-            <Button size="sm">
-              <Wand2 className="mr-2 h-4 w-4" />
-              Customize URL
-            </Button>
-          </CardContent>
-        </Card>
-
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <h3 className="font-medium text-lg">Template</h3>
