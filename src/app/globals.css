@@ -5,6 +5,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+  }
+  body {
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+  ::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, and Opera */
   }
   :root {
     --background: 0 0% 100%;
