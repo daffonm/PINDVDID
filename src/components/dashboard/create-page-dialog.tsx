@@ -22,7 +22,7 @@ import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore
 import { CategorySelection } from './category-selection';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { X } from 'lucide-react';
+import { X, Trash2 } from 'lucide-react';
 
 const createPageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
@@ -85,12 +85,19 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
     setValue('categories', newCategories, { shouldValidate: true });
   };
 
+  const clearCategories = () => {
+    setValue('categories', [], { shouldValidate: true });
+  }
+
   const onSubmit = async (data: CreatePageFormValues) => {
     setIsLoading(true);
     try {
       await addDoc(collection(db, `users/${userId}/createdPages`), {
         name: data.name,
         categories: data.categories,
+        buyCount: 0,
+        clickCount: 0,
+        viewCount: 0,
         createdAt: serverTimestamp(),
       });
       toast({
@@ -146,9 +153,15 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
           <div className="space-y-2">
             <div className="flex items-center justify-between">
                 <Label>Category</Label>
-                <Button variant="link" type="button" className="p-0 h-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
-                  Browse Category
-                </Button>
+                {selectedCategories.length > 0 ? (
+                  <Button variant="ghost" size="icon" type="button" className="p-0 h-auto" onClick={clearCategories}>
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                ) : (
+                  <Button variant="link" type="button" className="p-0 h-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
+                    Browse Category
+                  </Button>
+                )}
             </div>
             <div className="flex items-center min-h-[40px] rounded-md border border-input p-2">
               {selectedCategories.length === 0 ? (
@@ -180,7 +193,11 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
           )}
 
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={() => setIsOpen(false)}>Cancel</Button>
+            <Button type="button" variant="ghost" onClick={() => {
+              setIsOpen(false);
+              setIsBrowsingCategories(false);
+              reset();
+            }}>Cancel</Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? 'Creating...' : 'Create Page'}
             </Button>
