@@ -69,39 +69,39 @@ export default function Home() {
                 <span className="text-accent">influencers</span>
               </h2>
             </div>
-            <div className="mt-16 overflow-hidden scrolling-container">
-              <div className="flex animate-scroll-left-infinite space-x-4">
-                {duplicatedInfluencers.map((influencer, index) => {
-                  const image = getImage(influencer.id);
-                  return (
-                    <div
-                      key={`${influencer.id}-${index}`}
-                      className="flex-shrink-0"
-                    >
-                      {image ? (
-                        <Image
-                          src={image.imageUrl}
-                          alt={image.description}
-                          width={192}
-                          height={192}
-                          className={cn(
-                            'h-28 w-28 object-cover shadow-lg sm:h-40 sm:w-40 md:h-48 md:w-48',
-                            influencer.shape
-                          )}
-                          data-ai-hint={image.imageHint}
-                        />
-                      ) : (
-                        <div
-                          className={cn(
-                            'h-28 w-28 bg-gray-200 sm:h-40 sm:w-40 md:h-48 md:w-48',
-                            influencer.shape
-                          )}
-                        />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+          </div>
+          <div className="mt-16 overflow-hidden scrolling-container">
+            <div className="flex animate-scroll-left-infinite space-x-4">
+              {duplicatedInfluencers.map((influencer, index) => {
+                const image = getImage(influencer.id);
+                return (
+                  <div
+                    key={`${influencer.id}-${index}`}
+                    className="flex-shrink-0"
+                  >
+                    {image ? (
+                      <Image
+                        src={image.imageUrl}
+                        alt={image.description}
+                        width={192}
+                        height={192}
+                        className={cn(
+                          'h-28 w-28 object-cover shadow-lg sm:h-40 sm:w-40 md:h-48 md:w-48',
+                          influencer.shape
+                        )}
+                        data-ai-hint={image.imageHint}
+                      />
+                    ) : (
+                      <div
+                        className={cn(
+                          'h-28 w-28 bg-gray-200 sm:h-40 sm:w-40 md:h-48 md:w-48',
+                          influencer.shape
+                        )}
+                      />
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
