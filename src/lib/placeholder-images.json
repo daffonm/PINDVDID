@@ -102,6 +102,12 @@
       "description": "Illustration of a person on a computer screen with a megaphone, representing digital marketing.",
       "imageUrl": "https://picsum.photos/seed/digital-marketing/600/400",
       "imageHint": "digital marketing"
+    },
+    {
+      "id": "creator-daffon",
+      "description": "Profile picture of Daffon",
+      "imageUrl": "https://picsum.photos/seed/daffon/200/200",
+      "imageHint": "man smiling"
     }
   ]
 }

@@ -8,15 +8,6 @@ import { cn } from '@/lib/utils';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 
@@ -82,7 +73,7 @@ export function Header() {
   const getInitials = (name: string) => {
     if (!name) return '';
     return name.charAt(0).toUpperCase();
-  }
+  };
 
   return (
     <header
@@ -117,8 +108,12 @@ export function Header() {
               <span className="hidden sm:inline-block text-sm font-medium">
                 Welcome, {username}
               </span>
-              <Button>Go to Dashboard</Button>
-              <Button variant="ghost" onClick={handleSignOut}>Sign Out</Button>
+              <Link href="/dashboard">
+                <Button>Go to Dashboard</Button>
+              </Link>
+              <Button variant="ghost" onClick={handleSignOut}>
+                Sign Out
+              </Button>
             </>
           ) : (
             <>
