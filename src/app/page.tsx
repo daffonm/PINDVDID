@@ -3,6 +3,7 @@ import { Cta } from '@/components/sections/cta';
 import { ScrollAnimator } from '@/components/ui/scroll-animator';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 const influencers = [
   {
@@ -25,10 +26,32 @@ const influencers = [
     id: 'influencer-comedy-central',
     shape: 'rounded-2xl',
   },
+  {
+    id: 'influencer-placeholder-1',
+    shape: 'rounded-2xl',
+  },
+  {
+    id: 'influencer-placeholder-2',
+    shape: 'rounded-3xl',
+  },
+  {
+    id: 'influencer-placeholder-3',
+    shape: 'rounded-full',
+  },
+  {
+    id: 'influencer-placeholder-4',
+    shape: 'rounded-2xl',
+  },
+  {
+    id: 'influencer-placeholder-5',
+    shape: 'rounded-2xl',
+  },
 ];
 
 export default function Home() {
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
+
+  const duplicatedInfluencers = [...influencers, ...influencers];
 
   return (
     <>
@@ -46,26 +69,39 @@ export default function Home() {
                 <span className="text-accent">influencers</span>
               </h2>
             </div>
-            <div className="mt-16 flex justify-center space-x-2 sm:space-x-4 md:space-x-6">
-              {influencers.map((influencer) => {
-                const image = getImage(influencer.id);
-                if (!image) return null;
-                return (
-                  <div
-                    key={influencer.id}
-                    className="flex-shrink-0"
-                  >
-                    <Image
-                      src={image.imageUrl}
-                      alt={image.description}
-                      width={192}
-                      height={192}
-                      className={`h-28 w-28 object-cover shadow-lg sm:h-40 sm:w-40 md:h-48 md:w-48 ${influencer.shape}`}
-                      data-ai-hint={image.imageHint}
-                    />
-                  </div>
-                );
-              })}
+            <div className="mt-16 overflow-hidden">
+              <div className="flex animate-scroll-left-infinite space-x-4">
+                {duplicatedInfluencers.map((influencer, index) => {
+                  const image = getImage(influencer.id);
+                  return (
+                    <div
+                      key={`${influencer.id}-${index}`}
+                      className="flex-shrink-0"
+                    >
+                      {image ? (
+                        <Image
+                          src={image.imageUrl}
+                          alt={image.description}
+                          width={192}
+                          height={192}
+                          className={cn(
+                            'h-28 w-28 object-cover shadow-lg sm:h-40 sm:w-40 md:h-48 md:w-48',
+                            influencer.shape
+                          )}
+                          data-ai-hint={image.imageHint}
+                        />
+                      ) : (
+                        <div
+                          className={cn(
+                            'h-28 w-28 bg-gray-200 sm:h-40 sm:w-40 md:h-48 md:w-48',
+                            influencer.shape
+                          )}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

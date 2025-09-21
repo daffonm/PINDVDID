@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -65,6 +66,36 @@
       "description": "Comedy Central logo",
       "imageUrl": "https://picsum.photos/seed/comedy/200/200",
       "imageHint": "comedy central logo"
+    },
+    {
+      "id": "influencer-placeholder-1",
+      "description": "Placeholder image 1",
+      "imageUrl": "https://picsum.photos/seed/placeholder1/200/200",
+      "imageHint": "abstract texture"
+    },
+    {
+      "id": "influencer-placeholder-2",
+      "description": "Placeholder image 2",
+      "imageUrl": "https://picsum.photos/seed/placeholder2/200/200",
+      "imageHint": "city scape"
+    },
+    {
+      "id": "influencer-placeholder-3",
+      "description": "Placeholder image 3",
+      "imageUrl": "https://picsum.photos/seed/placeholder3/200/200",
+      "imageHint": "modern art"
+    },
+    {
+      "id": "influencer-placeholder-4",
+      "description": "Placeholder image 4",
+      "imageUrl": "https://picsum.photos/seed/placeholder4/200/200",
+      "imageHint": "vibrant colors"
+    },
+    {
+      "id": "influencer-placeholder-5",
+      "description": "Placeholder image 5",
+      "imageUrl": "https://picsum.photos/seed/placeholder5/200/200",
+      "imageHint": "nature detail"
     }
   ]
 }

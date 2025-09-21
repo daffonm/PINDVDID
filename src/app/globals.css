@@ -142,3 +142,16 @@
 .animate-out.fade-out-to-right {
   animation: fade-out-to-right 0.3s ease-in;
 }
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left-infinite {
+  animation: scroll-left 40s linear infinite;
+}
