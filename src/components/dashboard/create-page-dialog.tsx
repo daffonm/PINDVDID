@@ -59,9 +59,9 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const categoriesCollection = collection(db, 'pageCategories');
-        const categoriesSnapshot = await getDocs(categoriesCollection);
-        const categoriesList = categoriesSnapshot.docs.map(doc => doc.data().name as string);
+        const interestsCollection = collection(db, 'interests');
+        const interestsSnapshot = await getDocs(interestsCollection);
+        const categoriesList = interestsSnapshot.docs.map(doc => doc.data().name as string);
         setCategories(categoriesList);
       } catch (error) {
         console.error("Error fetching categories: ", error);
@@ -73,8 +73,10 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
       }
     };
 
-    fetchCategories();
-  }, [toast]);
+    if (isOpen) {
+      fetchCategories();
+    }
+  }, [isOpen, toast]);
 
   const onSubmit = async (data: CreatePageFormValues) => {
     setIsLoading(true);
