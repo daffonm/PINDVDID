@@ -7,7 +7,25 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { Check, Dumbbell, Globe, ShoppingCart, Workflow } from 'lucide-react';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import {
+  Check,
+  Minus,
+  Dumbbell,
+  Globe,
+  ShoppingCart,
+  Workflow,
+  Sparkles,
+  Shield,
+  LifeBuoy,
+  Settings,
+  Plus,
+} from 'lucide-react';
 
 const plans = [
   {
@@ -118,6 +136,88 @@ const plans = [
   },
 ];
 
+const comparisonPlans = [
+  { name: 'Single', price: 'Rp 12.900/bln', popular: false },
+  { name: 'Basic', price: 'Rp 24.900/bln', popular: true },
+  { name: 'Business', price: 'Rp 38.900/bln', popular: false },
+  { name: 'Cloud Startup', price: 'Rp 116.900/bln', popular: false },
+];
+
+const featureSections = [
+  {
+    title: 'Fitur unggulan',
+    icon: <Sparkles className="h-5 w-5 mr-3" />,
+    features: [
+      {
+        name: 'Managed hosting untuk WordPress',
+        values: [true, true, true, true],
+      },
+      {
+        name: 'Gratis coba Horizons selama 7 hari',
+        values: [false, true, true, true],
+      },
+      { name: 'Website Builder Hostinger', values: [false, true, true, true] },
+      {
+        name: 'Gratis migrasi website otomatis',
+        values: [true, true, true, true],
+      },
+      { name: 'Gratis SSL unlimited', values: [true, true, true, true] },
+      { name: 'Backup mingguan', values: [true, true, true, true] },
+      { name: 'WooCommerce', values: [false, true, true, true] },
+      { name: 'AI SEO tersedia', values: [true, true, true, true] },
+      { name: 'Gratis CDN', values: [false, false, true, true] },
+      { name: 'Dedicated IP', values: [false, false, false, true] },
+      { name: 'Bantuan prioritas', values: [false, false, true, true] },
+    ],
+  },
+  {
+    title: 'Managed hosting untuk WordPress',
+    icon: <Globe className="h-5 w-5 mr-3" />,
+    features: [],
+  },
+  {
+    title: 'Website Builder Hostinger',
+    icon: <Workflow className="h-5 w-5 mr-3" />,
+    features: [],
+  },
+  {
+    title: 'Keamanan',
+    icon: <Shield className="h-5 w-5 mr-3" />,
+    features: [],
+  },
+  {
+    title: 'Bantuan & layanan',
+    icon: <LifeBuoy className="h-5 w-5 mr-3" />,
+    features: [],
+  },
+  {
+    title: 'Fitur teknis',
+    icon: <Settings className="h-5 w-5 mr-3" />,
+    features: [],
+  },
+];
+
+const FeatureRow = ({
+  name,
+  values,
+}: {
+  name: string;
+  values: boolean[];
+}) => (
+  <div className="grid grid-cols-5 items-center border-b py-4">
+    <span className="text-sm col-span-1 underline decoration-dashed underline-offset-4 cursor-pointer hover:text-primary transition-colors">{name}</span>
+    {values.map((hasFeature, index) => (
+      <div key={index} className="flex justify-center items-center">
+        {hasFeature ? (
+          <Check className="h-6 w-6 text-green-500" />
+        ) : (
+          <Minus className="h-6 w-6 text-muted-foreground" />
+        )}
+      </div>
+    ))}
+  </div>
+);
+
 export default function PricingPage() {
   return (
     <div className="bg-background text-foreground">
@@ -149,9 +249,7 @@ export default function PricingPage() {
             <div
               key={plan.name}
               className={`relative flex flex-col rounded-xl border-2 p-6 shadow-lg ${
-                plan.popular
-                  ? 'border-primary'
-                  : 'border-border'
+                plan.popular ? 'border-primary' : 'border-border'
               }`}
             >
               {plan.popular && (
@@ -159,40 +257,44 @@ export default function PricingPage() {
                   Popular
                 </div>
               )}
-               {plan.bestFor && !plan.popular && (
+              {plan.bestFor && !plan.popular && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 transform rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground">
                   {plan.bestFor}
                 </div>
               )}
-              
+
               <div className="flex items-center space-x-2">
                 {plan.icon}
                 <h3 className="text-2xl font-bold">{plan.name}</h3>
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">{plan.description}</p>
-              
+              <p className="mt-2 text-sm text-muted-foreground">
+                {plan.description}
+              </p>
+
               <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
                 Special Offer
               </div>
 
               <div className="mt-4 text-center">
-                <span className="text-4xl font-bold">
-                  Rp{plan.price}
-                </span>
+                <span className="text-4xl font-bold">Rp{plan.price}</span>
                 <span className="ml-1 text-lg text-muted-foreground line-through">
                   {plan.originalPrice}
                 </span>
-                <p className="mt-2 text-xs text-muted-foreground">{plan.billingDesc}</p>
-                <p className="text-xs text-muted-foreground">{plan.billingDesc2}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {plan.billingDesc}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {plan.billingDesc2}
+                </p>
               </div>
 
               <Button className="mt-6 w-full" size="lg">
                 {plan.buttonText}
               </Button>
               <Separator className="my-6" />
-              
+
               <ul className="space-y-4 text-sm">
-                <li className='font-bold'>{plan.storage} storage</li>
+                <li className="font-bold">{plan.storage} storage</li>
                 {plan.features.map((feature, index) => (
                   <li key={index} className="flex items-start">
                     <Check className="mr-3 h-5 w-5 flex-shrink-0 text-primary" />
@@ -200,9 +302,80 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
-
             </div>
           ))}
+        </div>
+      </div>
+
+      <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Bandingkan paket
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Lihat perbandingan fitur dan harga dari setiap paket.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <div className="min-w-[1000px]">
+            <div className="sticky top-16 bg-background z-10 py-4 grid grid-cols-5 gap-4 items-end border-b-2">
+              <div className="col-span-1"></div>
+              {comparisonPlans.map((plan, index) => (
+                <div key={index} className="text-center space-y-3">
+                  {plan.popular && (
+                    <span className="inline-block bg-purple-200 text-purple-800 text-xs font-semibold px-2 py-1 rounded-full">
+                      POPULER
+                    </span>
+                  )}
+                  <h3 className="text-lg font-bold">{plan.name}</h3>
+                  <p className="text-sm">{plan.price}</p>
+                  <Button
+                    variant={plan.popular ? 'default' : 'outline'}
+                    className={`w-full ${plan.popular ? 'bg-accent hover:bg-accent/90' : ''}`}
+                  >
+                    Pilih paket
+                  </Button>
+                </div>
+              ))}
+            </div>
+
+            <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
+              {featureSections.map((section, sectionIndex) => (
+                <AccordionItem
+                  value={`item-${sectionIndex}`}
+                  key={sectionIndex}
+                >
+                  <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                    <div className="grid grid-cols-5 w-full items-center">
+                      <div className="col-span-1 flex items-center">
+                        {section.icon}
+                        <span>{section.title}</span>
+                      </div>
+                      <div className="col-start-5 flex justify-center">
+                         <Plus className="h-5 w-5 transition-transform duration-200 group-[[data-state=open]]:rotate-45" />
+                      </div>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    {section.features.length > 0 ? (
+                      section.features.map((feature, featureIndex) => (
+                        <FeatureRow
+                          key={featureIndex}
+                          name={feature.name}
+                          values={feature.values}
+                        />
+                      ))
+                    ) : (
+                      <div className="text-muted-foreground p-4 border-b">
+                        More features coming soon.
+                      </div>
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </div>
     </div>
