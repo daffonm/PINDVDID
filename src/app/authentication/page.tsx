@@ -19,7 +19,7 @@ import { SignUpStep4 } from '@/components/auth/sign-up-step-4';
 import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { type SignUpSchema, signUpSchema, signUpStep1Schema, signUpStep2Schema, signUpStep3Schema, signUpStep4Schema } from '@/lib/validation/auth';
+import { type SignUpSchema, signUpSchema } from '@/lib/validation/auth';
 import { auth, db } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 
@@ -44,14 +44,14 @@ export default function AuthenticationPage() {
     mode: "onChange"
   });
 
-  const { trigger, getValues } = methods;
+  const { trigger } = methods;
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
   const authUiImage = getImage('auth-ui-screenshot');
   
   const handleNextStep = async () => {
-    let fieldsToValidate: (keyof SignUpSchema)[] = [];
+    let fieldsToValidate: (keyof SignUpSchema)[] | undefined = undefined;
     switch (signUpStep) {
         case 1:
             fieldsToValidate = ['email'];
