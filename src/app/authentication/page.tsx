@@ -53,11 +53,7 @@ export default function AuthenticationPage() {
   const authUiImage = getImage('auth-ui-screenshot');
   
   const handleNextStep = async () => {
-    const currentSchema = stepSchemas[signUpStep - 1];
-    const fieldsToValidate = 'shape' in currentSchema ? Object.keys(currentSchema.shape) : [];
-    
-    // @ts-ignore
-    const isValid = await trigger(fieldsToValidate);
+    const isValid = await trigger();
 
     if (isValid) {
       handleAnimation(signUpStep + 1);
