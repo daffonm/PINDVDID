@@ -19,6 +19,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore';
+import { CategorySelection } from './category-selection';
 
 const createPageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
@@ -34,7 +35,7 @@ interface CreatePageDialogProps {
   onPageCreated: () => void;
 }
 
-interface Interest {
+export interface Interest {
     id: string;
     name: string;
 }
@@ -135,8 +136,8 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
             />
             {errors.name && <p className="col-span-4 text-red-500 text-sm text-right">{errors.name.message}</p>}
           </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="category" className="text-right">
+          <div className="grid grid-cols-4 items-start gap-4">
+            <Label htmlFor="category" className="text-right pt-2">
               Category
             </Label>
             <div className="col-span-3">
@@ -146,20 +147,12 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
                   Browse Category
                 </Button>
               </div>
-              {isBrowsingCategories && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {categories.map((category) => (
-                    <Button
-                      key={category.id}
-                      type="button"
-                      variant={selectedCategory === category.name ? 'default' : 'outline'}
-                      size="sm"
-                      onClick={() => handleSelectCategory(category.name)}
-                    >
-                      {category.name}
-                    </Button>
-                  ))}
-                </div>
+               {isBrowsingCategories && (
+                <CategorySelection 
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={handleSelectCategory}
+                />
               )}
             </div>
           </div>
