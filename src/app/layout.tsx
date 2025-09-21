@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { NotificationBar } from '@/components/layout/notification-bar';
 import './globals.css';
 
 // export const metadata: Metadata = {
@@ -37,7 +38,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        {showHeaderFooter && <Header />}
+        {showHeaderFooter && (
+          <>
+            <NotificationBar />
+            <Header />
+          </>
+        )}
         <main>{children}</main>
         {showHeaderFooter && <Footer />}
         <Toaster />
