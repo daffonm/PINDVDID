@@ -51,18 +51,25 @@ export default function AuthenticationPage() {
   const authUiImage = getImage('auth-ui-screenshot');
   
   const handleNextStep = async () => {
-    let isValid = false;
-    if (signUpStep === 1) {
-      isValid = await trigger(['email']);
-    } else if (signUpStep === 2) {
-      isValid = await trigger(['password', 'confirmPassword']);
-    } else if (signUpStep === 3) {
-      isValid = await trigger(['username', 'name', 'phone']);
-    } else if (signUpStep === 4) {
-      isValid = await trigger(['interests']);
-    } else {
-      isValid = await trigger();
+    let fieldsToValidate: (keyof SignUpSchema)[] = [];
+    switch (signUpStep) {
+        case 1:
+            fieldsToValidate = ['email'];
+            break;
+        case 2:
+            fieldsToValidate = ['password', 'confirmPassword'];
+            break;
+        case 3:
+            fieldsToValidate = ['username', 'name', 'phone'];
+            break;
+        case 4:
+            fieldsToValidate = ['interests'];
+            break;
+        default:
+            break;
     }
+
+    const isValid = await trigger(fieldsToValidate);
 
     if (isValid) {
       handleAnimation(signUpStep + 1);
