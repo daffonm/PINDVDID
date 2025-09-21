@@ -122,40 +122,41 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
             Give your new page a name and assign it to a category.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="name" className="text-right">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 py-4">
+          <div className="space-y-2">
+            <Label htmlFor="name">
               Name
             </Label>
             <Controller
               name="name"
               control={control}
               render={({ field }) => (
-                <Input id="name" {...field} className="col-span-3" />
+                <Input id="name" {...field} />
               )}
             />
-            {errors.name && <p className="col-span-4 text-red-500 text-sm text-right">{errors.name.message}</p>}
+            {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
           </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="category" className="text-right">
+
+          <div className="space-y-2">
+            <Label>
               Category
             </Label>
-            <div className="col-span-3 flex items-center">
+            <div className="flex items-center">
               <p className="text-sm text-muted-foreground">{selectedCategory}</p>
               <Button variant="link" type="button" className="p-0 h-auto ml-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
                 Browse Category
               </Button>
             </div>
           </div>
+          
           {isBrowsingCategories && (
-            <div className="col-start-2 col-span-3">
-              <CategorySelection 
+            <CategorySelection 
                 categories={categories}
                 selectedCategory={selectedCategory}
                 onSelectCategory={handleSelectCategory}
-              />
-            </div>
+            />
           )}
+
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => setIsOpen(false)}>Cancel</Button>
             <Button type="submit" disabled={isLoading}>
