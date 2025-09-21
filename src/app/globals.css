@@ -153,9 +153,10 @@
 }
 
 .scrolling-container:hover .animate-scroll-left-infinite {
-  animation-play-state: paused;
+  animation-duration: 80s;
 }
 
 .animate-scroll-left-infinite {
   animation: scroll-left 20s linear infinite;
+  transition: animation-duration 1s ease-out;
 }
