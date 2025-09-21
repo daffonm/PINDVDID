@@ -46,7 +46,7 @@ export function DashboardSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 bg-green-50/50 text-foreground p-4 flex flex-col">
+    <aside className="w-64 bg-sidebar text-sidebar-foreground p-4 flex flex-col border-r">
       <div className="text-3xl font-bold mb-8 text-primary">PINDVD</div>
       <nav className="flex-1 space-y-2">
         <p className="text-xs text-muted-foreground px-4 mb-2">MENU</p>
@@ -57,8 +57,8 @@ export function DashboardSidebar() {
             className={cn(
               'flex items-center px-4 py-2 rounded-lg text-sm font-medium',
               pathname === item.href
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'hover:bg-green-100'
+                ? 'bg-sidebar-active text-sidebar-active-foreground shadow-sm'
+                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground'
             )}
           >
             <item.icon className="h-5 w-5 mr-3" />
@@ -78,8 +78,8 @@ export function DashboardSidebar() {
             className={cn(
               'flex items-center px-4 py-2 rounded-lg text-sm font-medium',
               pathname === item.href
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'hover:bg-green-100'
+                ? 'bg-sidebar-active text-sidebar-active-foreground shadow-sm'
+                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground'
             )}
           >
             <item.icon className="h-5 w-5 mr-3" />

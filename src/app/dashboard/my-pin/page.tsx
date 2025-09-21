@@ -47,7 +47,7 @@ export default function MyPinPage() {
               <Share2 className="mr-2 h-4 w-4" />
               Share
             </Button>
-            <Button size="sm" className="bg-green-500 hover:bg-green-600 text-white">
+            <Button size="sm">
               <Wand2 className="mr-2 h-4 w-4" />
               Customize URL
             </Button>
@@ -68,7 +68,7 @@ export default function MyPinPage() {
             </div>
           </div>
           <div>
-            <Button variant="secondary" className="bg-green-100 text-green-700 font-semibold hover:bg-green-200">
+            <Button variant="secondary" className="font-semibold">
               Home
             </Button>
           </div>
@@ -84,8 +84,8 @@ export default function MyPinPage() {
           <Card>
             <CardContent className="p-3 flex items-center gap-3">
               <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-              <div className="p-2 bg-green-100 rounded-md">
-                <Type className="h-5 w-5 text-green-600" />
+              <div className="p-2 bg-muted rounded-md">
+                <Type className="h-5 w-5 text-primary" />
               </div>
               <p className="flex-grow font-semibold">TEXT</p>
               <Button variant="ghost" size="icon">
@@ -110,8 +110,8 @@ export default function MyPinPage() {
           </div>
           <CardContent className="p-4 space-y-4">
             <div className="flex flex-col items-center text-center space-y-2">
-                <div className="bg-green-500 rounded-full p-3">
-                    <User className="h-6 w-6 text-white" />
+                <div className="bg-primary rounded-full p-3">
+                    <User className="h-6 w-6 text-primary-foreground" />
                 </div>
                 <p className="font-semibold">@daffonm</p>
             </div>
@@ -129,7 +129,7 @@ export default function MyPinPage() {
       <div className="fixed bottom-8 right-8">
         <Button
           size="icon"
-          className="rounded-full w-14 h-14 bg-green-500 hover:bg-green-600"
+          className="rounded-full w-14 h-14"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
