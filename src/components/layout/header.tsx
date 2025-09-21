@@ -64,7 +64,7 @@ export function Header() {
         </div>
         <div className="flex items-center space-x-4">
           <Link href="/authentication">
-            <Button variant="ghost">Log In</Button>
+            <Button className="text-primary-foreground bg-[linear-gradient(260deg,rgba(4,12,89,1)_0%,rgba(9,9,121,1)_35%,rgba(0,187,255,1)_100%)]">Log In</Button>
           </Link>
           <Link href="/authentication">
             <Button>Sign Up</Button>
