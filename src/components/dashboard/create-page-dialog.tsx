@@ -102,8 +102,8 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
               Category
             </Label>
             <div className="col-span-3 flex items-center space-x-2">
-              <Button variant="link" type="button" className="p-0 h-auto">Browse Category</Button>
               <p className="text-sm text-muted-foreground">Any</p>
+              <Button variant="link" type="button" className="p-0 h-auto">Browse Category</Button>
             </div>
           </div>
           <DialogFooter>
