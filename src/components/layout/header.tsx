@@ -53,9 +53,9 @@ export function Header() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+                    className="nav-link text-xs font-medium uppercase tracking-wider"
                   >
-                    {item.name}
+                    <span className="nav-link-inner">{item.name}</span>
                   </Link>
                 </li>
               ))}
