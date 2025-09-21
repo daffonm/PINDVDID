@@ -58,6 +58,65 @@ export default function AppearancePage() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2 space-y-8">
         <h1 className="text-3xl font-bold">Appearance</h1>
+
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <h3 className="font-medium text-lg">Layout</h3>
+            <Badge variant="secondary">PRO</Badge>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            This change will affect your product detail page as well
+          </p>
+
+          <RadioGroup defaultValue="classic" className="grid grid-cols-3 gap-4">
+            <div>
+              <RadioGroupItem value="classic" id="classic-layout" className="peer sr-only" />
+              <Label
+                htmlFor="classic-layout"
+                className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
+              >
+                <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-between p-2">
+                    <div className="w-full h-10 bg-muted-foreground/20 rounded-sm flex items-center justify-center">
+                        <ImageIcon className="h-6 w-6 text-muted-foreground" />
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <div className="w-8 h-8 rounded-full bg-muted-foreground/20 flex items-center justify-center">
+                            <User className="h-4 w-4 text-muted-foreground" />
+                        </div>
+                        <p className="text-xs text-muted-foreground">@username</p>
+                    </div>
+                </div>
+                <span className="mt-2 font-semibold">Classic</span>
+              </Label>
+            </div>
+            <div>
+              <RadioGroupItem value="modern" id="modern-layout" className="peer sr-only" />
+              <Label
+                htmlFor="modern-layout"
+                className="relative flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 cursor-not-allowed opacity-50"
+              >
+                <Lock className="absolute top-2 right-2 h-4 w-4 text-muted-foreground" />
+                <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-center p-2 text-center">
+                   <div className="text-xs text-primary font-semibold p-2 bg-primary/10 rounded-md">Upgrade to PRO</div>
+                </div>
+                <span className="mt-2 font-semibold">Modern (without bar)</span>
+              </Label>
+            </div>
+            <div>
+              <RadioGroupItem value="clean" id="clean-layout" className="peer sr-only" />
+              <Label
+                htmlFor="clean-layout"
+                className="relative flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 cursor-not-allowed opacity-50"
+              >
+                 <Lock className="absolute top-2 right-2 h-4 w-4 text-muted-foreground" />
+                 <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-center p-2 text-center">
+                   <div className="text-xs text-primary font-semibold p-2 bg-primary/10 rounded-md">Upgrade to PRO</div>
+                </div>
+                <span className="mt-2 font-semibold">Clean (no profile picture)</span>
+              </Label>
+            </div>
+          </RadioGroup>
+        </div>
         
         <Card>
           <CardContent className="p-4 flex items-center gap-2">
@@ -144,65 +203,6 @@ export default function AppearancePage() {
              </div>
         </Card>
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <h3 className="font-medium text-lg">Layout</h3>
-            <Badge variant="secondary">PRO</Badge>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            This change will affect your product detail page as well
-          </p>
-
-          <RadioGroup defaultValue="classic" className="grid grid-cols-3 gap-4">
-            <div>
-              <RadioGroupItem value="classic" id="classic-layout" className="peer sr-only" />
-              <Label
-                htmlFor="classic-layout"
-                className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
-              >
-                <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-between p-2">
-                    <div className="w-full h-10 bg-muted-foreground/20 rounded-sm flex items-center justify-center">
-                        <ImageIcon className="h-6 w-6 text-muted-foreground" />
-                    </div>
-                    <div className="flex flex-col items-center gap-1">
-                        <div className="w-8 h-8 rounded-full bg-muted-foreground/20 flex items-center justify-center">
-                            <User className="h-4 w-4 text-muted-foreground" />
-                        </div>
-                        <p className="text-xs text-muted-foreground">@username</p>
-                    </div>
-                </div>
-                <span className="mt-2 font-semibold">Classic</span>
-              </Label>
-            </div>
-            <div>
-              <RadioGroupItem value="modern" id="modern-layout" className="peer sr-only" />
-              <Label
-                htmlFor="modern-layout"
-                className="relative flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 cursor-not-allowed opacity-50"
-              >
-                <Lock className="absolute top-2 right-2 h-4 w-4 text-muted-foreground" />
-                <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-center p-2 text-center">
-                   <div className="text-xs text-primary font-semibold p-2 bg-primary/10 rounded-md">Upgrade to PRO</div>
-                </div>
-                <span className="mt-2 font-semibold">Modern (without bar)</span>
-              </Label>
-            </div>
-            <div>
-              <RadioGroupItem value="clean" id="clean-layout" className="peer sr-only" />
-              <Label
-                htmlFor="clean-layout"
-                className="relative flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 cursor-not-allowed opacity-50"
-              >
-                 <Lock className="absolute top-2 right-2 h-4 w-4 text-muted-foreground" />
-                 <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-center p-2 text-center">
-                   <div className="text-xs text-primary font-semibold p-2 bg-primary/10 rounded-md">Upgrade to PRO</div>
-                </div>
-                <span className="mt-2 font-semibold">Clean (no profile picture)</span>
-              </Label>
-            </div>
-          </RadioGroup>
-        </div>
-
         <div className="grid grid-cols-2 gap-8">
             <div className="space-y-2">
                 <h3 className="font-medium">Banner</h3>
@@ -284,7 +284,3 @@ export default function AppearancePage() {
     </div>
   );
 }
-
-    
-
-    
