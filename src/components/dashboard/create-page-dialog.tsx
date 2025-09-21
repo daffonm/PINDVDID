@@ -20,10 +20,12 @@ import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore';
 import { CategorySelection } from './category-selection';
+import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const createPageSchema = z.object({
   name: z.string().min(1, 'Page name is required'),
-  category: z.string(),
+  categories: z.array(z.string()),
 });
 
 type CreatePageFormValues = z.infer<typeof createPageSchema>;
@@ -55,10 +57,10 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
     watch,
   } = useForm<CreatePageFormValues>({
     resolver: zodResolver(createPageSchema),
-    defaultValues: { name: '', category: 'Any' },
+    defaultValues: { name: '', categories: [] },
   });
   
-  const selectedCategory = watch('category');
+  const selectedCategories = watch('categories');
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -75,16 +77,19 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
     fetchCategories();
   }, []);
 
-  const handleSelectCategory = (categoryName: string) => {
-    setValue('category', categoryName, { shouldValidate: true });
-    setIsBrowsingCategories(false);
+  const toggleCategory = (categoryName: string) => {
+    const newCategories = selectedCategories.includes(categoryName)
+      ? selectedCategories.filter((c) => c !== categoryName)
+      : [...selectedCategories, categoryName];
+    setValue('categories', newCategories, { shouldValidate: true });
   };
 
   const onSubmit = async (data: CreatePageFormValues) => {
     setIsLoading(true);
     try {
       await addDoc(collection(db, `users/${userId}/createdPages`), {
-        ...data,
+        name: data.name,
+        categories: data.categories,
         createdAt: serverTimestamp(),
       });
       toast({
@@ -138,22 +143,34 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
           </div>
 
           <div className="space-y-2">
-            <Label>
-              Category
-            </Label>
-            <div className="flex items-center">
-              <p className="text-sm text-muted-foreground">{selectedCategory}</p>
-              <Button variant="link" type="button" className="p-0 h-auto ml-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
-                Browse Category
-              </Button>
+             <div className="flex items-center">
+                <Label>Category</Label>
+                 <Button variant="link" type="button" className="p-0 h-auto ml-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
+                    Browse Category
+                </Button>
+            </div>
+            <div className="flex items-center min-h-[40px] rounded-md border border-input p-2">
+              {selectedCategories.length === 0 ? (
+                <p className="text-sm text-muted-foreground">Any</p>
+              ) : (
+                <ScrollArea className="w-full whitespace-nowrap">
+                    <div className="flex space-x-2">
+                        {selectedCategories.map((category) => (
+                        <Badge key={category} variant="secondary">
+                            {category}
+                        </Badge>
+                        ))}
+                    </div>
+                </ScrollArea>
+              )}
             </div>
           </div>
           
           {isBrowsingCategories && (
             <CategorySelection 
                 categories={categories}
-                selectedCategory={selectedCategory}
-                onSelectCategory={handleSelectCategory}
+                selectedCategories={selectedCategories}
+                onSelectCategory={toggleCategory}
             />
           )}
 
