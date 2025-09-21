@@ -15,10 +15,10 @@ export function PhonePreview() {
           <div className="h-full w-full overflow-hidden rounded-[22px] bg-black">
             <div className="relative h-full w-full bg-white">
                 {/* Notch */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-black rounded-b-xl"></div>
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-black rounded-b-xl z-20"></div>
                 
                 {/* Header */}
-                <div className="absolute top-0 left-0 right-0 h-14 bg-gray-800 px-4 flex justify-between items-center text-white mt-7">
+                <div className="absolute top-0 left-0 right-0 h-14 bg-gray-800 px-4 flex justify-between items-center text-white">
                     <p className="font-semibold">Home</p>
                     <Search className="h-5 w-5" />
                 </div>
