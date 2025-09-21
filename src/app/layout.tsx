@@ -1,3 +1,4 @@
+
 "use client";
 import type { Metadata } from 'next';
 import { usePathname } from 'next/navigation';
@@ -21,7 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const showHeaderFooter = pathname !== '/authentication';
+  const showHeaderFooter =
+    !pathname.startsWith('/authentication') && !pathname.startsWith('/dashboard');
 
   useEffect(() => {
     // This is to initialize the firebase app
