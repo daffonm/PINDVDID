@@ -12,7 +12,7 @@ export function NotificationBar() {
   }
 
   return (
-    <div className="relative bg-lime-300 px-4 py-3 text-center text-sm font-medium text-black">
+    <div className="relative bg-black px-4 py-3 text-center text-sm font-medium text-white">
       <span>
         Time to convert clicks into customers.{' '}
         <Link href="#" className="underline">
