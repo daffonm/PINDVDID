@@ -65,6 +65,7 @@ export default {
         },
         'greenish-gray': {
           '700': '#52665A',
+          '800': '#4A5C53'
         }
       },
       borderRadius: {
