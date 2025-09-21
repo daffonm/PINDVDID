@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -18,6 +20,8 @@ import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { type SignUpSchema, signUpSchema, signUpStep1Schema, signUpStep2Schema, signUpStep3Schema, signUpStep4Schema } from '@/lib/validation/auth';
+import { auth, db } from '@/lib/firebase';
+import { useToast } from '@/hooks/use-toast';
 
 const stepSchemas = [signUpStep1Schema, signUpStep2Schema, signUpStep3Schema, signUpStep4Schema, signUpSchema];
 
@@ -26,6 +30,7 @@ export default function AuthenticationPage() {
   const [signUpStep, setSignUpStep] = useState(1);
   const [animationClass, setAnimationClass] = useState('animate-in fade-in');
   const router = useRouter();
+  const { toast } = useToast();
   
   const methods = useForm<SignUpSchema>({
     resolver: zodResolver(stepSchemas[signUpStep - 1]),
@@ -104,8 +109,30 @@ export default function AuthenticationPage() {
     setAnimationClass('animate-in fade-in');
   };
 
-  const handleFinishSignUp = () => {
-    router.push('/pricing');
+  const handleFinishSignUp = async (data: SignUpSchema) => {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+      const user = userCredential.user;
+
+      await setDoc(doc(db, 'users', user.uid), {
+        email: data.email,
+        username: data.username,
+        name: data.name,
+        phone: data.phone,
+        interest: data.interests,
+        createdAt: serverTimestamp(),
+        darkMode: false,
+      });
+      
+      router.push('/pricing');
+    } catch (error: any) {
+      console.error("Error signing up: ", error);
+      toast({
+        title: "Sign-up failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   };
   
   const renderSignUpStep = () => {
@@ -135,7 +162,7 @@ export default function AuthenticationPage() {
     }
     if (signUpStep === 5) {
       return (
-        <Button type="button" className="w-full" onClick={handleFinishSignUp}>
+        <Button type="submit" className="w-full">
           Finish
         </Button>
       );
