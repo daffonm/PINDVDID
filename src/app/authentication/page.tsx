@@ -1,9 +1,12 @@
+
 "use client";
 
 import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import { useForm, FormProvider } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SignInForm } from '@/components/auth/sign-in-form';
@@ -14,27 +17,61 @@ import { SignUpStep4 } from '@/components/auth/sign-up-step-4';
 import { SignUpStep5 } from '@/components/auth/sign-up-step-5';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { type SignUpSchema, signUpSchema, signUpStep1Schema, signUpStep2Schema, signUpStep3Schema } from '@/lib/validation/auth';
 
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [signUpStep, setSignUpStep] = useState(1);
   const [animationClass, setAnimationClass] = useState('animate-in fade-in');
-  const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const router = useRouter();
+  
+  const methods = useForm<SignUpSchema>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+      confirmPassword: '',
+      username: '',
+      name: '',
+      phone: '',
+      interests: [],
+    },
+  });
+
+  const { trigger } = methods;
 
   const getImage = (id: string) => PlaceHolderImages.find((img) => img.id === id);
   const authImage = getImage('auth-image');
   const authUiImage = getImage('auth-ui-screenshot');
+  
+  const handleNextStep = async () => {
+    let isValid = false;
+    if (signUpStep === 1) {
+      isValid = await trigger(['email']);
+    } else if (signUpStep === 2) {
+      isValid = await trigger(['password', 'confirmPassword']);
+    } else if (signUpStep === 3) {
+      isValid = await trigger(['username', 'name', 'phone']);
+    } else {
+        isValid = true;
+    }
+
+    if (isValid) {
+      handleAnimation(signUpStep + 1);
+    }
+  };
+
 
   const handleAnimation = (newStep: number) => {
     const currentDirection = newStep > signUpStep ? 'next' : 'prev';
-    setDirection(currentDirection);
-
-    setAnimationClass(currentDirection === 'next' ? 'animate-out fade-out-to-left' : 'animate-out fade-out-to-right');
+    const slideOutClass = currentDirection === 'next' ? 'animate-out fade-out-to-left' : 'animate-out fade-out-to-right';
+    const slideInClass = currentDirection === 'next' ? 'animate-in fade-in-from-right' : 'animate-in fade-in-from-left';
+    
+    setAnimationClass(slideOutClass);
 
     setTimeout(() => {
       setSignUpStep(newStep);
-      setAnimationClass(currentDirection === 'next' ? 'animate-in fade-in-from-right' : 'animate-in fade-in-from-left');
+      setAnimationClass(slideInClass);
     }, 300);
   };
 
@@ -86,7 +123,7 @@ export default function AuthenticationPage() {
   const renderActionButton = () => {
     if (signUpStep < 5) {
       return (
-        <Button type="button" className="w-full" onClick={() => handleAnimation(signUpStep + 1)}>
+        <Button type="button" className="w-full" onClick={handleNextStep}>
           Continue
         </Button>
       );
@@ -116,31 +153,33 @@ export default function AuthenticationPage() {
               <SignInForm onSignUpClick={handleSignUpClick} />
             </div>
           ) : (
-            <div className="flex flex-col justify-center h-[550px]">
-              <div className="flex justify-center items-center space-x-2">
-                  <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
-                  <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
-                  <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
-                  <div className={`w-2 h-2 rounded-full ${signUpStep === 4 ? 'bg-foreground' : 'bg-muted'}`}></div>
-                  <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
-              </div>
-              
-              <div className="flex-grow flex flex-col justify-center">
-                <div className={cn("transition-all duration-300", animationClass)}>
-                  {renderSignUpStep()}
+            <FormProvider {...methods}>
+              <form onSubmit={methods.handleSubmit(handleFinishSignUp)} className="flex flex-col justify-center h-[550px]">
+                <div className="flex justify-center items-center space-x-2">
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 1 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 2 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 3 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 4 ? 'bg-foreground' : 'bg-muted'}`}></div>
+                    <div className={`w-2 h-2 rounded-full ${signUpStep === 5 ? 'bg-foreground' : 'bg-muted'}`}></div>
                 </div>
-              </div>
+                
+                <div className="flex-grow flex flex-col justify-center">
+                  <div className={cn("transition-all duration-300", animationClass)}>
+                    {renderSignUpStep()}
+                  </div>
+                </div>
 
-              <div className="mt-auto">
-                {renderActionButton()}
-                <div className="mt-4 text-center text-sm">
-                  Already have an account?{' '}
-                  <button onClick={handleSignInClick} className="underline">
-                    Sign In
-                  </button>
+                <div className="mt-auto">
+                  {renderActionButton()}
+                  <div className="mt-4 text-center text-sm">
+                    Already have an account?{' '}
+                    <button onClick={handleSignInClick} className="underline" type="button">
+                      Sign In
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </form>
+            </FormProvider>
           )}
         </div>
       </div>
@@ -178,3 +217,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    

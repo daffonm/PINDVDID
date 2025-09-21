@@ -1,20 +1,27 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useFormContext } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from '@/components/ui/form';
+import type { SignUpSchema } from '@/lib/validation/auth';
 
 const interests = ['Food', 'Photography', 'Technology', 'Travel', 'Art', 'Gaming'];
 
 export function SignUpStep4() {
-  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+  const { control, setValue, watch } = useFormContext<SignUpSchema>();
+  const selectedInterests = watch('interests') || [];
 
   const toggleInterest = (interest: string) => {
-    setSelectedInterests((prev) =>
-      prev.includes(interest)
-        ? prev.filter((i) => i !== interest)
-        : [...prev, interest]
-    );
+    const newInterests = selectedInterests.includes(interest)
+      ? selectedInterests.filter((i) => i !== interest)
+      : [...selectedInterests, interest];
+    setValue('interests', newInterests, { shouldValidate: true });
   };
 
   return (
@@ -25,17 +32,31 @@ export function SignUpStep4() {
           Select your interests to personalize your experience.
         </p>
       </div>
-      <div className="flex flex-wrap justify-center gap-2 mt-8">
-        {interests.map((interest) => (
-          <Button
-            key={interest}
-            variant={selectedInterests.includes(interest) ? 'default' : 'outline'}
-            onClick={() => toggleInterest(interest)}
-          >
-            {interest}
-          </Button>
-        ))}
-      </div>
+      <FormField
+        control={control}
+        name="interests"
+        render={() => (
+          <FormItem>
+            <FormControl>
+                <div className="flex flex-wrap justify-center gap-2 mt-8">
+                {interests.map((interest) => (
+                    <Button
+                    key={interest}
+                    type="button"
+                    variant={selectedInterests.includes(interest) ? 'default' : 'outline'}
+                    onClick={() => toggleInterest(interest)}
+                    >
+                    {interest}
+                    </Button>
+                ))}
+                </div>
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
     </>
   );
 }
+
+    
