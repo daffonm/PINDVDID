@@ -136,26 +136,26 @@ export function CreatePageDialog({ isOpen, setIsOpen, userId, onPageCreated }: C
             />
             {errors.name && <p className="col-span-4 text-red-500 text-sm text-right">{errors.name.message}</p>}
           </div>
-          <div className="grid grid-cols-4 items-start gap-4">
-            <Label htmlFor="category" className="text-right pt-2">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="category" className="text-right">
               Category
             </Label>
-            <div className="col-span-3">
-              <div className="flex items-center">
-                <p className="text-sm text-muted-foreground">{selectedCategory}</p>
-                <Button variant="link" type="button" className="p-0 h-auto ml-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
-                  Browse Category
-                </Button>
-              </div>
-               {isBrowsingCategories && (
-                <CategorySelection 
-                  categories={categories}
-                  selectedCategory={selectedCategory}
-                  onSelectCategory={handleSelectCategory}
-                />
-              )}
+            <div className="col-span-3 flex items-center">
+              <p className="text-sm text-muted-foreground">{selectedCategory}</p>
+              <Button variant="link" type="button" className="p-0 h-auto ml-auto" onClick={() => setIsBrowsingCategories(!isBrowsingCategories)}>
+                Browse Category
+              </Button>
             </div>
           </div>
+          {isBrowsingCategories && (
+            <div className="col-start-2 col-span-3">
+              <CategorySelection 
+                categories={categories}
+                selectedCategory={selectedCategory}
+                onSelectCategory={handleSelectCategory}
+              />
+            </div>
+          )}
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => setIsOpen(false)}>Cancel</Button>
             <Button type="submit" disabled={isLoading}>
