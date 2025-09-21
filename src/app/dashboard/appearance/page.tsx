@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { Badge } from '@/components/ui/badge';
@@ -139,7 +138,7 @@ export default function AppearancePage() {
             </div>
           </RadioGroup>
         </div>
-
+        
         <div className="grid grid-cols-2 gap-8">
             <div className="space-y-2">
                 <h3 className="font-medium">Banner</h3>
@@ -175,7 +174,7 @@ export default function AppearancePage() {
                 </Button>
             </div>
         </div>
-        
+
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <h3 className="font-medium text-lg">Template</h3>
@@ -195,7 +194,6 @@ export default function AppearancePage() {
             ))}
           </RadioGroup>
         </div>
-
 
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -238,7 +236,7 @@ export default function AppearancePage() {
                 </div>
              </div>
         </Card>
-
+        
         <div className="space-y-2">
             <h3 className="font-medium">Color</h3>
             <div className="flex items-center gap-2">
@@ -247,7 +245,7 @@ export default function AppearancePage() {
                 <Input value="#0a0a0a" className="w-40" readOnly/>
             </div>
         </div>
-        
+
         <div className="space-y-2">
             <h3 className="font-medium">Social Links</h3>
             <div className="flex flex-wrap gap-2">
