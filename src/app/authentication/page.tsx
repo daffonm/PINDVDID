@@ -53,18 +53,11 @@ export default function AuthenticationPage() {
   const authUiImage = getImage('auth-ui-screenshot');
   
   const handleNextStep = async () => {
-    let isValid = false;
-    if (signUpStep === 1) {
-      isValid = await trigger(['email']);
-    } else if (signUpStep === 2) {
-      isValid = await trigger(['password', 'confirmPassword']);
-    } else if (signUpStep === 3) {
-      isValid = await trigger(['username', 'name', 'phone']);
-    } else if (signUpStep === 4) {
-        isValid = await trigger(['interests']);
-    } else {
-        isValid = true;
-    }
+    const currentSchema = stepSchemas[signUpStep - 1];
+    const fieldsToValidate = 'shape' in currentSchema ? Object.keys(currentSchema.shape) : [];
+    
+    // @ts-ignore
+    const isValid = await trigger(fieldsToValidate);
 
     if (isValid) {
       handleAnimation(signUpStep + 1);
@@ -257,3 +250,5 @@ export default function AuthenticationPage() {
     </div>
   );
 }
+
+    
