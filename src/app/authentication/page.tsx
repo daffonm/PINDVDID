@@ -23,8 +23,6 @@ import { type SignUpSchema, signUpSchema, signUpStep1Schema, signUpStep2Schema, 
 import { auth, db } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 
-const stepSchemas = [signUpStep1Schema, signUpStep2Schema, signUpStep3Schema, signUpStep4Schema, signUpSchema];
-
 export default function AuthenticationPage() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [signUpStep, setSignUpStep] = useState(1);
