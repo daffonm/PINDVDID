@@ -165,6 +165,16 @@ export default function AppearancePage() {
                 </div>
             </div>
         </div>
+
+        <div className="space-y-2">
+            <h3 className="font-medium">About</h3>
+            <div className="relative">
+                <Textarea placeholder="I'm a Content Creator" className="pr-10"/>
+                <Button variant="ghost" size="icon" className="absolute bottom-2 right-2 h-8 w-8">
+                    <Smile className="h-5 w-5 text-muted-foreground" />
+                </Button>
+            </div>
+        </div>
         
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -228,16 +238,6 @@ export default function AppearancePage() {
                 </div>
              </div>
         </Card>
-
-        <div className="space-y-2">
-            <h3 className="font-medium">About</h3>
-            <div className="relative">
-                <Textarea placeholder="I'm a Content Creator" className="pr-10"/>
-                <Button variant="ghost" size="icon" className="absolute bottom-2 right-2 h-8 w-8">
-                    <Smile className="h-5 w-5 text-muted-foreground" />
-                </Button>
-            </div>
-        </div>
 
         <div className="space-y-2">
             <h3 className="font-medium">Color</h3>
