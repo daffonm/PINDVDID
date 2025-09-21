@@ -64,10 +64,10 @@ export function Header() {
         </div>
         <div className="flex items-center space-x-4">
           <Link href="/authentication">
-            <Button>Sign Up</Button>
+            <Button variant="ghost">Log In</Button>
           </Link>
           <Link href="/authentication">
-            <Button variant="ghost">Log In</Button>
+            <Button>Sign Up</Button>
           </Link>
         </div>
       </div>
