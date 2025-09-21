@@ -117,7 +117,7 @@ export function Header() {
               <span className="hidden sm:inline-block text-sm font-medium">
                 Welcome, {username}
               </span>
-              <Button variant="outline">Go to Dashboard</Button>
+              <Button>Go to Dashboard</Button>
               <Button variant="ghost" onClick={handleSignOut}>Sign Out</Button>
             </>
           ) : (
