@@ -12,7 +12,7 @@ interface CategorySelectionProps {
 
 export function CategorySelection({ categories, selectedCategory, onSelectCategory }: CategorySelectionProps) {
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-10 flex flex-wrap gap-2">
       {categories.map((category) => (
         <Button
           key={category.id}
