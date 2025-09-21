@@ -141,10 +141,10 @@ const plans = [
 ];
 
 const comparisonPlans = [
-  { name: 'Single', price: 'Rp 12,900/mo', popular: false },
-  { name: 'Basic', price: 'Rp 24,900/mo', popular: true },
-  { name: 'Business', price: 'Rp 38,900/mo', popular: false },
-  { name: 'Cloud Startup', price: 'Rp 116,900/mo', popular: false },
+  { name: 'Single', price: '$1.99/mo', popular: false },
+  { name: 'Basic', price: '$2.99/mo', popular: true },
+  { name: 'Business', price: '$3.99/mo', popular: false },
+  { name: 'Cloud Startup', price: '$9.99/mo', popular: false },
 ];
 
 const featureSections = [
@@ -270,30 +270,31 @@ export default function PricingPage() {
               )}
 
               <div className="flex-grow flex flex-col">
-                <div className="flex items-center space-x-2">
-                  {plan.icon}
-                  <h3 className="text-2xl font-bold">{plan.name}</h3>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground h-10">
-                  {plan.description}
-                </p>
-
-                <div className="flex-grow flex flex-col">
-                  <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
-                    Special Offer
+                  <div className="flex items-center space-x-2">
+                    {plan.icon}
+                    <h3 className="text-2xl font-bold">{plan.name}</h3>
                   </div>
+                  <p className="mt-2 text-sm text-muted-foreground h-10">
+                    {plan.description}
+                  </p>
 
-                  <div className="mt-4 text-center">
-                    <span className="text-4xl font-bold">Rp{plan.price}</span>
-                    <span className="ml-1 text-lg text-muted-foreground line-through">
-                      {plan.originalPrice}
-                    </span>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      {plan.billingDesc}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {plan.billingDesc2}
-                    </p>
+                  <div className="flex-grow flex flex-col">
+                    <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
+                      Special Offer
+                    </div>
+
+                    <div className="mt-4 text-center">
+                      <span className="text-4xl font-bold">Rp{plan.price}</span>
+                      <span className="ml-1 text-lg text-muted-foreground line-through">
+                        {plan.originalPrice}
+                      </span>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        {plan.billingDesc}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {plan.billingDesc2}
+                      </p>
+                    </div>
                   </div>
                   
                   <div className="mt-auto">
@@ -301,9 +302,7 @@ export default function PricingPage() {
                       {plan.buttonText}
                       </Button>
                   </div>
-                </div>
               </div>
-
 
               <div>
                 <Separator className="my-6" />
@@ -410,5 +409,7 @@ export default function PricingPage() {
     </div>
   );
 }
+
+    
 
     
