@@ -160,11 +160,11 @@ export default function AuthenticationPage() {
   }
   
   React.useEffect(() => {
-    methods.reset(getValues(), {
+    methods.reset(undefined, {
       // @ts-ignore
       resolver: zodResolver(stepSchemas[signUpStep - 1]),
     });
-  }, [signUpStep, methods, getValues]);
+  }, [signUpStep, methods]);
 
 
   return (
