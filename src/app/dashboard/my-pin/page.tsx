@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -60,7 +59,7 @@ export default function MyPinPage() {
       }
     });
     return () => unsubscribe();
-  }, [selectedPage]);
+  }, []);
 
   const handlePageCreated = () => {
     if (user) {
