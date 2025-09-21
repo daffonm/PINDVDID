@@ -137,61 +137,61 @@ const plans = [
 ];
 
 const comparisonPlans = [
-  { name: 'Single', price: 'Rp 12.900/bln', popular: false },
-  { name: 'Basic', price: 'Rp 24.900/bln', popular: true },
-  { name: 'Business', price: 'Rp 38.900/bln', popular: false },
-  { name: 'Cloud Startup', price: 'Rp 116.900/bln', popular: false },
+  { name: 'Single', price: 'Rp 12,900/mo', popular: false },
+  { name: 'Basic', price: 'Rp 24,900/mo', popular: true },
+  { name: 'Business', price: 'Rp 38,900/mo', popular: false },
+  { name: 'Cloud Startup', price: 'Rp 116,900/mo', popular: false },
 ];
 
 const featureSections = [
   {
-    title: 'Fitur unggulan',
+    title: 'Top Features',
     icon: <Sparkles className="h-5 w-5 mr-3" />,
     features: [
       {
-        name: 'Managed hosting untuk WordPress',
+        name: 'Managed WordPress Hosting',
         values: [true, true, true, true],
       },
       {
-        name: 'Gratis coba Horizons selama 7 hari',
+        name: 'Free 7-day Horizons trial',
         values: [false, true, true, true],
       },
-      { name: 'Website Builder Hostinger', values: [false, true, true, true] },
+      { name: 'Hostinger Website Builder', values: [false, true, true, true] },
       {
-        name: 'Gratis migrasi website otomatis',
+        name: 'Free automatic website migration',
         values: [true, true, true, true],
       },
-      { name: 'Gratis SSL unlimited', values: [true, true, true, true] },
-      { name: 'Backup mingguan', values: [true, true, true, true] },
+      { name: 'Free unlimited SSL', values: [true, true, true, true] },
+      { name: 'Weekly backups', values: [true, true, true, true] },
       { name: 'WooCommerce', values: [false, true, true, true] },
-      { name: 'AI SEO tersedia', values: [true, true, true, true] },
-      { name: 'Gratis CDN', values: [false, false, true, true] },
+      { name: 'AI SEO available', values: [true, true, true, true] },
+      { name: 'Free CDN', values: [false, false, true, true] },
       { name: 'Dedicated IP', values: [false, false, false, true] },
-      { name: 'Bantuan prioritas', values: [false, false, true, true] },
+      { name: 'Priority support', values: [false, false, true, true] },
     ],
   },
   {
-    title: 'Managed hosting untuk WordPress',
+    title: 'Managed WordPress Hosting',
     icon: <Globe className="h-5 w-5 mr-3" />,
     features: [],
   },
   {
-    title: 'Website Builder Hostinger',
+    title: 'Hostinger Website Builder',
     icon: <Workflow className="h-5 w-5 mr-3" />,
     features: [],
   },
   {
-    title: 'Keamanan',
+    title: 'Security',
     icon: <Shield className="h-5 w-5 mr-3" />,
     features: [],
   },
   {
-    title: 'Bantuan & layanan',
+    title: 'Help & Services',
     icon: <LifeBuoy className="h-5 w-5 mr-3" />,
     features: [],
   },
   {
-    title: 'Fitur teknis',
+    title: 'Technical Features',
     icon: <Settings className="h-5 w-5 mr-3" />,
     features: [],
   },
@@ -310,10 +310,10 @@ export default function PricingPage() {
       <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Bandingkan paket
+            Compare plans
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Lihat perbandingan fitur dan harga dari setiap paket.
+            See a comparison of features and prices for each plan.
           </p>
         </div>
 
@@ -325,7 +325,7 @@ export default function PricingPage() {
                 <div key={index} className="text-center space-y-3">
                   {plan.popular && (
                     <span className="inline-block bg-purple-200 text-purple-800 text-xs font-semibold px-2 py-1 rounded-full">
-                      POPULER
+                      POPULAR
                     </span>
                   )}
                   <h3 className="text-lg font-bold">{plan.name}</h3>
@@ -334,7 +334,7 @@ export default function PricingPage() {
                     variant={plan.popular ? 'default' : 'outline'}
                     className={`w-full ${plan.popular ? 'bg-accent hover:bg-accent/90' : ''}`}
                   >
-                    Pilih paket
+                    Select plan
                   </Button>
                 </div>
               ))}
