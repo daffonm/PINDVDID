@@ -9,6 +9,7 @@ import { NotificationBar } from '@/components/layout/notification-bar';
 import './globals.css';
 import { useEffect } from 'react';
 import { app } from '@/lib/firebase';
+import { LayoutProvider } from '@/components/layout/layout-provider';
 
 // export const metadata: Metadata = {
 //   title: 'PINDVD | Global Branding Agency',
@@ -21,9 +22,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
-  const showHeaderFooter =
-    !pathname.startsWith('/authentication') && !pathname.startsWith('/dashboard');
 
   useEffect(() => {
     // This is to initialize the firebase app
@@ -46,14 +44,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        {showHeaderFooter && (
-          <>
-            <NotificationBar />
-            <Header />
-          </>
-        )}
-        <main>{children}</main>
-        {showHeaderFooter && <Footer />}
+        <LayoutProvider>
+          {children}
+        </LayoutProvider>
         <Toaster />
       </body>
     </html>
