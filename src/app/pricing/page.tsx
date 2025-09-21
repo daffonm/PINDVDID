@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -268,38 +269,41 @@ export default function PricingPage() {
                 </div>
               )}
 
-              <div className="flex items-center space-x-2">
-                {plan.icon}
-                <h3 className="text-2xl font-bold">{plan.name}</h3>
-              </div>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {plan.description}
-              </p>
-
               <div className="flex-grow flex flex-col">
-                <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
-                  Special Offer
+                <div className="flex items-center space-x-2">
+                  {plan.icon}
+                  <h3 className="text-2xl font-bold">{plan.name}</h3>
                 </div>
+                <p className="mt-2 text-sm text-muted-foreground h-10">
+                  {plan.description}
+                </p>
 
-                <div className="mt-4 text-center">
-                  <span className="text-4xl font-bold">Rp{plan.price}</span>
-                  <span className="ml-1 text-lg text-muted-foreground line-through">
-                    {plan.originalPrice}
-                  </span>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {plan.billingDesc}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {plan.billingDesc2}
-                  </p>
-                </div>
-                
-                <div className="mt-auto">
-                    <Button className="mt-6 w-full" size="lg">
-                    {plan.buttonText}
-                    </Button>
+                <div className="flex-grow flex flex-col">
+                  <div className="mt-6 rounded-lg bg-green-100 p-2 text-center text-sm text-green-800 font-semibold">
+                    Special Offer
+                  </div>
+
+                  <div className="mt-4 text-center">
+                    <span className="text-4xl font-bold">Rp{plan.price}</span>
+                    <span className="ml-1 text-lg text-muted-foreground line-through">
+                      {plan.originalPrice}
+                    </span>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      {plan.billingDesc}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {plan.billingDesc2}
+                    </p>
+                  </div>
+                  
+                  <div className="mt-auto">
+                      <Button className="mt-6 w-full" size="lg">
+                      {plan.buttonText}
+                      </Button>
+                  </div>
                 </div>
               </div>
+
 
               <div>
                 <Separator className="my-6" />
@@ -406,3 +410,5 @@ export default function PricingPage() {
     </div>
   );
 }
+
+    
