@@ -35,6 +35,36 @@
       "description": "Screenshot of a user interface",
       "imageUrl": "https://picsum.photos/seed/auth-ui/600/400",
       "imageHint": "ui design"
+    },
+    {
+      "id": "influencer-clippers",
+      "description": "LA Clippers logo",
+      "imageUrl": "https://picsum.photos/seed/clippers/200/200",
+      "imageHint": "basketball logo"
+    },
+    {
+      "id": "influencer-selena",
+      "description": "Portrait of Selena Gomez",
+      "imageUrl": "https://picsum.photos/seed/selena/200/200",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "influencer-makeup",
+      "description": "Woman with artistic blue makeup",
+      "imageUrl": "https://picsum.photos/seed/makeup/200/200",
+      "imageHint": "woman makeup"
+    },
+    {
+      "id": "influencer-hbo",
+      "description": "HBO logo",
+      "imageUrl": "https://picsum.photos/seed/hbo/200/200",
+      "imageHint": "hbo logo"
+    },
+    {
+      "id": "influencer-comedy-central",
+      "description": "Comedy Central logo",
+      "imageUrl": "https://picsum.photos/seed/comedy/200/200",
+      "imageHint": "comedy central logo"
     }
   ]
 }
