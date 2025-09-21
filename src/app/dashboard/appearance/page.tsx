@@ -174,6 +174,26 @@ export default function AppearancePage() {
                 </Button>
             </div>
         </div>
+        
+        <div className="space-y-2">
+            <h3 className="font-medium">Color</h3>
+            <div className="flex items-center gap-2">
+                <div className="w-10 h-10 rounded-md border flex items-center justify-center" style={{backgroundColor: '#0a0a0a'}}>
+                </div>
+                <Input value="#0a0a0a" className="w-40" readOnly/>
+            </div>
+        </div>
+
+        <div className="space-y-2">
+            <h3 className="font-medium">Social Links</h3>
+            <div className="flex flex-wrap gap-2">
+                {socialLinks.map(link => (
+                    <Button key={link} variant="outline" className="rounded-full">
+                        {link}
+                    </Button>
+                ))}
+            </div>
+        </div>
 
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -237,26 +257,6 @@ export default function AppearancePage() {
              </div>
         </Card>
         
-        <div className="space-y-2">
-            <h3 className="font-medium">Color</h3>
-            <div className="flex items-center gap-2">
-                <div className="w-10 h-10 rounded-md border flex items-center justify-center" style={{backgroundColor: '#0a0a0a'}}>
-                </div>
-                <Input value="#0a0a0a" className="w-40" readOnly/>
-            </div>
-        </div>
-
-        <div className="space-y-2">
-            <h3 className="font-medium">Social Links</h3>
-            <div className="flex flex-wrap gap-2">
-                {socialLinks.map(link => (
-                    <Button key={link} variant="outline" className="rounded-full">
-                        {link}
-                    </Button>
-                ))}
-            </div>
-        </div>
-
       </div>
 
       <div className="lg:sticky top-6">
