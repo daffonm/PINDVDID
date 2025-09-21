@@ -33,7 +33,7 @@ export default function AuthenticationPage() {
   const { toast } = useToast();
   
   const methods = useForm<SignUpSchema>({
-    resolver: zodResolver(stepSchemas[signUpStep - 1]),
+    resolver: zodResolver(signUpSchema),
     defaultValues: {
       email: '',
       password: '',
@@ -53,7 +53,18 @@ export default function AuthenticationPage() {
   const authUiImage = getImage('auth-ui-screenshot');
   
   const handleNextStep = async () => {
-    const isValid = await trigger();
+    let isValid = false;
+    if (signUpStep === 1) {
+      isValid = await trigger(['email']);
+    } else if (signUpStep === 2) {
+      isValid = await trigger(['password', 'confirmPassword']);
+    } else if (signUpStep === 3) {
+      isValid = await trigger(['username', 'name', 'phone']);
+    } else if (signUpStep === 4) {
+      isValid = await trigger(['interests']);
+    } else {
+      isValid = await trigger();
+    }
 
     if (isValid) {
       handleAnimation(signUpStep + 1);
@@ -158,14 +169,6 @@ export default function AuthenticationPage() {
     }
     return null;
   }
-  
-  React.useEffect(() => {
-    methods.reset(undefined, {
-      // @ts-ignore
-      resolver: zodResolver(stepSchemas[signUpStep - 1]),
-    });
-  }, [signUpStep, methods]);
-
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
