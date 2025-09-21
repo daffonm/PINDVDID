@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -219,6 +222,8 @@ const FeatureRow = ({
 );
 
 export default function PricingPage() {
+  const [showComparison, setShowComparison] = useState(false);
+
   return (
     <div className="bg-background text-foreground">
       <div className="container mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
@@ -308,75 +313,88 @@ export default function PricingPage() {
       </div>
 
       <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Compare plans
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            See a comparison of features and prices for each plan.
-          </p>
-        </div>
-
-        <div className="overflow-x-auto">
-          <div className="min-w-[1000px]">
-            <div className="sticky top-16 bg-background z-10 py-4 grid grid-cols-5 gap-4 items-end border-b-2">
-              <div className="col-span-1"></div>
-              {comparisonPlans.map((plan, index) => (
-                <div key={index} className="text-center space-y-3">
-                  {plan.popular && (
-                    <span className="inline-block bg-purple-200 text-purple-800 text-xs font-semibold px-2 py-1 rounded-full">
-                      POPULAR
-                    </span>
-                  )}
-                  <h3 className="text-lg font-bold">{plan.name}</h3>
-                  <p className="text-sm">{plan.price}</p>
-                  <Button
-                    variant={plan.popular ? 'default' : 'outline'}
-                    className={`w-full ${plan.popular ? 'bg-accent hover:bg-accent/90' : ''}`}
-                  >
-                    Select plan
-                  </Button>
-                </div>
-              ))}
+        {!showComparison ? (
+          <div className="text-center">
+            <Button
+              size="lg"
+              onClick={() => setShowComparison(true)}
+            >
+              Compare Plans
+            </Button>
+          </div>
+        ) : (
+          <div>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                Compare plans
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                See a comparison of features and prices for each plan.
+              </p>
             </div>
 
-            <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
-              {featureSections.map((section, sectionIndex) => (
-                <AccordionItem
-                  value={`item-${sectionIndex}`}
-                  key={sectionIndex}
-                >
-                  <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-                    <div className="grid grid-cols-5 w-full items-center">
-                      <div className="col-span-1 flex items-center">
-                        {section.icon}
-                        <span>{section.title}</span>
-                      </div>
-                      <div className="col-start-5 flex justify-center">
-                         <Plus className="h-5 w-5 transition-transform duration-200 group-[[data-state=open]]:rotate-45" />
-                      </div>
+            <div className="overflow-x-auto">
+              <div className="min-w-[1000px]">
+                <div className="sticky top-16 bg-background z-10 py-4 grid grid-cols-5 gap-4 items-end border-b-2">
+                  <div className="col-span-1"></div>
+                  {comparisonPlans.map((plan, index) => (
+                    <div key={index} className="text-center space-y-3">
+                      {plan.popular && (
+                        <span className="inline-block bg-purple-200 text-purple-800 text-xs font-semibold px-2 py-1 rounded-full">
+                          POPULAR
+                        </span>
+                      )}
+                      <h3 className="text-lg font-bold">{plan.name}</h3>
+                      <p className="text-sm">{plan.price}</p>
+                      <Button
+                        variant={plan.popular ? 'default' : 'outline'}
+                        className={`w-full ${plan.popular ? 'bg-accent hover:bg-accent/90' : ''}`}
+                      >
+                        Select plan
+                      </Button>
                     </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    {section.features.length > 0 ? (
-                      section.features.map((feature, featureIndex) => (
-                        <FeatureRow
-                          key={featureIndex}
-                          name={feature.name}
-                          values={feature.values}
-                        />
-                      ))
-                    ) : (
-                      <div className="text-muted-foreground p-4 border-b">
-                        More features coming soon.
-                      </div>
-                    )}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+                  ))}
+                </div>
+
+                <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
+                  {featureSections.map((section, sectionIndex) => (
+                    <AccordionItem
+                      value={`item-${sectionIndex}`}
+                      key={sectionIndex}
+                    >
+                      <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                        <div className="grid grid-cols-5 w-full items-center">
+                          <div className="col-span-1 flex items-center">
+                            {section.icon}
+                            <span>{section.title}</span>
+                          </div>
+                          <div className="col-start-5 flex justify-center">
+                            <Plus className="h-5 w-5 transition-transform duration-200 group-[[data-state=open]]:rotate-45" />
+                          </div>
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        {section.features.length > 0 ? (
+                          section.features.map((feature, featureIndex) => (
+                            <FeatureRow
+                              key={featureIndex}
+                              name={feature.name}
+                              values={feature.values}
+                            />
+                          ))
+                        ) : (
+                          <div className="text-muted-foreground p-4 border-b">
+                            More features coming soon.
+                          </div>
+                        )}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
