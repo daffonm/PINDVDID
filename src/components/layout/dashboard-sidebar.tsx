@@ -24,22 +24,22 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
-  { name: 'Home', href: '/dashboard', icon: Home, active: true },
-  { name: 'My Pin', href: '#', icon: LinkIcon },
-  { name: 'Appearance', href: '#', icon: Palette },
-  { name: 'Statistics', href: '#', icon: BarChart2 },
-  { name: 'Orders', href: '#', icon: ListOrdered, badge: 0 },
-  { name: 'My Purchase', href: '#', icon: ShoppingBag, badge: 0 },
-  { name: 'Tutorials', href: '#', icon: BookOpen },
-  { name: 'Settings', href: '#', icon: Settings },
+  { name: 'Home', href: '/dashboard', icon: Home },
+  { name: 'My Pin', href: '/dashboard/my-pin', icon: LinkIcon },
+  { name: 'Appearance', href: '/dashboard/appearance', icon: Palette },
+  { name: 'Statistics', href: '/dashboard/statistics', icon: BarChart2 },
+  { name: 'Orders', href: '/dashboard/orders', icon: ListOrdered, badge: 0 },
+  { name: 'My Purchase', href: '/dashboard/my-purchase', icon: ShoppingBag, badge: 0 },
+  { name: 'Tutorials', href: '/dashboard/tutorials', icon: BookOpen },
+  { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
 const marketingTools = [
-  { name: 'Affiliates', href: '#', icon: Users },
-  { name: 'E-Mail Marketing', href: '#', icon: Mail },
-  { name: 'WhatsApp Blast', href: '#', icon: MessageSquare },
-  { name: 'Automate Workflow', href: '#', icon: Repeat, beta: true },
-  { name: 'Vouchers', href: '#', icon: Ticket },
+  { name: 'Affiliates', href: '/dashboard/affiliates', icon: Users },
+  { name: 'E-Mail Marketing', href: '/dashboard/email-marketing', icon: Mail },
+  { name: 'WhatsApp Blast', href: '/dashboard/whatsapp-blast', icon: MessageSquare },
+  { name: 'Automate Workflow', href: '/dashboard/automate-workflow', icon: Repeat, beta: true },
+  { name: 'Vouchers', href: '/dashboard/vouchers', icon: Ticket },
 ];
 
 export function DashboardSidebar() {
