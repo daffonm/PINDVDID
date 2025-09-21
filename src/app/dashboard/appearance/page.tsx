@@ -18,8 +18,8 @@ import {
   Lock,
   Upload,
   Smile,
-  Search,
   Info,
+  Bell
 } from 'lucide-react';
 import { PhonePreview } from '@/components/dashboard/phone-preview';
 
@@ -85,7 +85,12 @@ export default function AppearancePage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2 space-y-8">
-        <h1 className="text-3xl font-bold">Appearance</h1>
+        <div className="flex justify-between items-center">
+            <h1 className="text-3xl font-bold">Appearance</h1>
+            <Button variant="ghost" size="icon">
+                <Bell className="h-6 w-6" />
+            </Button>
+        </div>
 
         <Card>
           <CardContent className="p-4 flex items-center gap-2">
@@ -401,7 +406,7 @@ export default function AppearancePage() {
                   className="h-12 w-full"
                   style={{
                     backgroundImage:
-                      "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMzAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCA1MEwzMDAgNTBMMzAwIDIuNDE2MjdMMjcyLjI1IDguODMwMTJMMjU2LjUgMS42NTY4NUwyNDAuNzUgOC44MzAxMkwyMjUgMS42NTYjg1TDIwOS4yNSA4LjgzMDEyTDE5My41IDEuNjU2ODVMMTcyLjc1IDguODMwMTJMMTYyIDEuNjU2ODVMMTQ2LjI1IDguODMwMTJMMTMwLjUgMS42NTYjg1TExNC43NSA4LjgzMDEyTDk5IDEuNjU2ODVMODMuMjUgOC44MzAxMkw0NC4yNSAxNC4xNDVMNjcuNSA4LjgzAxMkwyMi41IDEuNjU2ODVMMCAyLjQxNjI3VjUwWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==')",
+                      "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMzAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCA1MEwzMDAgNTBMMzAwIDIuNDE2MjdMMjcyLjI1IDguODMwMTJMMjU2LjUgMS42NTY4NUwyNDAuNzUgOC44MzAxMkwyMjUgMS42NTY4NUwyMDkuMjUgOC44MzAxMkwxOTMuNSAxLjY1Njg1TDE3Mi4jc1IDguODMwMTJMMTYyIDEuNjU2ODVMMTQ2LjI1IDguODMwMTJMMTMwLjUgMS42NTY4NUwyMTQgeDUgOC44MzAxMkw5OSAxLjY1Njg1TDgzLjI1IDguODMwMTJMNjQuMjUgMTQuMTQ1TDY3LjUgOC44MzAxMkwyMi41IDEuNjU2ODVMMCAyLjQxNjI3VjUwWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==')",
                   }}
                 ></div>
               </div>

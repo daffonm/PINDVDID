@@ -1,9 +1,8 @@
 
 'use client';
 
-import { Bell, Search } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { Button } from '../ui/button';
-import { Input } from '../ui/input';
 
 export function DashboardHeader() {
   return (

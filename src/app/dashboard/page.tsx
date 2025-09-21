@@ -6,7 +6,6 @@ import Image from 'next/image';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -30,9 +29,7 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Dot,
 } from 'recharts';
-import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const chartData = [
@@ -60,22 +57,17 @@ const chartData = [
   { date: '21 Sep', views: 0, clicks: 0 },
 ];
 
-const CustomDot = (props: any) => {
-  const { cx, cy, stroke, payload, value } = props;
-  if (value > 0) {
-    return (
-      <Dot cx={cx} cy={cy} r={4} fill={stroke} stroke={stroke} strokeWidth={2} />
-    );
-  }
-  return null;
-};
-
 export default function DashboardPage() {
   const userImage = PlaceHolderImages.find((img) => img.id === 'creator-daffon');
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Home</h1>
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-bold">Home</h1>
+        <Button variant="ghost" size="icon">
+          <Bell className="h-6 w-6" />
+        </Button>
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <Card>

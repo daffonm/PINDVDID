@@ -26,13 +26,19 @@ import {
   Download,
   Search,
   FileText,
+  Bell
 } from 'lucide-react';
 
 export default function OrdersPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2 space-y-6">
-        <h1 className="text-3xl font-bold">Orders</h1>
+        <div className="flex justify-between items-center">
+            <h1 className="text-3xl font-bold">Orders</h1>
+            <Button variant="ghost" size="icon">
+                <Bell className="h-6 w-6" />
+            </Button>
+        </div>
         
         <Card>
           <CardContent className="p-4 flex items-center gap-2">
