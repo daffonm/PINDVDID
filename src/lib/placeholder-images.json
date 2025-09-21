@@ -96,6 +96,12 @@
       "description": "Placeholder image 5",
       "imageUrl": "https://picsum.photos/seed/placeholder5/200/200",
       "imageHint": "nature detail"
+    },
+    {
+      "id": "service-digital-marketing",
+      "description": "Illustration of a person on a computer screen with a megaphone, representing digital marketing.",
+      "imageUrl": "https://picsum.photos/seed/digital-marketing/600/400",
+      "imageHint": "digital marketing"
     }
   ]
 }
