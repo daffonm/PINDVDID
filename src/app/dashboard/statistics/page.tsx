@@ -4,6 +4,8 @@
 import {
   AlertCircle,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   Share2,
   Wand2,
   Search,
@@ -233,6 +235,50 @@ export default function StatisticsPage() {
                     <Area type="monotone" dataKey="salesValue" stroke="var(--color-sales-value)" fill="url(#colorSalesValue)" style={{'--color-sales-value': 'hsl(173, 58%, 39%)'} as React.CSSProperties} />
                 </AreaChart>
               </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <CardTitle>Page Views</CardTitle>
+              <Button variant="outline" size="sm">
+                <Calendar className="mr-2 h-4 w-4" />
+                Choose Date
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent className="h-24 flex items-center justify-center">
+            <div className="flex items-center space-x-1">
+              <Button variant="outline" size="icon">
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button variant="outline" size="icon">
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <CardTitle>Social Icon Clicks</CardTitle>
+              <Button variant="outline" size="sm">
+                <Calendar className="mr-2 h-4 w-4" />
+                Choose Date
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent className="h-24 flex items-center justify-center">
+            <div className="flex items-center space-x-1">
+              <Button variant="outline" size="icon">
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button variant="outline" size="icon">
+                <ChevronRight className="h-4 w-4" />
+              </Button>
             </div>
           </CardContent>
         </Card>
