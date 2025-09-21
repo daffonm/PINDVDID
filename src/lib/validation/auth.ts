@@ -1,6 +1,11 @@
 
 import { z } from 'zod';
 
+export const signInSchema = z.object({
+  email: z.string().email({ message: 'Please enter a valid email address.' }),
+  password: z.string().min(1, { message: 'Password is required.' }),
+});
+
 export const signUpStep1Schema = z.object({
   email: z.string().email({ message: 'Please enter a valid email address.' }),
 });
@@ -23,15 +28,7 @@ export const signUpStep4Schema = z.object({
     interests: z.array(z.string()).min(1, { message: 'Please select at least one interest.' }),
 });
 
-export const signUpSchema = z.object({
-  email: z.string().email(),
-  password: z.string(),
-  confirmPassword: z.string(),
-  username: z.string(),
-  name: z.string(),
-  phone: z.string(),
-  interests: z.array(z.string()),
-});
+export const signUpSchema = signUpStep1Schema.merge(signUpStep2Schema).merge(signUpStep3Schema).merge(signUpStep4Schema);
 
 
 export type SignUpSchema = z.infer<typeof signUpSchema>;
