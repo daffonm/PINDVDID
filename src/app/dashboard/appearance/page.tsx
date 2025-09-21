@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +18,22 @@ import {
   Upload,
   Smile,
   Search,
+  Info
 } from 'lucide-react';
+
+const templates = [
+    { name: "I'm Feeling Lucky", id: 'lucky', pro: true, style: 'dashed' },
+    { name: 'Classic', id: 'classic', pro: false },
+    { name: 'City Vibes', id: 'city', pro: false },
+    { name: 'Splash Wave', id: 'splash', pro: false },
+    { name: 'Purple Doodle', id: 'purple', pro: true },
+    { name: 'Orange Doodle', id: 'orange', pro: true },
+    { name: 'Sunset Mountain', id: 'sunset', pro: true },
+    { name: 'Pink Sea', id: 'pinksea', pro: true },
+    { name: 'Grinch', id: 'grinch', pro: true },
+    { name: 'Funky', id: 'funky', pro: true },
+    { name: 'Tropics', id: 'tropics', pro: true },
+]
 
 export default function AppearancePage() {
   const socialLinks = [
@@ -67,6 +83,69 @@ export default function AppearancePage() {
 
         <div className="space-y-4">
           <div className="flex items-center gap-2">
+            <h3 className="font-medium text-lg">Template</h3>
+          </div>
+          <RadioGroup defaultValue="classic" className="grid grid-cols-4 gap-4">
+            {templates.map(template => (
+                 <div key={template.id}>
+                    <RadioGroupItem value={template.id} id={template.id} className="peer sr-only" disabled={template.pro} />
+                    <Label htmlFor={template.id} className={`relative flex flex-col items-center justify-center rounded-md border-2 bg-popover p-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary ${template.pro ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
+                        {template.pro && <Lock className="absolute top-1 right-1 h-3 w-3 text-muted-foreground" />}
+                        <Card className={`w-full h-36 flex items-center justify-center ${template.style === 'dashed' ? 'border-dashed' : ''}`}>
+                            <span className="text-sm font-semibold">{template.name === "I'm Feeling Lucky" && "I'm Feeling Lucky"}</span>
+                        </Card>
+                        <span className="mt-2 text-sm font-semibold">{template.name}</span>
+                    </Label>
+                 </div>
+            ))}
+          </RadioGroup>
+        </div>
+
+
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <h3 className="font-medium text-lg">Custom appearance</h3>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Completely customize your Lynk profile. Change your background with colours, gradients and images. Choose a button style, change the typeface and more.
+          </p>
+        </div>
+        
+        <Card className="p-6">
+            <h3 className="font-medium text-lg mb-4">Background</h3>
+            <div className="grid grid-cols-3 gap-4 mb-4">
+                <div className="flex flex-col items-center">
+                    <div className="w-full h-24 rounded-lg bg-teal-500 mb-2"></div>
+                    <p className="text-sm font-semibold">Flat Color</p>
+                </div>
+                <div className="flex flex-col items-center">
+                    <div className="w-full h-24 rounded-lg bg-gradient-to-b from-teal-400 to-teal-600 mb-2"></div>
+                    <p className="text-sm font-semibold">Gradient Up</p>
+                </div>
+                <div className="flex flex-col items-center">
+                    <div className="w-full h-24 rounded-lg bg-gradient-to-t from-teal-400 to-teal-600 mb-2"></div>
+                    <p className="text-sm font-semibold">Gradient Down</p>
+                </div>
+            </div>
+            <Card className="border-dashed flex flex-col items-center justify-center p-6 text-center bg-muted/50 mb-4">
+                <ImageIcon className="h-8 w-8 text-muted-foreground mb-2"/>
+                <p className="text-sm font-semibold">Upload Image</p>
+            </Card>
+            <div className="flex items-center gap-2">
+                <Info className="h-4 w-4 text-muted-foreground"/>
+                <p className="text-xs text-muted-foreground">Upload image</p>
+            </div>
+             <div className="mt-4">
+                <Label htmlFor="bgColor" className="text-sm font-medium">Background Color</Label>
+                <div className="flex items-center gap-2 mt-1">
+                    <div className="w-10 h-10 rounded-md border" style={{backgroundColor: '#459a86'}}></div>
+                    <Input id="bgColor" value="#459a86" readOnly/>
+                </div>
+             </div>
+        </Card>
+
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
             <h3 className="font-medium text-lg">Layout</h3>
             <Badge variant="secondary">PRO</Badge>
           </div>
@@ -76,9 +155,9 @@ export default function AppearancePage() {
 
           <RadioGroup defaultValue="classic" className="grid grid-cols-3 gap-4">
             <div>
-              <RadioGroupItem value="classic" id="classic" className="peer sr-only" />
+              <RadioGroupItem value="classic" id="classic-layout" className="peer sr-only" />
               <Label
-                htmlFor="classic"
+                htmlFor="classic-layout"
                 className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
               >
                 <div className="w-24 h-32 rounded-lg bg-muted flex flex-col items-center justify-between p-2">
@@ -96,9 +175,9 @@ export default function AppearancePage() {
               </Label>
             </div>
             <div>
-              <RadioGroupItem value="modern" id="modern" className="peer sr-only" />
+              <RadioGroupItem value="modern" id="modern-layout" className="peer sr-only" />
               <Label
-                htmlFor="modern"
+                htmlFor="modern-layout"
                 className="relative flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 cursor-not-allowed opacity-50"
               >
                 <Lock className="absolute top-2 right-2 h-4 w-4 text-muted-foreground" />
@@ -109,9 +188,9 @@ export default function AppearancePage() {
               </Label>
             </div>
             <div>
-              <RadioGroupItem value="clean" id="clean" className="peer sr-only" />
+              <RadioGroupItem value="clean" id="clean-layout" className="peer sr-only" />
               <Label
-                htmlFor="clean"
+                htmlFor="clean-layout"
                 className="relative flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 cursor-not-allowed opacity-50"
               >
                  <Lock className="absolute top-2 right-2 h-4 w-4 text-muted-foreground" />
@@ -205,3 +284,5 @@ export default function AppearancePage() {
     </div>
   );
 }
+
+    
