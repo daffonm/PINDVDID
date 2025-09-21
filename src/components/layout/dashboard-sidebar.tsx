@@ -25,7 +25,7 @@ import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { name: 'Home', href: '/dashboard', icon: Home, active: true },
-  { name: 'My Lynk', href: '#', icon: LinkIcon },
+  { name: 'My Pin', href: '#', icon: LinkIcon },
   { name: 'Appearance', href: '#', icon: Palette },
   { name: 'Statistics', href: '#', icon: BarChart2 },
   { name: 'Orders', href: '#', icon: ListOrdered, badge: 0 },
