@@ -63,6 +63,9 @@ export default {
           hover: 'hsl(var(--sidebar-hover))',
           'hover-foreground': 'hsl(var(--sidebar-hover-foreground))',
         },
+        'greenish-gray': {
+          '700': '#52665A',
+        }
       },
       borderRadius: {
         lg: 'var(--radius)',

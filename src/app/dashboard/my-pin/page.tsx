@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import {
@@ -16,17 +17,14 @@ import {
 } from '@/components/ui/textarea';
 import {
   GripVertical,
-  Link as LinkIcon,
   MoreHorizontal,
   Plus,
-  Search,
   Settings,
   Share2,
-  Trash2,
   Type,
-  User,
   Wand2
 } from 'lucide-react';
+import { PhonePreview } from '@/components/dashboard/phone-preview';
 
 export default function MyPinPage() {
   return (
@@ -99,25 +97,8 @@ export default function MyPinPage() {
         </div>
       </div>
 
-      <div className="lg:sticky top-6">
-        <h2 className="font-semibold text-lg mb-4 text-center">Page Preview</h2>
-        <Card className="w-[320px] mx-auto overflow-hidden">
-          <div className="bg-muted h-[80px] p-4">
-            <div className="flex justify-between items-center">
-                <p className="font-semibold">Home</p>
-                <Search className="h-5 w-5 text-muted-foreground" />
-            </div>
-          </div>
-          <CardContent className="p-4 space-y-4">
-            <div className="flex flex-col items-center text-center space-y-2">
-                <div className="bg-primary rounded-full p-3">
-                    <User className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <p className="font-semibold">@daffonm</p>
-            </div>
-            <p className="text-sm">jhhh</p>
-          </CardContent>
-        </Card>
+      <div>
+        <PhonePreview />
         <div className="mt-8 flex justify-center items-center gap-4 text-sm text-muted-foreground">
             <a href="#" className="hover:underline">Terms & Conditions</a>
             <span>•</span>
