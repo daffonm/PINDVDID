@@ -139,6 +139,32 @@ export default function AppearancePage() {
             </div>
           </RadioGroup>
         </div>
+
+        <div className="grid grid-cols-2 gap-8">
+            <div className="space-y-2">
+                <h3 className="font-medium">Banner</h3>
+                <Card className="aspect-[1200/628] w-full flex flex-col items-center justify-center bg-muted/50 border-dashed relative">
+                    <ImageIcon className="h-10 w-10 text-muted-foreground" />
+                    <p className="text-sm text-muted-foreground mt-2">Optimize banner size 1200 x 628 px</p>
+                    <Button size="icon" className="absolute bottom-4 right-4 rounded-full">
+                        <Upload className="h-4 w-4"/>
+                    </Button>
+                </Card>
+            </div>
+            <div className="space-y-2">
+                <h3 className="font-medium">Profile Image</h3>
+                <div className="flex justify-center items-center">
+                    <div className="relative">
+                        <div className="w-32 h-32 rounded-full bg-muted/50 flex items-center justify-center border-dashed border-2">
+                            <User className="h-16 w-16 text-muted-foreground" />
+                        </div>
+                        <Button size="icon" className="absolute bottom-1 right-1 rounded-full">
+                            <Upload className="h-4 w-4"/>
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </div>
         
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -202,32 +228,6 @@ export default function AppearancePage() {
                 </div>
              </div>
         </Card>
-
-        <div className="grid grid-cols-2 gap-8">
-            <div className="space-y-2">
-                <h3 className="font-medium">Banner</h3>
-                <Card className="aspect-[1200/628] w-full flex flex-col items-center justify-center bg-muted/50 border-dashed relative">
-                    <ImageIcon className="h-10 w-10 text-muted-foreground" />
-                    <p className="text-sm text-muted-foreground mt-2">Optimize banner size 1200 x 628 px</p>
-                    <Button size="icon" className="absolute bottom-4 right-4 rounded-full">
-                        <Upload className="h-4 w-4"/>
-                    </Button>
-                </Card>
-            </div>
-            <div className="space-y-2">
-                <h3 className="font-medium">Profile Image</h3>
-                <div className="flex justify-center items-center">
-                    <div className="relative">
-                        <div className="w-32 h-32 rounded-full bg-muted/50 flex items-center justify-center border-dashed border-2">
-                            <User className="h-16 w-16 text-muted-foreground" />
-                        </div>
-                        <Button size="icon" className="absolute bottom-1 right-1 rounded-full">
-                            <Upload className="h-4 w-4"/>
-                        </Button>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div className="space-y-2">
             <h3 className="font-medium">About</h3>
