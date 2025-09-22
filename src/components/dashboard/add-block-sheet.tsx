@@ -85,13 +85,6 @@ const availableBlocks = Object.keys(Subclasses)
         };
 });
 
-const socialIntegrations = [
-    { name: 'Instagram', description: 'Display your posts and reels', icon: <ImageIcon src="/path/to/instagram-icon.png" alt="" width={24} height={24} /> },
-    { name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: <ImageIcon src="/path/to/tiktok-icon.png" alt="" width={24} height={24} /> },
-    { name: 'YouTube', description: 'Share YouTube videos on your Linktree', icon: <PlaySquare className="h-6 w-6" /> },
-    { name: 'Spotify', description: 'Share your latest or favorite music', icon: <ImageIcon src="/path/to/spotify-icon.png" alt="" width={24} height={24} /> },
-];
-
 export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = [] }: AddBlockSheetProps) {
   const [activeTab, setActiveTab] = useState('Suggested');
   const [categories, setCategories] = useState<BlockCategory[]>([]);
@@ -193,65 +186,52 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
           <main className="w-2/3">
             <ScrollArea className="h-full">
               <div className="p-6 space-y-8">
-                 {showMostUsed && (
-                    <div>
-                        <h3 className="text-lg font-semibold mb-4">Most Used</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {mostUsedBlockDetails.map((block) => (
-                                <div
-                                    key={`most-used-${block.type}`}
-                                    className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
-                                    onClick={() => onAddBlock(block.type)}
-                                >
-                                    <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
-                                        {block.icon}
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold">{block.name}</p>
-                                        <p className="text-sm text-muted-foreground">{block.description}</p>
-                                    </div>
+                 {activeTab === 'Suggested' && (
+                    <>
+                        {showMostUsed && (
+                            <div>
+                                <h3 className="text-lg font-semibold mb-4">Most Used</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {mostUsedBlockDetails.map((block) => (
+                                        <div
+                                            key={`most-used-${block.type}`}
+                                            className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                            onClick={() => onAddBlock(block.type)}
+                                        >
+                                            <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                                {block.icon}
+                                            </div>
+                                            <div>
+                                                <p className="font-semibold">{block.name}</p>
+                                                <p className="text-sm text-muted-foreground">{block.description}</p>
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
+                            </div>
+                        )}
+                        <div>
+                            <h3 className="text-lg font-semibold my-4">Suggested</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {availableBlocks.filter(b => b.category === 'Basic').map((block) => (
+                                    <div
+                                        key={`suggested-${block.type}`}
+                                        className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                        onClick={() => onAddBlock(block.type)}
+                                    >
+                                        <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                            {block.icon}
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold">{block.name}</p>
+                                            <p className="text-sm text-muted-foreground">{block.description}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    </>
                  )}
-
-                {activeTab === 'Suggested' && (
-                  <div>
-                    <h3 className="text-lg font-semibold my-4">Suggested</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {availableBlocks.filter(b => b.category === 'Basic').map((block) => (
-                            <div
-                                key={`suggested-${block.type}`}
-                                className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
-                                onClick={() => onAddBlock(block.type)}
-                            >
-                                <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
-                                    {block.icon}
-                                </div>
-                                <div>
-                                    <p className="font-semibold">{block.name}</p>
-                                    <p className="text-sm text-muted-foreground">{block.description}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                     <h3 className="text-lg font-semibold my-4">Social</h3>
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {socialIntegrations.map((item) => (
-                             <div key={item.name} className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors">
-                                <div className="p-2 bg-blue-200/50 rounded-lg text-blue-600 mr-4">
-                                    {item.icon}
-                                </div>
-                                <div>
-                                    <p className="font-semibold">{item.name}</p>
-                                    <p className="text-sm text-muted-foreground">{item.description}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                  </div>
-                )}
                 
                 {activeTab !== 'Suggested' && (
                     <div>
@@ -282,9 +262,3 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
     </Sheet>
   );
 }
-
-    
-
-    
-
-    
