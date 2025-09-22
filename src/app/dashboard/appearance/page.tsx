@@ -357,64 +357,6 @@ export default function AppearancePage() {
         </Card>
 
         <Card className="p-6">
-          <h3 className="font-medium text-lg mb-4">Buttons</h3>
-          <div className="space-y-6">
-            <div>
-              <Label className="text-sm font-medium">Fill</Label>
-              <div className="mt-2 h-12 w-full rounded-lg bg-foreground"></div>
-            </div>
-            <div>
-              <Label className="text-sm font-medium">Outline</Label>
-              <div className="mt-2 space-y-3">
-                <div className="h-12 w-full rounded-md border-2 border-foreground border-dashed"></div>
-                <div className="h-12 w-full rounded-lg border-2 border-foreground"></div>
-                <div className="h-12 w-full rounded-full border-2 border-foreground"></div>
-              </div>
-            </div>
-            <div>
-              <Label className="text-sm font-medium">Hard Shadow</Label>
-              <div className="mt-2 space-y-4">
-                <div className="h-12 w-full rounded-lg border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"></div>
-                <div className="h-12 w-full rounded-lg border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"></div>
-                <div className="h-12 w-full rounded-full border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"></div>
-              </div>
-            </div>
-            <div>
-              <Label className="text-sm font-medium">Soft Shadow</Label>
-              <div className="mt-2 space-y-4">
-                <div className="h-12 w-full rounded-lg border border-border shadow-md"></div>
-                <div className="h-12 w-full rounded-lg border border-border shadow-md"></div>
-                <div className="h-12 w-full rounded-full border border-border shadow-md"></div>
-              </div>
-            </div>
-            <div>
-              <Label className="text-sm font-medium">Special</Label>
-              <div className="mt-2 space-y-2">
-                <div
-                  className="h-12 w-full border-2 border-black p-1"
-                  style={{
-                    background:
-                      "url(\"data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='black' stroke-width='4' stroke-dasharray='6%2c 14' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e\")",
-                  }}
-                >
-                  <div className="h-full w-full bg-white flex justify-between items-center px-2">
-                    <span className="text-2xl font-bold">&lt;</span>
-                    <span className="text-2xl font-bold">&gt;</span>
-                  </div>
-                </div>
-                <div
-                  className="h-12 w-full"
-                  style={{
-                    backgroundImage:
-                      "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMzAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCA1MEwzMDAgNTBMMzAwIDIuNDE2MjdMMjcyLjI1IDguODMwMTJMMjU2LjUgMS42NTY4NUwyNDAuNzUgOC44MzAxMkwyMjUgMS42NTY4NUwyMDkuMjUgOC44MzAxMkwxOTMuNSAxLjY1Njg1TDE3Mi43NSIDguODMwMTJMMTYyIDEuNjU2ODVMMTQ2LjI1IDguODMwMTJMMTMwLjUgMS42NTY4NUwyMTQgeDUgOC44MzAxMkw5OSAxLjY1Njg1TDgzLjI1IDguODMwMTJMNjQuMjUgMTQuMTQ1TDY3LjUgOC44MzAxMkwyMi41IDEuNjU2ODVMMCAyLjQxNjI3VjUwWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==')",
-                  }}
-                ></div>
-              </div>
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-6">
           <h3 className="font-medium text-lg mb-4">Fonts</h3>
           <div className="grid grid-cols-4 gap-x-4 gap-y-8">
             {fonts.map((font) => (
