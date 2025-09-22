@@ -51,6 +51,7 @@ interface BlockCategory {
 
 const iconMap: Record<string, React.ReactNode> = {
     Suggested: <Lightbulb className="h-5 w-5" />,
+    Basic: <Grid3x3 className="h-5 w-5" />,
     Commerce: <Store className="h-5 w-5" />,
     Social: <Heart className="h-5 w-5" />,
     Media: <PlaySquare className="h-5 w-5" />,
@@ -130,7 +131,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetPr
   
   const blocksForTab = activeTab === 'Suggested' || activeTab === 'View all' 
     ? availableBlocks 
-    : availableBlocks.filter(block => block.category === activeTab);
+    : availableBlocks.filter(block => block.category.toLowerCase() === activeTab.toLowerCase());
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
