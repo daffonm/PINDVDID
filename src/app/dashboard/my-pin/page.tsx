@@ -33,8 +33,9 @@ import { PhonePreview } from '@/components/dashboard/phone-preview';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CreatePageDialog } from '@/components/dashboard/create-page-dialog';
 import { AddBlockSheet } from '@/components/dashboard/add-block-sheet';
-import type { Block } from '@/lib/models/block';
 import { useToast } from '@/hooks/use-toast';
+import * as Subclasses from '@/lib/models/subclass';
+import { Block } from '@/lib/models/block';
 
 // Debounce function
 const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
@@ -131,44 +132,34 @@ export default function MyPinPage() {
     if (!user || !selectedPage) return;
     setAddBlockSheetOpen(false);
 
-    let newBlockData: Omit<Block, 'blockID' | 'userID'> & { userID?: string };
+    const blockClasses: { [key: string]: new (data: any) => Block } = {
+        'text': Subclasses.TextBlock,
+        'button': Subclasses.ButtonBlock,
+        'link': Subclasses.LinkBlock,
+        'image': Subclasses.ImageBlock,
+    };
 
-    if (blockType === 'button') {
-        newBlockData = {
-            order: blocks.length,
-            isActive: true,
-            type: blockType,
-            content: '',
-            extraData: { buttonLabel: "My Button", actionUrl: "#" },
-            category: 'Basic'
-        }
-    } else if (blockType === 'link') {
-        newBlockData = {
-            order: blocks.length,
-            isActive: true,
-            type: blockType,
-            content: 'My Link',
-            extraData: { url: "#" },
-            category: 'Basic'
-        };
-    } else {
-        newBlockData = {
-            order: blocks.length,
-            isActive: true,
-            type: blockType,
-            content: '',
-            extraData: {},
-            category: 'Basic'
-        };
+    const BlockClass = blockClasses[blockType];
+    if (!BlockClass) {
+        toast({ title: "Error", description: `Unknown block type: ${blockType}`, variant: "destructive" });
+        return;
     }
 
+    const newBlockInstance = new BlockClass({
+        order: blocks.length,
+        userID: user.uid,
+    });
+    
+    // The toObject method is not available on the Block type, so we cast to any
+    const newBlockData = (newBlockInstance as any).toObject();
+    delete newBlockData.blockID; // Firestore will generate an ID
 
     try {
       const pageRef = doc(db, `users/${user.uid}/createdPages`, selectedPage);
       const blocksCollectionRef = collection(pageRef, 'createdBlocks');
-      const docRef = await addDoc(blocksCollectionRef, { ...newBlockData, userID: user.uid });
+      const docRef = await addDoc(blocksCollectionRef, newBlockData);
       
-      setBlocks(prevBlocks => [...prevBlocks, { id: docRef.id, ...newBlockData, userID: user.uid }]);
+      setBlocks(prevBlocks => [...prevBlocks, { id: docRef.id, ...newBlockData }]);
       toast({ title: "Success", description: `${blockType.charAt(0).toUpperCase() + blockType.slice(1)} block added.` });
 
     } catch (error) {

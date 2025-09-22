@@ -1,4 +1,5 @@
 
+
 import { Block, type BlockData } from './block';
 
 export interface LinkBlockData extends BlockData {
@@ -17,8 +18,9 @@ export class LinkBlock extends Block {
     super({ ...data, category: 'Basic' });
     this.type = 'link';
     this.displayName = 'LinkBlock';
-    this.url = data.extraData?.url || '';
+    this.url = data.extraData?.url || '#';
     this.icon = data.extraData?.icon || '';
+    this.content = data.content || 'My Link';
     this.extraData.url = this.url;
     this.extraData.icon = this.icon;
     this.style = {
@@ -109,7 +111,7 @@ export class ButtonBlock extends Block {
     super({ ...data, category: 'Basic' });
     this.type = 'button';
     this.displayName = 'ButtonBlock';
-    this.buttonLabel = data.extraData?.buttonLabel || 'Click Me';
+    this.buttonLabel = data.extraData?.buttonLabel || 'My Button';
     this.actionUrl = data.extraData?.actionUrl || '#';
     this.extraData.buttonLabel = this.buttonLabel;
     this.extraData.actionUrl = this.actionUrl;

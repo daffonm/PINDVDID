@@ -1,4 +1,5 @@
 
+
 export interface BlockData {
   blockID?: string;
   userID?: string;
@@ -32,5 +33,19 @@ export class Block {
     this.content = data.content || '';
     this.extraData = data.extraData || {};
     this.style = data.style || {};
+  }
+
+  toObject(): BlockData {
+    return {
+      blockID: this.blockID,
+      userID: this.userID,
+      category: this.category,
+      type: this.type,
+      order: this.order,
+      isActive: this.isActive,
+      content: this.content,
+      extraData: this.extraData,
+      style: this.style,
+    };
   }
 }
