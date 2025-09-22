@@ -4,6 +4,7 @@
 import { Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { DocumentData } from 'firebase/firestore';
+import { Button } from '../ui/button';
 
 interface PhonePreviewProps {
     username?: string | null;
@@ -62,6 +63,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                     <>
                       <Skeleton className="h-10 w-full" />
                       <Skeleton className="h-20 w-full" />
+                      <Skeleton className="h-10 w-full" />
                     </>
                   ) : (
                     blocks.filter(block => block.isActive).map(block => (
@@ -70,6 +72,11 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                           <p className="text-sm text-center text-gray-600">
                             {block.content}
                           </p>
+                        )}
+                        {block.type === 'button' && (
+                           <Button className="w-full">
+                            {block.extraData?.buttonLabel || 'Button'}
+                           </Button>
                         )}
                         {/* Other block types will be rendered here */}
                       </div>

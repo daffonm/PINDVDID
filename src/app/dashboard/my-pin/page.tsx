@@ -21,6 +21,7 @@ import {
   Eye,
   EyeOff,
   Trash2,
+  MousePointerClick,
 } from 'lucide-react';
 import {
   Popover,
@@ -129,14 +130,28 @@ export default function MyPinPage() {
     if (!user || !selectedPage) return;
     setAddBlockSheetOpen(false);
 
-    const newBlockData: Omit<Block, 'blockID' | 'userID'> & { userID?: string } = {
-        order: blocks.length,
-        isActive: true,
-        type: blockType,
-        content: '',
-        extraData: {},
-        category: ''
-    };
+    let newBlockData: Omit<Block, 'blockID' | 'userID'> & { userID?: string };
+
+    if (blockType === 'button') {
+        newBlockData = {
+            order: blocks.length,
+            isActive: true,
+            type: blockType,
+            content: '',
+            extraData: { buttonLabel: "My Button" },
+            category: 'Basic'
+        }
+    } else {
+        newBlockData = {
+            order: blocks.length,
+            isActive: true,
+            type: blockType,
+            content: '',
+            extraData: {},
+            category: 'Basic'
+        };
+    }
+
 
     try {
       const pageRef = doc(db, `users/${user.uid}/createdPages`, selectedPage);
@@ -153,11 +168,11 @@ export default function MyPinPage() {
   };
 
   const debouncedUpdateBlock = useCallback(
-    debounce(async (blockId: string, newContent: string) => {
+    debounce(async (blockId: string, dataToUpdate: DocumentData) => {
         if (!user || !selectedPage) return;
         const blockRef = doc(db, `users/${user.uid}/createdPages/${selectedPage}/createdBlocks`, blockId);
         try {
-            await updateDoc(blockRef, { content: newContent });
+            await updateDoc(blockRef, dataToUpdate);
             toast({ title: "Saved!", description: "Your changes have been saved." });
         } catch (error) {
             console.error("Error updating block:", error);
@@ -171,9 +186,16 @@ export default function MyPinPage() {
       setBlocks(prevBlocks => 
         prevBlocks.map(b => b.id === blockId ? { ...b, content: newContent } : b)
       );
-      debouncedUpdateBlock(blockId, newContent);
+      debouncedUpdateBlock(blockId, { content: newContent });
   };
   
+  const handleBlockExtraDataChange = (blockId: string, field: string, value: string) => {
+      setBlocks(prevBlocks => 
+        prevBlocks.map(b => b.id === blockId ? { ...b, extraData: { ...b.extraData, [field]: value } } : b)
+      );
+      debouncedUpdateBlock(blockId, { [`extraData.${field}`]: value });
+  };
+
   const handleToggleBlockVisibility = async (blockId: string, currentStatus: boolean) => {
     if (!user || !selectedPage) return;
     const blockRef = doc(db, `users/${user.uid}/createdPages/${selectedPage}/createdBlocks`, blockId);
@@ -207,6 +229,14 @@ export default function MyPinPage() {
         fetchPages(user);
     }
   };
+  
+  const getBlockIcon = (blockType: string) => {
+    switch (blockType) {
+        case 'text': return <Type className="h-5 w-5 text-primary" />;
+        case 'button': return <MousePointerClick className="h-5 w-5 text-primary" />;
+        default: return <Type className="h-5 w-5 text-primary" />;
+    }
+  }
 
   const hasBlocks = blocks.length > 0;
 
@@ -295,7 +325,7 @@ export default function MyPinPage() {
                   <CardContent className="p-3 flex items-center gap-3">
                     <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
                     <div className="p-2 bg-muted rounded-md">
-                      <Type className="h-5 w-5 text-primary" />
+                      {getBlockIcon(block.type)}
                     </div>
                     <p className="flex-grow font-semibold">{block.type.toUpperCase()}</p>
                     <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
@@ -326,6 +356,16 @@ export default function MyPinPage() {
                         className="bg-muted/50"
                         value={block.content}
                         onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                      />
+                    </div>
+                  )}
+                  {block.type === 'button' && (
+                    <div className="px-3 pb-3">
+                      <Input
+                        placeholder="Enter button text..."
+                        className="bg-muted/50"
+                        value={block.extraData?.buttonLabel || ''}
+                        onChange={(e) => handleBlockExtraDataChange(block.id, 'buttonLabel', e.target.value)}
                       />
                     </div>
                   )}
