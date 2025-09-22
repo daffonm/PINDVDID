@@ -69,7 +69,6 @@ const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, des
     'HeadingBlock': { icon: <Heading className="h-6 w-6" />, name: 'Heading', description: 'Add a section heading' },
     'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link', description: 'Add a link shortcut' },
     'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image', description: 'Add images' },
-    'ButtonBlock': { icon: <MousePointerClick className="h-6 w-6" />, name: 'Button', description: 'Add a call-to-action button' },
 };
   
 const availableBlocks = Object.keys(Subclasses)

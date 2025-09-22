@@ -137,7 +137,6 @@ export default function MyPinPage() {
     const blockClasses: { [key: string]: new (data: any) => Block } = {
         'text': Subclasses.TextBlock,
         'heading': Subclasses.HeadingBlock,
-        'button': Subclasses.ButtonBlock,
         'link': Subclasses.LinkBlock,
         'image': Subclasses.ImageBlock,
     };
@@ -237,7 +236,6 @@ export default function MyPinPage() {
     switch (blockType) {
         case 'text': return <Type className="h-5 w-5 text-primary" />;
         case 'heading': return <Heading className="h-5 w-5 text-primary" />;
-        case 'button': return <MousePointerClick className="h-5 w-5 text-primary" />;
         case 'link': return <LinkIcon className="h-5 w-5 text-primary" />;
         default: return <Type className="h-5 w-5 text-primary" />;
     }
@@ -376,22 +374,6 @@ export default function MyPinPage() {
                         className="bg-muted/50"
                         value={block.content}
                         onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
-                      />
-                    </div>
-                  )}
-                  {block.type === 'button' && (
-                    <div className="px-3 pb-3 space-y-2">
-                      <Input
-                        placeholder="Enter button text..."
-                        className="bg-muted/50"
-                        value={block.extraData?.buttonLabel || ''}
-                        onChange={(e) => handleBlockExtraDataChange(block.id, 'buttonLabel', e.target.value)}
-                      />
-                      <Input
-                        placeholder="Enter URL (e.g. https://example.com)"
-                        className="bg-muted/50"
-                        value={block.extraData?.actionUrl || ''}
-                        onChange={(e) => handleBlockExtraDataChange(block.id, 'actionUrl', e.target.value)}
                       />
                     </div>
                   )}

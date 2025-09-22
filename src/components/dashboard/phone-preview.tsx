@@ -30,14 +30,6 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
             {block.content}
           </h2>
         );
-      case 'button':
-        return (
-          <a href={block.extraData?.actionUrl || '#'} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', width: '100%' }}>
-            <button style={style}>
-              {block.extraData?.buttonLabel || 'Button'}
-            </button>
-          </a>
-        );
       case 'link':
         return (
           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" style={style}>
