@@ -129,7 +129,7 @@ export default function AuthenticationPage() {
         darkMode: false,
       });
       
-      router.push('/pricing');
+      router.push('/dashboard');
     } catch (error: any) {
       console.error("Error signing up: ", error);
       toast({

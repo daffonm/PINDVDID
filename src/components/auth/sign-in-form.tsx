@@ -48,7 +48,7 @@ export function SignInForm({ onSignUpClick }: SignInFormProps) {
     setIsLoading(true);
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password);
-      router.push('/');
+      router.push('/dashboard');
     } catch (error: any) {
       console.error('Error signing in:', error);
       toast({
