@@ -20,19 +20,19 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     switch (block.type) {
       case 'text':
         return (
-          <p style={style} className="text-sm">
+          <p style={style} className="text-sm w-full">
             {block.content}
           </p>
         );
       case 'heading':
         return (
-          <h2 style={style} className="text-lg font-bold">
+          <h2 style={style} className="text-lg font-bold w-full">
             {block.content}
           </h2>
         );
       case 'button':
         return (
-          <a href={block.extraData?.actionUrl || '#'} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+          <a href={block.extraData?.actionUrl || '#'} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', width: '100%' }}>
             <button style={style}>
               {block.extraData?.buttonLabel || 'Button'}
             </button>
