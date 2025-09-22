@@ -24,3 +24,31 @@ export class LinkBlock extends Block {
     this.icon = this.extraData.icon;
   }
 }
+
+export interface ImageBlockData extends BlockData {
+  extraData?: {
+    imageUrl?: string;
+    altText?: string;
+    width?: string;
+  };
+}
+
+export class ImageBlock extends Block {
+  imageUrl: string;
+  altText: string;
+  width: string;
+
+  constructor(data: Partial<ImageBlockData>) {
+    super(data);  // Inherit properties from Block class
+    this.type = 'image';  // Explicitly set the type to "image"
+    this.category = data.category || 'Commerce'; // Explicitly set the category (default to 'Commerce')
+    this.extraData.imageUrl = data.extraData?.imageUrl || '';  // URL of the image
+    this.extraData.altText = data.extraData?.altText || 'Image'; // Alt text
+    this.extraData.width = data.extraData?.width || '300px';   // Image width
+
+    // Also assign to top-level for easier access if needed
+    this.imageUrl = this.extraData.imageUrl;
+    this.altText = this.extraData.altText;
+    this.width = this.extraData.width;
+  }
+}
