@@ -91,7 +91,7 @@ export default function DashboardPage() {
               <div>
                 <p className="font-semibold">Daffon</p>
                 <p className="text-sm text-muted-foreground">
-                  https://lynk.id/daffonm
+                  https://pindvd.com/daffonm
                 </p>
               </div>
               <Button variant="outline" size="sm" className="ml-auto">

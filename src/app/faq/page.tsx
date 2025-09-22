@@ -33,7 +33,7 @@ import {
 const topFaqs = [
   {
     icon: <FileText className="h-6 w-6 text-blue-500" />,
-    text: 'Tutorial menjual produk digital di lynk.id',
+    text: 'Tutorial menjual produk digital di PINDVD',
   },
   {
     icon: <FileText className="h-6 w-6 text-purple-500" />,
@@ -42,16 +42,16 @@ const topFaqs = [
   },
   {
     icon: <Flame className="h-6 w-6 text-red-500" />,
-    text: 'Tutorial Meta Pixel dan CAPI dengan Lynk.id atau custom domain',
+    text: 'Tutorial Meta Pixel dan CAPI dengan PINDVD atau custom domain',
     hot: true,
   },
   {
     icon: <BadgePercent className="h-6 w-6 text-green-500" />,
-    text: 'Tutorial Menjadi Afiliator di lynk.id Sebagai Penjual',
+    text: 'Tutorial Menjadi Afiliator di PINDVD Sebagai Penjual',
   },
   {
     icon: <Wallet className="h-6 w-6 text-yellow-500" />,
-    text: 'Tutorial Penarikan Dana di Lynk.id',
+    text: 'Tutorial Penarikan Dana di PINDVD',
   },
 ];
 
@@ -59,29 +59,29 @@ const faqCategories = [
   {
     title: 'General',
     items: [
-      { icon: <KeyRound className="h-5 w-5" />, text: 'Tutorial Ganti/Lupa Pasword Lynk.id' },
-      { icon: <Youtube className="h-5 w-5" />, text: 'Tutorial Embed Youtube di Lynk.id' },
-      { icon: <FileText className="h-5 w-5" />, text: 'Bagaimana Memberhentikan Langganan Lynk.id Pro', tag: 'API' },
-      { icon: <ShoppingBag className="h-5 w-5" />, text: 'Bagaimana Cara Menjual Produk Di lynk.id' },
-      { icon: <User className="h-5 w-5" />, text: 'Tips Memilih Username Lynk.id Yang Baik' },
+      { icon: <KeyRound className="h-5 w-5" />, text: 'Tutorial Ganti/Lupa Pasword PINDVD' },
+      { icon: <Youtube className="h-5 w-5" />, text: 'Tutorial Embed Youtube di PINDVD' },
+      { icon: <FileText className="h-5 w-5" />, text: 'Bagaimana Memberhentikan Langganan PINDVD Pro', tag: 'API' },
+      { icon: <ShoppingBag className="h-5 w-5" />, text: 'Bagaimana Cara Menjual Produk Di PINDVD' },
+      { icon: <User className="h-5 w-5" />, text: 'Tips Memilih Username PINDVD Yang Baik' },
     ],
   },
   {
     title: 'Integration',
     items: [
-      { icon: <Flame className="h-5 w-5 text-red-500" />, text: 'Tutorial Meta Pixel dan CAPI dengan Lynk.id atau custom domain', hot: true },
+      { icon: <Flame className="h-5 w-5 text-red-500" />, text: 'Tutorial Meta Pixel dan CAPI dengan PINDVD atau custom domain', hot: true },
       { icon: <Bell className="h-5 w-5" />, text: 'Data pembelian tidak muncul di laporan Ads Meta' },
       { icon: <Settings className="h-5 w-5" />, text: 'Panduan Instalasi Google Tag Manager (GTM) dan Google Analytics 4 (GA4)', new: true },
-      { icon: <Ticket className="h-5 w-5" />, text: 'Tutorial instalasi TikTok Pixel di Lynk.id melalui Google Tag Manager', new: true },
+      { icon: <Ticket className="h-5 w-5" />, text: 'Tutorial instalasi TikTok Pixel di PINDVD melalui Google Tag Manager', new: true },
     ],
   },
   {
     title: 'Payment',
     items: [
-        { icon: <Wallet className="h-5 w-5" />, text: 'Cara Input No Rekening dan ganti no rekening di lynk.id' },
-        { icon: <KeyRound className="h-5 w-5" />, text: 'Tutorial Aktivasi Paypal lynk.id' },
-        { icon: <ShoppingBag className="h-5 w-5" />, text: 'Tutorial Upgrade PRO account lynk.id' },
-        { icon: <Wallet className="h-5 w-5" />, text: 'Tutorial Penarikan Dana di Lynk.id' },
+        { icon: <Wallet className="h-5 w-5" />, text: 'Cara Input No Rekening dan ganti no rekening di PINDVD' },
+        { icon: <KeyRound className="h-5 w-5" />, text: 'Tutorial Aktivasi Paypal PINDVD' },
+        { icon: <ShoppingBag className="h-5 w-5" />, text: 'Tutorial Upgrade PRO account PINDVD' },
+        { icon: <Wallet className="h-5 w-5" />, text: 'Tutorial Penarikan Dana di PINDVD' },
         { icon: <FileText className="h-5 w-5" />, text: "Tutorial mengatur penanggung 'convenience fee' dan durasi pembayaran" },
     ],
   },
@@ -89,17 +89,17 @@ const faqCategories = [
     title: 'Product',
     items: [
       { icon: <MessageSquare className="h-5 w-5" />, text: 'Custom Message untuk customer setelah pembelian' },
-      { icon: <Ticket className="h-5 w-5" />, text: 'Tutorial Membuat Event Online di lynk.id' },
+      { icon: <Ticket className="h-5 w-5" />, text: 'Tutorial Membuat Event Online di PINDVD' },
       { icon: <FileText className="h-5 w-5" />, text: 'Tutorial Hapus produk Affiliate' },
-      { icon: <Users className="h-5 w-5" />, text: 'Tutorial Multi Admin di Lynk.id' },
-      { icon: <Globe className="h-5 w-5" />, text: 'Tutorial custom domain di lynk.id' },
+      { icon: <Users className="h-5 w-5" />, text: 'Tutorial Multi Admin di PINDVD' },
+      { icon: <Globe className="h-5 w-5" />, text: 'Tutorial custom domain di PINDVD' },
     ],
   },
   {
     title: 'Promotion',
     items: [
-      { icon: <Sparkles className="h-5 w-5" />, text: 'Tutorial Menjadi Afiliator di lynk.id Sebagai Penjual' },
-      { icon: <MessageSquare className="h-5 w-5" />, text: 'Tutorial WhatsApp broadcast menggunakan Lynk.id' },
+      { icon: <Sparkles className="h-5 w-5" />, text: 'Tutorial Menjadi Afiliator di PINDVD Sebagai Penjual' },
+      { icon: <MessageSquare className="h-5 w-5" />, text: 'Tutorial WhatsApp broadcast menggunakan PINDVD' },
       { icon: <Mail className="h-5 w-5" />, text: 'Tutorial Mengirimkan E-Mail Broadcast' },
     ],
   },
@@ -107,9 +107,9 @@ const faqCategories = [
     title: 'Tips & Trick',
     items: [
         { icon: <Database className="h-5 w-5" />, text: 'Tutorial Mengumpulkan Database Email / Telepon' },
-        { icon: <Lightbulb className="h-5 w-5" />, text: 'Cara Mencari Produk Affiliate di Lynk.id' },
+        { icon: <Lightbulb className="h-5 w-5" />, text: 'Cara Mencari Produk Affiliate di PINDVD' },
         { icon: <Mail className="h-5 w-5" />, text: 'Email receipt - akses produk tidak diterima Customer' },
-        { icon: <Link className="h-5 w-5" />, text: 'Link Lynk.id di blok atau dihapus oleh Facebook' },
+        { icon: <Link className="h-5 w-5" />, text: 'Link PINDVD di blok atau dihapus oleh Facebook' },
         { icon: <FileText className="h-5 w-5" />, text: 'Tutorial Verifikasi Custom Domain di Meta' },
     ],
   },
@@ -122,9 +122,9 @@ export default function FaqPage() {
         <div className="max-w-3xl mx-auto">
           <Card className="bg-white/80 backdrop-blur-sm shadow-xl rounded-2xl p-8 border-green-200">
             <div className="text-center">
-              <h1 className="text-4xl font-bold text-foreground">Lynk.id Knowledge Base</h1>
+              <h1 className="text-4xl font-bold text-foreground">PINDVD Knowledge Base</h1>
               <p className="mt-2 text-muted-foreground">
-                Discover what Lynk.id can do to help you achieve your goals
+                Discover what PINDVD can do to help you achieve your goals
               </p>
             </div>
             <div className="mt-8 max-w-lg mx-auto flex">

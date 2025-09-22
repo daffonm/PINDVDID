@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import {
@@ -56,10 +55,10 @@ export default function StatisticsPage() {
           <CardContent className="p-4 flex items-center gap-2">
             <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
               <p className="text-muted-foreground text-sm font-medium pl-2">
-                My Lynkid:
+                My PINDVD:
               </p>
               <Input
-                defaultValue="https://lynk.id/daffonm"
+                defaultValue="https://pindvd.com/daffonm"
                 className="bg-transparent border-none focus-visible:ring-0 text-sm"
               />
             </div>
@@ -79,7 +78,7 @@ export default function StatisticsPage() {
           <AlertDescription>
             To see individual statistics for each product you're selling, go to{' '}
             <a href="#" className="font-semibold underline">
-              My Lynk
+              My Pin
             </a>
             , click the three-dot icon, and select the Analytics option.
           </AlertDescription>

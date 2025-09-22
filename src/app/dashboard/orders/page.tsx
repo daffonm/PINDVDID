@@ -43,9 +43,9 @@ export default function OrdersPage() {
         <Card>
           <CardContent className="p-4 flex items-center gap-2">
             <div className="flex-grow flex items-center gap-2 bg-muted/50 rounded-lg p-2">
-               <p className="text-muted-foreground text-sm font-medium pl-2">My Lynkid:</p>
+               <p className="text-muted-foreground text-sm font-medium pl-2">My PINDVD:</p>
                <Input
-                defaultValue="https://lynk.id/daffonm"
+                defaultValue="https://pindvd.com/daffonm"
                 className="bg-transparent border-none focus-visible:ring-0 text-sm"
                 readOnly
                 />
