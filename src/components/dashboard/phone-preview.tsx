@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Search } from 'lucide-react';
@@ -19,9 +20,15 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     switch (block.type) {
       case 'text':
         return (
-          <p style={style} className="text-sm text-center text-gray-600">
+          <p style={style} className="text-sm">
             {block.content}
           </p>
+        );
+      case 'heading':
+        return (
+          <h2 style={style} className="text-lg font-bold">
+            {block.content}
+          </h2>
         );
       case 'button':
         return (

@@ -32,6 +32,10 @@ export class LinkBlock extends Block {
         color: 'black'
     };
   }
+
+  toObject(): BlockData {
+    return super.toObject();
+  }
 }
 
 export interface ImageBlockData extends BlockData {
@@ -59,6 +63,10 @@ export class ImageBlock extends Block {
     this.extraData.altText = this.altText;
     this.extraData.width = this.width;
   }
+
+  toObject(): BlockData {
+    return super.toObject();
+  }
 }
 
 export interface TextBlockData extends BlockData {
@@ -66,6 +74,7 @@ export interface TextBlockData extends BlockData {
     font?: string;
     fontSize?: string;
     color?: string;
+    textAlign?: string;
   };
 }
 
@@ -73,6 +82,7 @@ export class TextBlock extends Block {
   font: string;
   fontSize: string;
   color: string;
+  textAlign: string;
   displayName: string;
 
   constructor(data: Partial<TextBlockData>) {
@@ -82,18 +92,68 @@ export class TextBlock extends Block {
     this.font = data.extraData?.font || 'Arial';
     this.fontSize = data.extraData?.fontSize || '16px';
     this.color = data.extraData?.color || '#333';
+    this.textAlign = data.extraData?.textAlign || 'right';
     this.extraData.font = this.font;
     this.extraData.fontSize = this.fontSize;
     this.extraData.color = this.color;
+    this.extraData.textAlign = this.textAlign;
     this.style = {
         ...this.style,
         fontFamily: this.font,
         fontSize: this.fontSize,
         color: this.color,
-        textAlign: 'center'
+        textAlign: this.textAlign as any,
     };
   }
+  
+  toObject(): BlockData {
+    return super.toObject();
+  }
 }
+
+export interface HeadingBlockData extends BlockData {
+  extraData?: {
+    font?: string;
+    fontSize?: string;
+    color?: string;
+    textAlign?: string;
+  };
+}
+
+export class HeadingBlock extends Block {
+  font: string;
+  fontSize: string;
+  color: string;
+  textAlign: string;
+  displayName: string;
+
+  constructor(data: Partial<HeadingBlockData>) {
+    super({ ...data, category: 'Basic' });
+    this.type = 'heading';
+    this.displayName = 'HeadingBlock';
+    this.font = data.extraData?.font || 'Arial';
+    this.fontSize = data.extraData?.fontSize || '18px';
+    this.color = data.extraData?.color || '#333';
+    this.textAlign = data.extraData?.textAlign || 'right';
+    this.extraData.font = this.font;
+    this.extraData.fontSize = this.fontSize;
+    this.extraData.color = this.color;
+    this.extraData.textAlign = this.textAlign;
+    this.style = {
+        ...this.style,
+        fontFamily: this.font,
+        fontSize: this.fontSize,
+        fontWeight: 'bold',
+        color: this.color,
+        textAlign: this.textAlign as any,
+    };
+  }
+  
+  toObject(): BlockData {
+    return super.toObject();
+  }
+}
+
 
 export interface ButtonBlockData extends BlockData {
   extraData?: {
@@ -129,5 +189,9 @@ export class ButtonBlock extends Block {
         fontSize: '16px',
         cursor: 'pointer'
     };
+  }
+  
+  toObject(): BlockData {
+    return super.toObject();
   }
 }

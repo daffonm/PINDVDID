@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -29,6 +30,7 @@ import {
   Icon,
   Image as ImageIcon,
   MousePointerClick,
+  Heading,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
@@ -63,6 +65,7 @@ const iconMap: Record<string, React.ReactNode> = {
 
 const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string }> = {
     'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text' },
+    'HeadingBlock': { icon: <Heading className="h-6 w-6" />, name: 'Heading' },
     'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link' },
     'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image' },
     'ButtonBlock': { icon: <MousePointerClick className="h-6 w-6" />, name: 'Button' },

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
@@ -22,7 +23,8 @@ import {
   EyeOff,
   Trash2,
   MousePointerClick,
-  Link as LinkIcon
+  Link as LinkIcon,
+  Heading,
 } from 'lucide-react';
 import {
   Popover,
@@ -134,6 +136,7 @@ export default function MyPinPage() {
 
     const blockClasses: { [key: string]: new (data: any) => Block } = {
         'text': Subclasses.TextBlock,
+        'heading': Subclasses.HeadingBlock,
         'button': Subclasses.ButtonBlock,
         'link': Subclasses.LinkBlock,
         'image': Subclasses.ImageBlock,
@@ -150,9 +153,8 @@ export default function MyPinPage() {
         userID: user.uid,
     });
     
-    // The toObject method is not available on the Block type, so we cast to any
     const newBlockData = (newBlockInstance as any).toObject();
-    delete newBlockData.blockID; // Firestore will generate an ID
+    delete newBlockData.blockID;
 
     try {
       const pageRef = doc(db, `users/${user.uid}/createdPages`, selectedPage);
@@ -234,6 +236,7 @@ export default function MyPinPage() {
   const getBlockIcon = (blockType: string) => {
     switch (blockType) {
         case 'text': return <Type className="h-5 w-5 text-primary" />;
+        case 'heading': return <Heading className="h-5 w-5 text-primary" />;
         case 'button': return <MousePointerClick className="h-5 w-5 text-primary" />;
         case 'link': return <LinkIcon className="h-5 w-5 text-primary" />;
         default: return <Type className="h-5 w-5 text-primary" />;
@@ -351,10 +354,10 @@ export default function MyPinPage() {
                       </PopoverContent>
                     </Popover>
                   </CardContent>
-                  {block.type === 'text' && (
+                  {(block.type === 'text' || block.type === 'heading') && (
                     <div className="px-3 pb-3">
                       <Textarea
-                        placeholder="Enter your text here..."
+                        placeholder={`Enter your ${block.type} here...`}
                         className="bg-muted/50"
                         value={block.content}
                         onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
