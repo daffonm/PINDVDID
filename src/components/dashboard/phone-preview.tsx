@@ -58,7 +58,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                   )}
                 </div>
                 
-                <div className="space-y-3">
+                <div className="space-y-3 flex flex-col items-center">
                   {loading ? (
                     <>
                       <Skeleton className="h-10 w-full" />
@@ -67,7 +67,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                     </>
                   ) : (
                     blocks.filter(block => block.isActive).map(block => (
-                      <div key={block.id}>
+                      <div key={block.id} className="w-full">
                         {block.type === 'text' && (
                           <p className="text-sm text-center text-gray-600">
                             {block.content}
@@ -81,10 +81,8 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                            </a>
                         )}
                         {block.type === 'link' && (
-                           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer">
-                             <Button className="w-full">
+                           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" className="block w-full p-2 text-center text-black underline">
                               {block.content || 'Link'}
-                             </Button>
                            </a>
                         )}
                         {/* Other block types will be rendered here */}
