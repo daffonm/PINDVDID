@@ -22,6 +22,7 @@ import {
   EyeOff,
   Trash2,
   MousePointerClick,
+  Link as LinkIcon
 } from 'lucide-react';
 import {
   Popover,
@@ -141,6 +142,15 @@ export default function MyPinPage() {
             extraData: { buttonLabel: "My Button", actionUrl: "#" },
             category: 'Basic'
         }
+    } else if (blockType === 'link') {
+        newBlockData = {
+            order: blocks.length,
+            isActive: true,
+            type: blockType,
+            content: 'My Link',
+            extraData: { url: "#" },
+            category: 'Basic'
+        };
     } else {
         newBlockData = {
             order: blocks.length,
@@ -234,6 +244,7 @@ export default function MyPinPage() {
     switch (blockType) {
         case 'text': return <Type className="h-5 w-5 text-primary" />;
         case 'button': return <MousePointerClick className="h-5 w-5 text-primary" />;
+        case 'link': return <LinkIcon className="h-5 w-5 text-primary" />;
         default: return <Type className="h-5 w-5 text-primary" />;
     }
   }
@@ -372,6 +383,22 @@ export default function MyPinPage() {
                         className="bg-muted/50"
                         value={block.extraData?.actionUrl || ''}
                         onChange={(e) => handleBlockExtraDataChange(block.id, 'actionUrl', e.target.value)}
+                      />
+                    </div>
+                  )}
+                   {block.type === 'link' && (
+                    <div className="px-3 pb-3 space-y-2">
+                      <Input
+                        placeholder="Enter link text..."
+                        className="bg-muted/50"
+                        value={block.content || ''}
+                        onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                      />
+                      <Input
+                        placeholder="Enter URL (e.g. https://example.com)"
+                        className="bg-muted/50"
+                        value={block.extraData?.url || ''}
+                        onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
                       />
                     </div>
                   )}

@@ -80,6 +80,13 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                              </Button>
                            </a>
                         )}
+                        {block.type === 'link' && (
+                           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer">
+                             <Button className="w-full">
+                              {block.content || 'Link'}
+                             </Button>
+                           </a>
+                        )}
                         {/* Other block types will be rendered here */}
                       </div>
                     ))
