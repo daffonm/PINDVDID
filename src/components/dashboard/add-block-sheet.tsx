@@ -92,6 +92,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
 
   useEffect(() => {
     const fetchCategories = async () => {
+        setLoading(true);
         try {
             const categoriesCollection = collection(db, 'classes', 'BC001', 'categories');
             const q = query(categoriesCollection, orderBy('__name__'));
@@ -102,18 +103,16 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                 icon: iconMap[doc.data().name as string] || <Grid3x3 className="h-5 w-5" />,
             }));
 
-            // Sort to ensure "001" is at the top
+            // Sort to ensure "Suggested" is at the top
             categoriesList.sort((a, b) => {
-                if (a.id === '001') return -1;
-                if (b.id === '001') return 1;
+                if (a.name === 'Suggested') return -1;
+                if (b.name === 'Suggested') return 1;
                 return a.id.localeCompare(b.id);
             });
             
             setCategories(categoriesList);
+            setActiveTab('Suggested');
 
-            if (categoriesList.length > 0) {
-                setActiveTab(categoriesList[0].name);
-            }
         } catch (error) {
             console.error("Error fetching block categories: ", error);
         } finally {
