@@ -28,7 +28,7 @@ import {
   ChevronRight,
   Icon,
   Image as ImageIcon,
-  MousePointerSquare,
+  MousePointerClick,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
@@ -64,7 +64,7 @@ const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string }> =
     'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text' },
     'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link' },
     'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image' },
-    'ButtonBlock': { icon: <MousePointerSquare className="h-6 w-6" />, name: 'Button' },
+    'ButtonBlock': { icon: <MousePointerClick className="h-6 w-6" />, name: 'Button' },
 };
   
 const availableBlocks = Object.keys(Subclasses)
