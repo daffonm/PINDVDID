@@ -25,6 +25,13 @@ import {
   Grid3x3,
   Link as LinkIcon,
   Image as ImageIcon,
+  BookOpen,
+  ShoppingBag,
+  GraduationCap,
+  Gift,
+  Contact,
+  Box,
+  Ticket,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
@@ -32,6 +39,7 @@ import { collection, getDocs, orderBy, query } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '../ui/skeleton';
 import * as Subclasses from '@/lib/models/subclass';
+import { Badge } from '../ui/badge';
 
 interface AddBlockSheetProps {
   isOpen: boolean;
@@ -84,6 +92,18 @@ const suggestedSocialBlocks = [
     { type: 'tiktok', name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" width={24} height={24} /> },
     { type: 'youtube', name: 'YouTube', description: 'Share YouTube videos on your Linktree', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width={24} height={24} /> },
     { type: 'spotify', name: 'Spotify', description: 'Share your latest or favorite music', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" width={24} height={24} /> },
+];
+
+const monetizationBlocks = [
+    { type: 'digitalProduct', name: 'Digital Product', description: 'Sell digital products', icon: <ShoppingBag className="h-6 w-6" /> },
+    { type: 'blog', name: 'Blog', description: 'Create paywall or free story contents', icon: <BookOpen className="h-6 w-6" />, new: true },
+    { type: 'appointment', name: 'Appointment', description: 'Create paid calendar booking', icon: <Calendar className="h-6 w-6" /> },
+    { type: 'courseVideo', name: 'Course Video', description: 'Share your skills and knowledge', icon: <GraduationCap className="h-6 w-6" /> },
+    { type: 'event', name: 'Event', description: 'Create events for your fans', icon: <Ticket className="h-6 w-6" /> },
+    { type: 'supports', name: 'Supports', description: 'Accept gift from your followers', icon: <Gift className="h-6 w-6" /> },
+    { type: 'affiliateProducts', name: 'Affiliate Products', description: 'Get commission from selling products', icon: <Store className="h-6 w-6" /> },
+    { type: 'emailAndPhone', name: 'Email & Phone Number', description: 'Collect followers contact', icon: <Contact className="h-6 w-6" /> },
+    { type: 'physicalProduct', name: 'Physical Product', description: 'Sell physical products', icon: <Box className="h-6 w-6" /> },
 ];
 
 export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = [] }: AddBlockSheetProps) {
@@ -190,7 +210,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                  {activeTab === 'Suggested' ? (
                     <>
                         {showMostUsed && (
-                            <div>
+                             <div>
                                 <h3 className="text-lg font-semibold mb-4">Most Used</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {mostUsedBlockDetails.map((block) => (
@@ -232,6 +252,29 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                             </div>
                         </div>
                     </>
+                 ) : activeTab === 'Commerce' ? (
+                    <div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {monetizationBlocks.map((block) => (
+                            <div
+                                key={block.type}
+                                className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                onClick={() => onAddBlock(block.type)}
+                            >
+                                <div className="p-2 bg-orange-200/50 rounded-lg text-orange-600 mr-4">
+                                    {block.icon}
+                                </div>
+                                <div>
+                                    <div className="flex items-center">
+                                      <p className="font-semibold">{block.name}</p>
+                                      {block.new && <Badge variant="secondary" className="ml-2 bg-green-200 text-green-800">NEW</Badge>}
+                                    </div>
+                                    <p className="text-sm text-muted-foreground">{block.description}</p>
+                                </div>
+                            </div>
+                        ))}
+                        </div>
+                    </div>
                  ) : (
                     <div>
                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
