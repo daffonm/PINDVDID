@@ -22,6 +22,7 @@ import {
 import { PhonePreview } from '@/components/dashboard/phone-preview';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CreatePageDialog } from '@/components/dashboard/create-page-dialog';
+import { AddBlockSheet } from '@/components/dashboard/add-block-sheet';
 
 export default function MyPinPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -29,6 +30,7 @@ export default function MyPinPage() {
   const [selectedPage, setSelectedPage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [isCreatePageOpen, setCreatePageOpen] = useState(false);
+  const [isAddBlockSheetOpen, setAddBlockSheetOpen] = useState(false);
 
   const fetchPages = async (currentUser: User) => {
     try {
@@ -141,7 +143,7 @@ export default function MyPinPage() {
 
           {pages.length > 0 && (
             <>
-              <Button className="w-full" variant="outline">
+              <Button className="w-full" variant="outline" onClick={() => setAddBlockSheetOpen(true)}>
                 <Plus className="mr-2 h-4 w-4" />
                 Add new block
               </Button>
@@ -216,6 +218,7 @@ export default function MyPinPage() {
           onPageCreated={handlePageCreated}
         />
       )}
+      <AddBlockSheet isOpen={isAddBlockSheetOpen} setIsOpen={setAddBlockSheetOpen} />
     </>
   );
 }
