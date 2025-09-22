@@ -111,49 +111,6 @@ export class TextBlock extends Block {
   }
 }
 
-export interface HeadingBlockData extends BlockData {
-  extraData?: {
-    font?: string;
-    fontSize?: string;
-    color?: string;
-    textAlign?: string;
-  };
-}
-
-export class HeadingBlock extends Block {
-  font: string;
-  fontSize: string;
-  color: string;
-  textAlign: string;
-  displayName: string;
-
-  constructor(data: Partial<HeadingBlockData>) {
-    super({ ...data, category: 'Basic' });
-    this.type = 'heading';
-    this.displayName = 'HeadingBlock';
-    this.font = data.extraData?.font || 'Arial';
-    this.fontSize = data.extraData?.fontSize || '18px';
-    this.color = data.extraData?.color || '#333';
-    this.textAlign = data.extraData?.textAlign || 'center';
-    this.extraData.font = this.font;
-    this.extraData.fontSize = this.fontSize;
-    this.extraData.color = this.color;
-    this.extraData.textAlign = this.textAlign;
-    this.style = {
-        ...this.style,
-        fontFamily: this.font,
-        fontSize: this.fontSize,
-        fontWeight: 'bold',
-        color: this.color,
-        textAlign: this.textAlign as any,
-    };
-  }
-  
-  toObject(): object {
-    return super.toObject();
-  }
-}
-
 export interface SocialConnectBlockData extends BlockData {
   extraData?: {
     platform?: string;

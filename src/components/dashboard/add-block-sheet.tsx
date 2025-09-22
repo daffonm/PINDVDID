@@ -24,13 +24,7 @@ import {
   Search,
   Grid3x3,
   Link as LinkIcon,
-  Tag,
-  MessageSquare,
-  ChevronRight,
-  Icon,
   Image as ImageIcon,
-  MousePointerClick,
-  Heading,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
@@ -66,7 +60,6 @@ const iconMap: Record<string, React.ReactNode> = {
 
 const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, description: string }> = {
     'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text', description: 'Add headlines and descriptions' },
-    'HeadingBlock': { icon: <Heading className="h-6 w-6" />, name: 'Heading', description: 'Add a section heading' },
     'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link', description: 'Add a link shortcut' },
     'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image', description: 'Add images' },
     'SocialConnectBlock': { icon: <Heart className="h-6 w-6" />, name: 'Social Connect', description: 'Link to your social profiles' },
@@ -234,7 +227,6 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                                             <p className="font-semibold">{block.name}</p>
                                             <p className="text-sm text-muted-foreground">{block.description}</p>
                                         </div>
-                                        <ChevronRight className="h-5 w-5 text-muted-foreground" />
                                     </div>
                                 ))}
                             </div>

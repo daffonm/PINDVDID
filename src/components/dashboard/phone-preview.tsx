@@ -24,12 +24,6 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
             {block.content}
           </p>
         );
-      case 'heading':
-        return (
-          <h2 style={style} className="text-lg font-bold w-full">
-            {block.content}
-          </h2>
-        );
       case 'link':
         return (
           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" style={style}>
