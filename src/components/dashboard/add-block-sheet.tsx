@@ -57,7 +57,7 @@ interface BlockCategory {
 const iconMap: Record<string, React.ReactNode> = {
     Suggested: <Lightbulb className="h-5 w-5" />,
     Basic: <Grid3x3 className="h-5 w-5" />,
-    Commerce: <Store className="h-5 w-5" />,
+    Monetization: <Store className="h-5 w-5" />,
     Social: <Heart className="h-5 w-5" />,
     Media: <PlaySquare className="h-5 w-5" />,
     Contact: <User className="h-5 w-5" />,
@@ -252,7 +252,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                             </div>
                         </div>
                     </>
-                 ) : activeTab === 'Commerce' ? (
+                 ) : activeTab === 'Monetization' ? (
                     <div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {monetizationBlocks.map((block) => (
