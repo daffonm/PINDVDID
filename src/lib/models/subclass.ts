@@ -153,3 +153,40 @@ export class HeadingBlock extends Block {
     return super.toObject();
   }
 }
+
+export interface SocialConnectBlockData extends BlockData {
+  extraData?: {
+    platform?: string;
+    url?: string;
+  };
+}
+
+export class SocialConnectBlock extends Block {
+  platform: string;
+  url: string;
+  displayName: string;
+
+  constructor(data: Partial<SocialConnectBlockData>) {
+    super({ ...data, category: 'Social' });
+    this.type = 'socialConnect';
+    this.displayName = 'SocialConnectBlock';
+    this.platform = data.extraData?.platform || 'Instagram';
+    this.url = data.extraData?.url || '';
+    this.content = data.content || `Follow me on ${this.platform}`;
+    this.extraData.platform = this.platform;
+    this.extraData.url = this.url;
+    this.style = {
+        ...this.style,
+        width: '100%',
+        padding: '10px',
+        textAlign: 'center',
+        border: '1px solid #ccc',
+        borderRadius: '5px',
+        backgroundColor: '#f9f9f9',
+    };
+  }
+
+  toObject(): object {
+    return super.toObject();
+  }
+}

@@ -69,6 +69,7 @@ const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, des
     'HeadingBlock': { icon: <Heading className="h-6 w-6" />, name: 'Heading', description: 'Add a section heading' },
     'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link', description: 'Add a link shortcut' },
     'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image', description: 'Add images' },
+    'SocialConnectBlock': { icon: <Heart className="h-6 w-6" />, name: 'Social Connect', description: 'Link to your social profiles' },
 };
   
 const availableBlocks = Object.keys(Subclasses)
@@ -85,7 +86,6 @@ const availableBlocks = Object.keys(Subclasses)
         };
 });
 
-// Mock social blocks for the 'Suggested' section as per UI image
 const suggestedSocialBlocks = [
     { type: 'instagram', name: 'Instagram', description: 'Display your posts and reels', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width={24} height={24} /> },
     { type: 'tiktok', name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" width={24} height={24} /> },
@@ -111,7 +111,6 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                 icon: iconMap[doc.data().name as string] || <Grid3x3 className="h-5 w-5" />,
             }));
 
-            // Sort to ensure "Suggested" is at the top
             categoriesList.sort((a, b) => {
                 if (a.name === 'Suggested') return -1;
                 if (b.name === 'Suggested') return 1;
@@ -193,7 +192,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
           <main className="w-2/3">
             <ScrollArea className="h-full">
               <div className="p-6 space-y-8">
-                 {activeTab === 'Suggested' && (
+                 {activeTab === 'Suggested' ? (
                     <>
                         {showMostUsed && (
                             <div>
@@ -239,9 +238,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                             </div>
                         </div>
                     </>
-                 )}
-                
-                {activeTab !== 'Suggested' && (
+                 ) : (
                     <div>
                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {blocksForTab.map((block) => (

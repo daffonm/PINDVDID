@@ -36,6 +36,12 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
             {block.content || 'Link'}
           </a>
         );
+      case 'socialConnect':
+        return (
+           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" style={style}>
+            {`Follow on ${block.extraData?.platform || 'Social Media'}`}
+          </a>
+        )
       default:
         return null;
     }
