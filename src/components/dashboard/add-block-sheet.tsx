@@ -132,9 +132,11 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
     }
   }, [isOpen]);
   
-  const blocksForTab = activeTab === 'Suggested' || activeTab === 'View all' 
-    ? availableBlocks 
-    : availableBlocks.filter(block => block.category.toLowerCase() === activeTab.toLowerCase());
+  const blocksForTab = activeTab === 'Suggested' || activeTab === 'View all'
+    ? availableBlocks
+    : availableBlocks
+        .filter(block => block.category.toLowerCase() === activeTab.toLowerCase())
+        .sort((a, b) => a.name.localeCompare(b.name));
 
   const mostUsedBlockDetails = mostUsedBlocks.map(type => 
     availableBlocks.find(b => b.type === type)
