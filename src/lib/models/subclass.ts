@@ -80,3 +80,27 @@ export class TextBlock extends Block {
     this.color = this.extraData.color;
   }
 }
+
+export interface ButtonBlockData extends BlockData {
+  extraData?: {
+    buttonLabel?: string;
+    actionUrl?: string;
+  };
+}
+
+export class ButtonBlock extends Block {
+  buttonLabel: string;
+  actionUrl: string;
+
+  constructor(data: Partial<ButtonBlockData>) {
+    super(data); // Inherit properties from Block class
+    this.type = 'button';  // Explicitly set the type to "button"
+    this.category = data.category || 'General'; // Explicitly set the category (default to 'General')
+    this.extraData.buttonLabel = data.extraData?.buttonLabel || 'Click Me'; // Default button text
+    this.extraData.actionUrl = data.extraData?.actionUrl || '#'; // Default action (URL or link)
+
+    // Also assign to top-level for easier access if needed
+    this.buttonLabel = this.extraData.buttonLabel;
+    this.actionUrl = this.extraData.actionUrl;
+  }
+}
