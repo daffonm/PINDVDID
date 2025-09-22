@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { collection, getDocs, type DocumentData, doc, updateDoc, arrayUnion } from 'firebase/firestore';
+import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, serverTimestamp, query, orderBy, where } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -23,16 +23,33 @@ import { PhonePreview } from '@/components/dashboard/phone-preview';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CreatePageDialog } from '@/components/dashboard/create-page-dialog';
 import { AddBlockSheet } from '@/components/dashboard/add-block-sheet';
+import type { Block } from '@/lib/models/block';
+import { useToast } from '@/hooks/use-toast';
+
+// Debounce function
+const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => {
+  let timeoutId: ReturnType<typeof setTimeout>;
+  return (...args: Parameters<F>) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      func(...args);
+    }, delay);
+  };
+};
 
 export default function MyPinPage() {
   const [user, setUser] = useState<User | null>(null);
   const [pages, setPages] = useState<DocumentData[]>([]);
+  const [blocks, setBlocks] = useState<DocumentData[]>([]);
   const [selectedPage, setSelectedPage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadingBlocks, setLoadingBlocks] = useState(false);
   const [isCreatePageOpen, setCreatePageOpen] = useState(false);
   const [isAddBlockSheetOpen, setAddBlockSheetOpen] = useState(false);
+  const { toast } = useToast();
 
   const fetchPages = async (currentUser: User) => {
+    setLoading(true);
     try {
       const pagesCollection = collection(db, `users/${currentUser.uid}/createdPages`);
       const pagesSnapshot = await getDocs(pagesCollection);
@@ -46,8 +63,27 @@ export default function MyPinPage() {
       }
     } catch (error) {
       console.error('Error fetching pages: ', error);
+      toast({ title: "Error", description: "Could not fetch your pages.", variant: "destructive" });
     } finally {
       setLoading(false);
+    }
+  };
+  
+  const fetchBlocks = async (pageId: string) => {
+    if (!user) return;
+    setLoadingBlocks(true);
+    try {
+        const blocksCollection = collection(db, `users/${user.uid}/createdPages/${pageId}/createdBlocks`);
+        const q = query(blocksCollection, orderBy('order'));
+        const blocksSnapshot = await getDocs(q);
+        const blocksList = blocksSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setBlocks(blocksList);
+    } catch (error) {
+        console.error('Error fetching blocks: ', error);
+        toast({ title: "Error", description: "Could not fetch blocks for this page.", variant: "destructive" });
+        setBlocks([]);
+    } finally {
+        setLoadingBlocks(false);
     }
   };
 
@@ -58,36 +94,72 @@ export default function MyPinPage() {
         fetchPages(currentUser);
       } else {
         setLoading(false);
+        setPages([]);
+        setBlocks([]);
+        setSelectedPage(null);
       }
     });
     return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (selectedPage) {
+      fetchBlocks(selectedPage);
+    } else {
+        setBlocks([]);
+    }
+  }, [selectedPage, user]);
   
   const handleAddBlock = async (blockType: string) => {
     if (!user || !selectedPage) return;
+    setAddBlockSheetOpen(false);
 
-    const newBlock = { type: blockType, content: '' };
+    const newBlockData: Omit<Block, 'blockID'> = {
+        userID: user.uid,
+        order: blocks.length,
+        isActive: true,
+        type: blockType,
+        content: '',
+        extraData: {},
+        category: ''
+    };
 
     try {
       const pageRef = doc(db, `users/${user.uid}/createdPages`, selectedPage);
-      await updateDoc(pageRef, {
-        blocks: arrayUnion(newBlock)
-      });
+      const blocksCollectionRef = collection(pageRef, 'createdBlocks');
+      const docRef = await addDoc(blocksCollectionRef, newBlockData);
       
-      setPages(prevPages => 
-        prevPages.map(p => 
-          p.id === selectedPage 
-            ? { ...p, blocks: [...(p.blocks || []), newBlock] } 
-            : p
-        )
-      );
-
-      setAddBlockSheetOpen(false);
+      setBlocks(prevBlocks => [...prevBlocks, { id: docRef.id, ...newBlockData }]);
+      toast({ title: "Success", description: `${blockType.charAt(0).toUpperCase() + blockType.slice(1)} block added.` });
 
     } catch (error) {
         console.error("Error adding block: ", error);
+        toast({ title: "Error", description: `Failed to add ${blockType} block.`, variant: "destructive" });
     }
   };
+  
+  const debouncedUpdateBlock = useCallback(
+    debounce(async (blockId: string, newContent: string) => {
+        if (!user || !selectedPage) return;
+        const blockRef = doc(db, `users/${user.uid}/createdPages/${selectedPage}/createdBlocks`, blockId);
+        try {
+            await updateDoc(blockRef, { content: newContent });
+            toast({ title: "Saved!", description: "Your changes have been saved." });
+        } catch (error) {
+            console.error("Error updating block:", error);
+            toast({ title: "Error", description: "Failed to save changes.", variant: "destructive" });
+        }
+    }, 1000), 
+    [user, selectedPage]
+  );
+
+  const handleBlockContentChange = (blockId: string, newContent: string) => {
+      setBlocks(prevBlocks => 
+        prevBlocks.map(b => b.id === blockId ? { ...b, content: newContent } : b)
+      );
+      debouncedUpdateBlock(blockId, newContent);
+  };
+
 
   const handlePageCreated = () => {
     if (user) {
@@ -95,8 +167,7 @@ export default function MyPinPage() {
     }
   };
 
-  const currentPage = pages.find((page) => page.id === selectedPage);
-  const hasBlocks = currentPage && Array.isArray(currentPage.blocks) && currentPage.blocks.length > 0;
+  const hasBlocks = blocks.length > 0;
 
   return (
     <>
@@ -167,11 +238,18 @@ export default function MyPinPage() {
             </div>
           </div>
           
-          {hasBlocks && (
+          {loadingBlocks && (
+            <div className="space-y-4">
+                <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-24 w-full" />
+            </div>
+          )}
+          
+          {!loadingBlocks && hasBlocks && (
             <div className="space-y-4">
               <h2 className="font-semibold text-lg">Block List</h2>
-              {currentPage.blocks.map((block: any, index: number) => (
-                <Card key={index}>
+              {blocks.map((block: any, index: number) => (
+                <Card key={block.id}>
                   <CardContent className="p-3 flex items-center gap-3">
                     <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
                     <div className="p-2 bg-muted rounded-md">
@@ -187,7 +265,8 @@ export default function MyPinPage() {
                       <Textarea
                         placeholder="Enter your text here..."
                         className="bg-muted/50"
-                        defaultValue={block.content}
+                        value={block.content}
+                        onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
                       />
                     </div>
                   )}
@@ -252,3 +331,5 @@ export default function MyPinPage() {
     </>
   );
 }
+
+    
