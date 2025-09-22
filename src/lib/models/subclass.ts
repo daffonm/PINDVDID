@@ -134,7 +134,7 @@ export class HeadingBlock extends Block {
     this.font = data.extraData?.font || 'Arial';
     this.fontSize = data.extraData?.fontSize || '18px';
     this.color = data.extraData?.color || '#333';
-    this.textAlign = data.extraData?.textAlign || 'right';
+    this.textAlign = data.extraData?.textAlign || 'center';
     this.extraData.font = this.font;
     this.extraData.fontSize = this.fontSize;
     this.extraData.color = this.color;
