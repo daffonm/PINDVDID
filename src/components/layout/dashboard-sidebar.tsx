@@ -57,10 +57,10 @@ export function DashboardSidebar() {
             key={item.name}
             href={item.href}
             className={cn(
-              'flex items-center px-4 py-2 rounded-lg text-sm font-medium',
+              'flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-transform ease-in-out duration-200',
               pathname === item.href
                 ? 'bg-sidebar-active text-sidebar-active-foreground shadow-sm'
-                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground'
+                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground hover:translate-x-1'
             )}
           >
             <item.icon className="h-5 w-5 mr-3" />
@@ -78,10 +78,10 @@ export function DashboardSidebar() {
             key={item.name}
             href={item.href}
             className={cn(
-              'flex items-center px-4 py-2 rounded-lg text-sm font-medium',
+              'flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-transform ease-in-out duration-200',
               pathname === item.href
                 ? 'bg-sidebar-active text-sidebar-active-foreground shadow-sm'
-                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground'
+                : 'hover:bg-sidebar-hover hover:text-sidebar-hover-foreground hover:translate-x-1'
             )}
           >
             <item.icon className="h-5 w-5 mr-3" />
