@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Home,
   Link as LinkIcon,
@@ -22,6 +22,8 @@ import {
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { signOut } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 
 const menuItems = [
   { name: 'Home', href: '/dashboard', icon: Home },
@@ -44,6 +46,16 @@ const marketingTools = [
 
 export function DashboardSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      router.push('/');
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
+  };
 
   return (
     <aside className="w-64 bg-sidebar text-sidebar-foreground p-4 flex-col border-r h-screen sticky top-0 flex">
@@ -91,7 +103,7 @@ export function DashboardSidebar() {
         ))}
       </nav>
       <div className="mt-auto">
-        <Button variant="ghost" className="w-full justify-start">
+        <Button variant="ghost" className="w-full justify-start" onClick={handleSignOut}>
           <LogOut className="h-5 w-5 mr-3" />
           Logout
         </Button>
