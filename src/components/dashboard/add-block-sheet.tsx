@@ -279,7 +279,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                     </div>
                  ) : (
                     <div>
-                         <div className="grid grid-cols-1 md:grid-cols-2 md:grid-flow-col gap-4">
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {blocksForTab.map((block) => (
                                 <div
                                     key={block.type}
