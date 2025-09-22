@@ -47,7 +47,9 @@ export function DashboardSidebar() {
 
   return (
     <aside className="w-64 bg-sidebar text-sidebar-foreground p-4 flex-col border-r h-screen sticky top-0 flex">
-      <div className="text-3xl font-bold mb-8 text-primary">PINDVD</div>
+      <Link href="/" className="text-3xl font-bold mb-8 text-primary">
+        PINDVD
+      </Link>
       <nav className="flex-1 space-y-2 overflow-y-auto">
         <p className="text-xs text-muted-foreground px-4 mb-2">MENU</p>
         {menuItems.map((item) => (
