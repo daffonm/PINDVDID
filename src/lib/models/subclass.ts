@@ -167,7 +167,7 @@ export class SocialConnectBlock extends Block {
   displayName: string;
 
   constructor(data: Partial<SocialConnectBlockData>) {
-    super({ ...data, category: 'Social' });
+    super({ ...data, category: 'Basic' });
     this.type = 'socialConnect';
     this.displayName = 'SocialConnectBlock';
     this.platform = data.extraData?.platform || 'Instagram';
