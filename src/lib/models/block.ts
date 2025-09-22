@@ -8,6 +8,7 @@ export interface BlockData {
   type?: string;
   content?: string;
   extraData?: Record<string, any>;
+  style?: Record<string, any>;
 }
 
 export class Block {
@@ -19,6 +20,7 @@ export class Block {
   isActive: boolean;
   content: string;
   extraData: Record<string, any>;
+  style: Record<string, any>;
 
   constructor(data: BlockData = {}) {
     this.blockID = data.blockID || `block-${Math.random().toString(36).substr(2, 9)}`;
@@ -29,5 +31,6 @@ export class Block {
     this.isActive = data.isActive !== undefined ? data.isActive : true;
     this.content = data.content || '';
     this.extraData = data.extraData || {};
+    this.style = data.style || {};
   }
 }

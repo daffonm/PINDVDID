@@ -21,6 +21,14 @@ export class LinkBlock extends Block {
     this.icon = data.extraData?.icon || '';
     this.extraData.url = this.url;
     this.extraData.icon = this.icon;
+    this.style = {
+        ...this.style,
+        width: '100%',
+        padding: '8px',
+        textAlign: 'center',
+        textDecoration: 'underline',
+        color: 'black'
+    };
   }
 }
 
@@ -75,6 +83,13 @@ export class TextBlock extends Block {
     this.extraData.font = this.font;
     this.extraData.fontSize = this.fontSize;
     this.extraData.color = this.color;
+    this.style = {
+        ...this.style,
+        fontFamily: this.font,
+        fontSize: this.fontSize,
+        color: this.color,
+        textAlign: 'center'
+    };
   }
 }
 
@@ -98,5 +113,19 @@ export class ButtonBlock extends Block {
     this.actionUrl = data.extraData?.actionUrl || '#';
     this.extraData.buttonLabel = this.buttonLabel;
     this.extraData.actionUrl = this.actionUrl;
+    this.style = {
+        ...this.style,
+        width: '100%',
+        padding: '10px',
+        background: 'hsl(var(--primary))',
+        color: 'hsl(var(--primary-foreground))',
+        border: 'none',
+        borderRadius: 'var(--radius)',
+        textAlign: 'center',
+        textDecoration: 'none',
+        display: 'inline-block',
+        fontSize: '16px',
+        cursor: 'pointer'
+    };
   }
 }

@@ -4,7 +4,6 @@
 import { Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { DocumentData } from 'firebase/firestore';
-import { Button } from '../ui/button';
 
 interface PhonePreviewProps {
     username?: string | null;
@@ -13,6 +12,35 @@ interface PhonePreviewProps {
 }
 
 export function PhonePreview({ username = 'user', blocks = [], loading = false }: PhonePreviewProps) {
+
+  const renderBlock = (block: DocumentData) => {
+    const style = block.style || {};
+
+    switch (block.type) {
+      case 'text':
+        return (
+          <p style={style} className="text-sm text-center text-gray-600">
+            {block.content}
+          </p>
+        );
+      case 'button':
+        return (
+          <a href={block.extraData?.actionUrl || '#'} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+            <button style={style}>
+              {block.extraData?.buttonLabel || 'Button'}
+            </button>
+          </a>
+        );
+      case 'link':
+        return (
+          <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" style={style}>
+            {block.content || 'Link'}
+          </a>
+        );
+      default:
+        return null;
+    }
+  }
 
   return (
     <div className="lg:sticky top-6">
@@ -68,24 +96,7 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                   ) : (
                     blocks.filter(block => block.isActive).map(block => (
                       <div key={block.id} className="w-full">
-                        {block.type === 'text' && (
-                          <p className="text-sm text-center text-gray-600">
-                            {block.content}
-                          </p>
-                        )}
-                        {block.type === 'button' && (
-                           <a href={block.extraData?.actionUrl || '#'} target="_blank" rel="noopener noreferrer">
-                             <Button className="w-full">
-                              {block.extraData?.buttonLabel || 'Button'}
-                             </Button>
-                           </a>
-                        )}
-                        {block.type === 'link' && (
-                           <a href={block.extraData?.url || '#'} target="_blank" rel="noopener noreferrer" className="block w-full p-2 text-center text-black underline">
-                              {block.content || 'Link'}
-                           </a>
-                        )}
-                        {/* Other block types will be rendered here */}
+                        {renderBlock(block)}
                       </div>
                     ))
                   )}
@@ -99,5 +110,3 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
     </div>
   );
 }
-
-    
