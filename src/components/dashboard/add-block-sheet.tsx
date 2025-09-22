@@ -58,7 +58,7 @@ const iconMap: Record<string, React.ReactNode> = {
   
 
 const suggestedBlocks = [
-  { name: 'Collection', icon: <Grid3x3 className="h-6 w-6" /> },
+  { name: 'Text', icon: <Type className="h-6 w-6" /> },
   { name: 'Link', icon: <LinkIcon className="h-6 w-6" /> },
   { name: 'Product', icon: <Tag className="h-6 w-6" /> },
   { name: 'Form', icon: <MessageSquare className="h-6 w-6" /> },
@@ -209,4 +209,3 @@ export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
   );
 }
 
-    
