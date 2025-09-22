@@ -43,6 +43,7 @@ interface AddBlockSheetProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
   onAddBlock: (blockType: string) => void;
+  mostUsedBlocks: string[];
 }
 
 interface BlockCategory {
@@ -91,7 +92,7 @@ const socialIntegrations = [
   { name: 'Spotify', description: 'Share your latest or favorite music', logoUrl: '/spotify-logo.svg' },
 ];
 
-export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetProps) {
+export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = [] }: AddBlockSheetProps) {
   const [activeTab, setActiveTab] = useState('Suggested');
   const [categories, setCategories] = useState<BlockCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -135,6 +136,12 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetPr
   const blocksForTab = activeTab === 'Suggested' || activeTab === 'View all' 
     ? availableBlocks 
     : availableBlocks.filter(block => block.category.toLowerCase() === activeTab.toLowerCase());
+
+  const mostUsedBlockDetails = mostUsedBlocks.map(type => 
+    availableBlocks.find(b => b.type === type)
+  ).filter(Boolean) as (typeof availableBlocks[0])[];
+
+  const showMostUsed = activeTab === 'Suggested' && mostUsedBlockDetails.length > 0;
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -186,21 +193,38 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetPr
           <main className="w-2/3">
             <ScrollArea className="h-full">
               <div className="p-6 space-y-8">
-                 {activeTab === 'Suggested' && (
-                    <h3 className="text-lg font-semibold">Most Used</h3>
-                 )}
-                <div className="grid grid-cols-2 gap-4">
-                  {blocksForTab.map((block) => (
-                    <div
-                      key={block.name}
-                      className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
-                      onClick={() => onAddBlock(block.type)}
-                    >
-                      <div className="text-primary">{block.icon}</div>
-                      <p className="mt-2 font-semibold">{block.name}</p>
+                 {showMostUsed && (
+                    <div>
+                        <h3 className="text-lg font-semibold mb-4">Most Used</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                            {mostUsedBlockDetails.map((block) => (
+                                <div
+                                    key={block.name}
+                                    className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
+                                    onClick={() => onAddBlock(block.type)}
+                                >
+                                    <div className="text-primary">{block.icon}</div>
+                                    <p className="mt-2 font-semibold">{block.name}</p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                  ))}
-                </div>
+                 )}
+
+                 {activeTab === 'Basic' && (
+                    <div className="grid grid-cols-2 gap-4">
+                        {blocksForTab.map((block) => (
+                            <div
+                            key={block.name}
+                            className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
+                            onClick={() => onAddBlock(block.type)}
+                            >
+                            <div className="text-primary">{block.icon}</div>
+                            <p className="mt-2 font-semibold">{block.name}</p>
+                            </div>
+                        ))}
+                    </div>
+                 )}
 
                 {activeTab === 'Suggested' && (
                   <div>

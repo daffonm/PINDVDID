@@ -242,8 +242,23 @@ export default function MyPinPage() {
         default: return <Type className="h-5 w-5 text-primary" />;
     }
   }
+  
+  const getMostUsedBlocks = () => {
+    if (blocks.length === 0) return [];
+    
+    const blockCounts = blocks.reduce((acc, block) => {
+      acc[block.type] = (acc[block.type] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    return Object.entries(blockCounts)
+      .sort(([, countA], [, countB]) => countB - countA)
+      .slice(0, 4)
+      .map(([type]) => type);
+  };
 
   const hasBlocks = blocks.length > 0;
+  const mostUsedBlocks = getMostUsedBlocks();
 
   return (
     <>
@@ -453,7 +468,12 @@ export default function MyPinPage() {
           onPageCreated={handlePageCreated}
         />
       )}
-      <AddBlockSheet isOpen={isAddBlockSheetOpen} setIsOpen={setAddBlockSheetOpen} onAddBlock={handleAddBlock} />
+      <AddBlockSheet 
+        isOpen={isAddBlockSheetOpen} 
+        setIsOpen={setAddBlockSheetOpen} 
+        onAddBlock={handleAddBlock}
+        mostUsedBlocks={mostUsedBlocks}
+      />
     </>
   );
 }
