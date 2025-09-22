@@ -140,39 +140,43 @@ export default function MyPinPage() {
               )}
             </div>
           </div>
-
-          {pages.length > 0 && (
-            <>
-              <Button className="w-full" variant="outline" onClick={() => setAddBlockSheetOpen(true)}>
-                <Plus className="mr-2 h-4 w-4" />
-                Add new block
-              </Button>
-              
-              {hasBlocks && (
-                <div className="space-y-4">
-                  <h2 className="font-semibold text-lg">Block List</h2>
-                  <Card>
-                    <CardContent className="p-3 flex items-center gap-3">
-                      <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-                      <div className="p-2 bg-muted rounded-md">
-                        <Type className="h-5 w-5 text-primary" />
-                      </div>
-                      <p className="flex-grow font-semibold">TEXT</p>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="h-5 w-5" />
-                      </Button>
-                    </CardContent>
+          
+          {pages.length > 0 && hasBlocks && (
+            <div className="space-y-4">
+              <h2 className="font-semibold text-lg">Block List</h2>
+              {currentPage.blocks.map((block: any, index: number) => (
+                <Card key={index}>
+                  <CardContent className="p-3 flex items-center gap-3">
+                    <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
+                    <div className="p-2 bg-muted rounded-md">
+                      <Type className="h-5 w-5 text-primary" />
+                    </div>
+                    <p className="flex-grow font-semibold">{block.type.toUpperCase()}</p>
+                    <Button variant="ghost" size="icon">
+                      <MoreHorizontal className="h-5 w-5" />
+                    </Button>
+                  </CardContent>
+                  {block.type === 'text' && (
                     <div className="px-3 pb-3">
                       <Textarea
                         placeholder="Enter your text here..."
                         className="bg-muted/50"
+                        defaultValue={block.content}
                       />
                     </div>
-                  </Card>
-                </div>
-              )}
-            </>
+                  )}
+                </Card>
+              ))}
+            </div>
           )}
+
+          {pages.length > 0 && (
+            <Button className="w-full" variant="outline" onClick={() => setAddBlockSheetOpen(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add new block
+            </Button>
+          )}
+
         </div>
 
         <div>
