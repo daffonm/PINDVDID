@@ -1,36 +1,21 @@
 
-
 export interface BlockData {
-  blockID: string;
-  userID: string;
+  blockID?: string;
   category?: string;
-  order: number;
-  isActive?: boolean;
-  type: string;
-  content: any;
+  type?: string;
   extraData?: Record<string, any>;
 }
 
 export class Block {
   blockID: string;
-  userID: string;
   category: string;
-  order: number;
-  isActive: boolean;
   type: string;
-  content: any;
   extraData: Record<string, any>;
 
-  constructor(data: BlockData) {
-    this.blockID = data.blockID;
-    this.userID = data.userID;
-    this.category = data.category || '';
-    this.order = data.order;
-    this.isActive = data.isActive ?? true;
-    this.type = data.type;
-    this.content = data.content;
+  constructor(data: BlockData = {}) {
+    this.blockID = data.blockID || `block-${Math.random().toString(36).substr(2, 9)}`;
+    this.category = data.category || 'Uncategorized';
+    this.type = data.type || 'generic';
     this.extraData = data.extraData || {};
   }
 }
-
-    
