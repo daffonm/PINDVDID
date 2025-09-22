@@ -85,6 +85,14 @@ const availableBlocks = Object.keys(Subclasses)
         };
 });
 
+// Mock social blocks for the 'Suggested' section as per UI image
+const suggestedSocialBlocks = [
+    { type: 'instagram', name: 'Instagram', description: 'Display your posts and reels', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width={24} height={24} /> },
+    { type: 'tiktok', name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: <Image src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" width={24} height={24} /> },
+    { type: 'youtube', name: 'YouTube', description: 'Share YouTube videos on your Linktree', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width={24} height={24} /> },
+    { type: 'spotify', name: 'Spotify', description: 'Share your latest or favorite music', icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" width={24} height={24} /> },
+];
+
 export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = [] }: AddBlockSheetProps) {
   const [activeTab, setActiveTab] = useState('Suggested');
   const [categories, setCategories] = useState<BlockCategory[]>([]);
@@ -211,20 +219,21 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                         )}
                         <div>
                             <h3 className="text-lg font-semibold my-4">Suggested</h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {availableBlocks.filter(b => b.category === 'Basic').map((block) => (
+                            <div className="space-y-2">
+                                {suggestedSocialBlocks.map((block) => (
                                     <div
                                         key={`suggested-${block.type}`}
-                                        className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                        className="flex items-center p-3 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                         onClick={() => onAddBlock(block.type)}
                                     >
-                                        <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                        <div className="p-2 rounded-lg mr-4 flex items-center justify-center h-10 w-10">
                                             {block.icon}
                                         </div>
-                                        <div>
+                                        <div className="flex-grow">
                                             <p className="font-semibold">{block.name}</p>
                                             <p className="text-sm text-muted-foreground">{block.description}</p>
                                         </div>
+                                        <ChevronRight className="h-5 w-5 text-muted-foreground" />
                                     </div>
                                 ))}
                             </div>
