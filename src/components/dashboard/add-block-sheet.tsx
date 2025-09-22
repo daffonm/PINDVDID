@@ -27,12 +27,15 @@ import {
   MessageSquare,
   ChevronRight,
   Icon,
+  Image as ImageIcon,
+  MousePointerSquare,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 import { collection, getDocs, orderBy, query } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '../ui/skeleton';
+import * as Subclasses from '@/lib/models/subclass';
 
 interface AddBlockSheetProps {
   isOpen: boolean;
@@ -56,14 +59,25 @@ const iconMap: Record<string, React.ReactNode> = {
     Text: <Type className="h-5 w-5" />,
     'View all': <Ellipsis className="h-5 w-5" />,
 };
-  
 
-const suggestedBlocks = [
-  { name: 'Text', icon: <Type className="h-6 w-6" />, type: 'text' },
-  { name: 'Link', icon: <LinkIcon className="h-6 w-6" />, type: 'link' },
-  { name: 'Product', icon: <Tag className="h-6 w-6" />, type: 'product' },
-  { name: 'Form', icon: <MessageSquare className="h-6 w-6" />, type: 'form' },
-];
+const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string }> = {
+    'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text' },
+    'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link' },
+    'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image' },
+    'ButtonBlock': { icon: <MousePointerSquare className="h-6 w-6" />, name: 'Button' },
+};
+  
+const availableBlocks = Object.keys(Subclasses)
+    .filter(key => key.endsWith('Block'))
+    .map(key => {
+        const blockInfo = blockDisplayMap[key];
+        const instance = new (Subclasses as any)[key]({});
+        return {
+            name: blockInfo?.name || key.replace('Block', ''),
+            icon: blockInfo?.icon || <Grid3x3 className="h-6 w-6" />,
+            type: instance.type,
+        };
+});
 
 const socialIntegrations = [
   { name: 'Instagram', description: 'Display your posts and reels', logoUrl: '/instagram-logo.svg' },
@@ -166,7 +180,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetPr
                 {activeTab === 'Suggested' && (
                   <>
                     <div className="grid grid-cols-2 gap-4">
-                      {suggestedBlocks.map((block) => (
+                      {availableBlocks.map((block) => (
                         <div
                           key={block.name}
                           className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
