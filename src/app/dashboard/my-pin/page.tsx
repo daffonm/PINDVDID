@@ -3,7 +3,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, serverTimestamp, query, orderBy, getDoc } from 'firebase/firestore';
+import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, query, orderBy, getDoc, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,7 +20,13 @@ import {
   Bell,
   Eye,
   EyeOff,
+  Trash2,
 } from 'lucide-react';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { PhonePreview } from '@/components/dashboard/phone-preview';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CreatePageDialog } from '@/components/dashboard/create-page-dialog';
@@ -112,12 +118,12 @@ export default function MyPinPage() {
   }, []);
 
   useEffect(() => {
-    if (selectedPage) {
+    if (selectedPage && user) {
       fetchBlocks(selectedPage);
     } else {
         setBlocks([]);
     }
-  }, [selectedPage]);
+  }, [selectedPage, user]);
   
   const handleAddBlock = async (blockType: string) => {
     if (!user || !selectedPage) return;
@@ -145,7 +151,7 @@ export default function MyPinPage() {
         toast({ title: "Error", description: `Failed to add ${blockType} block.`, variant: "destructive" });
     }
   };
-  
+
   const debouncedUpdateBlock = useCallback(
     debounce(async (blockId: string, newContent: string) => {
         if (!user || !selectedPage) return;
@@ -183,6 +189,18 @@ export default function MyPinPage() {
     }
   };
 
+  const handleDeleteBlock = async (blockId: string) => {
+    if (!user || !selectedPage) return;
+    const blockRef = doc(db, `users/${user.uid}/createdPages/${selectedPage}/createdBlocks`, blockId);
+    try {
+        await deleteDoc(blockRef);
+        setBlocks(prevBlocks => prevBlocks.filter(b => b.id !== blockId));
+        toast({ title: "Success", description: `Block deleted.` });
+    } catch (error) {
+        console.error("Error deleting block:", error);
+        toast({ title: "Error", description: "Failed to delete block.", variant: "destructive" });
+    }
+  }
 
   const handlePageCreated = () => {
     if (user) {
@@ -210,8 +228,9 @@ export default function MyPinPage() {
                   My Pin:
                 </p>
                 <Input
-                  defaultValue="https://pindvd.com/daffonm"
+                  defaultValue={`https://pindvd.com/${userData?.username || ''}`}
                   className="bg-transparent border-none focus-visible:ring-0 text-sm"
+                  readOnly
                 />
               </div>
               <Button variant="outline" size="sm">
@@ -271,7 +290,7 @@ export default function MyPinPage() {
           {!loadingBlocks && hasBlocks && (
             <div className="space-y-4">
               <h2 className="font-semibold text-lg">Block List</h2>
-              {blocks.map((block: any, index: number) => (
+              {blocks.map((block: any) => (
                 <Card key={block.id}>
                   <CardContent className="p-3 flex items-center gap-3">
                     <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
@@ -282,9 +301,23 @@ export default function MyPinPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
                         {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
                     </Button>
-                    <Button variant="ghost" size="icon">
-                      <MoreHorizontal className="h-5 w-5" />
-                    </Button>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreHorizontal className="h-5 w-5" />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-40">
+                        <Button
+                          variant="ghost"
+                          className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-50"
+                          onClick={() => handleDeleteBlock(block.id)}
+                        >
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Delete
+                        </Button>
+                      </PopoverContent>
+                    </Popover>
                   </CardContent>
                   {block.type === 'text' && (
                     <div className="px-3 pb-3">
@@ -357,5 +390,3 @@ export default function MyPinPage() {
     </>
   );
 }
-
-    
