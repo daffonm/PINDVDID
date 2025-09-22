@@ -11,6 +11,7 @@ export interface LinkBlockData extends BlockData {
 export class LinkBlock extends Block {
   url: string;
   icon: string;
+  displayName: string;
 
   constructor(data: Partial<LinkBlockData>) {
     super(data);  // Inherit properties from Block class
@@ -18,6 +19,7 @@ export class LinkBlock extends Block {
     this.category = data.category || 'Social Media'; // Explicitly set the category (default to 'Social Media')
     this.extraData.url = data.extraData?.url || '';  // URL for the link
     this.extraData.icon = data.extraData?.icon || ''; // Icon for the link
+    this.displayName = 'LinkBlock';
 
     // Also assign to top-level for easier access if needed, though extraData is the source of truth
     this.url = this.extraData.url;
@@ -37,6 +39,7 @@ export class ImageBlock extends Block {
   imageUrl: string;
   altText: string;
   width: string;
+  displayName: string;
 
   constructor(data: Partial<ImageBlockData>) {
     super(data);  // Inherit properties from Block class
@@ -45,6 +48,7 @@ export class ImageBlock extends Block {
     this.extraData.imageUrl = data.extraData?.imageUrl || '';  // URL of the image
     this.extraData.altText = data.extraData?.altText || 'Image'; // Alt text
     this.extraData.width = data.extraData?.width || '300px';   // Image width
+    this.displayName = 'ImageBlock';
 
     // Also assign to top-level for easier access if needed
     this.imageUrl = this.extraData.imageUrl;
@@ -65,6 +69,7 @@ export class TextBlock extends Block {
   font: string;
   fontSize: string;
   color: string;
+  displayName: string;
 
   constructor(data: Partial<TextBlockData>) {
     super(data);  // Inherit properties from Block class
@@ -73,6 +78,7 @@ export class TextBlock extends Block {
     this.extraData.font = data.extraData?.font || 'Arial';     // Font style
     this.extraData.fontSize = data.extraData?.fontSize || '16px'; // Font size
     this.extraData.color = data.extraData?.color || '#333';    // Text color
+    this.displayName = 'TextBlock';
     
     // Also assign to top-level for easier access if needed
     this.font = this.extraData.font;
@@ -91,6 +97,7 @@ export interface ButtonBlockData extends BlockData {
 export class ButtonBlock extends Block {
   buttonLabel: string;
   actionUrl: string;
+  displayName: string;
 
   constructor(data: Partial<ButtonBlockData>) {
     super(data); // Inherit properties from Block class
@@ -98,6 +105,7 @@ export class ButtonBlock extends Block {
     this.category = data.category || 'General'; // Explicitly set the category (default to 'General')
     this.extraData.buttonLabel = data.extraData?.buttonLabel || 'Click Me'; // Default button text
     this.extraData.actionUrl = data.extraData?.actionUrl || '#'; // Default action (URL or link)
+    this.displayName = 'ButtonBlock';
 
     // Also assign to top-level for easier access if needed
     this.buttonLabel = this.extraData.buttonLabel;
