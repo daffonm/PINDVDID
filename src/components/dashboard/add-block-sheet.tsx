@@ -86,10 +86,10 @@ const availableBlocks = Object.keys(Subclasses)
 });
 
 const socialIntegrations = [
-    { name: 'Instagram', description: 'Display your posts and reels', icon: <Image src="/path/to/instagram-icon.png" alt="" width={24} height={24} /> },
-    { name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: <Image src="/path/to/tiktok-icon.png" alt="" width={24} height={24} /> },
+    { name: 'Instagram', description: 'Display your posts and reels', icon: <ImageIcon src="/path/to/instagram-icon.png" alt="" width={24} height={24} /> },
+    { name: 'TikTok', description: 'Share your TikToks on your Linktree', icon: <ImageIcon src="/path/to/tiktok-icon.png" alt="" width={24} height={24} /> },
     { name: 'YouTube', description: 'Share YouTube videos on your Linktree', icon: <PlaySquare className="h-6 w-6" /> },
-    { name: 'Spotify', description: 'Share your latest or favorite music', icon: <Image src="/path/to/spotify-icon.png" alt="" width={24} height={24} /> },
+    { name: 'Spotify', description: 'Share your latest or favorite music', icon: <ImageIcon src="/path/to/spotify-icon.png" alt="" width={24} height={24} /> },
 ];
 
 export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = [] }: AddBlockSheetProps) {
@@ -282,6 +282,8 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
     </Sheet>
   );
 }
+
+    
 
     
 
