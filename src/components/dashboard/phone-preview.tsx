@@ -74,9 +74,11 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
                           </p>
                         )}
                         {block.type === 'button' && (
-                           <Button className="w-full">
-                            {block.extraData?.buttonLabel || 'Button'}
-                           </Button>
+                           <a href={block.extraData?.actionUrl || '#'} target="_blank" rel="noopener noreferrer">
+                             <Button className="w-full">
+                              {block.extraData?.buttonLabel || 'Button'}
+                             </Button>
+                           </a>
                         )}
                         {/* Other block types will be rendered here */}
                       </div>

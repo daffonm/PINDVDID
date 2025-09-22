@@ -138,7 +138,7 @@ export default function MyPinPage() {
             isActive: true,
             type: blockType,
             content: '',
-            extraData: { buttonLabel: "My Button" },
+            extraData: { buttonLabel: "My Button", actionUrl: "#" },
             category: 'Basic'
         }
     } else {
@@ -360,12 +360,18 @@ export default function MyPinPage() {
                     </div>
                   )}
                   {block.type === 'button' && (
-                    <div className="px-3 pb-3">
+                    <div className="px-3 pb-3 space-y-2">
                       <Input
                         placeholder="Enter button text..."
                         className="bg-muted/50"
                         value={block.extraData?.buttonLabel || ''}
                         onChange={(e) => handleBlockExtraDataChange(block.id, 'buttonLabel', e.target.value)}
+                      />
+                      <Input
+                        placeholder="Enter URL (e.g. https://example.com)"
+                        className="bg-muted/50"
+                        value={block.extraData?.actionUrl || ''}
+                        onChange={(e) => handleBlockExtraDataChange(block.id, 'actionUrl', e.target.value)}
                       />
                     </div>
                   )}
