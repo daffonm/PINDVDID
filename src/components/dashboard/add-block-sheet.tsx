@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   Sheet,
@@ -26,25 +26,36 @@ import {
   Tag,
   MessageSquare,
   ChevronRight,
+  Icon,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
+import { collection, getDocs, orderBy, query } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { Skeleton } from '../ui/skeleton';
 
 interface AddBlockSheetProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 }
 
-const menuItems = [
-  { name: 'Suggested', icon: <Lightbulb className="h-5 w-5" /> },
-  { name: 'Commerce', icon: <Store className="h-5 w-5" /> },
-  { name: 'Social', icon: <Heart className="h-5 w-5" /> },
-  { name: 'Media', icon: <PlaySquare className="h-5 w-5" /> },
-  { name: 'Contact', icon: <User className="h-5 w-5" /> },
-  { name: 'Events', icon: <Calendar className="h-5 w-5" /> },
-  { name: 'Text', icon: <Type className="h-5 w-5" /> },
-  { name: 'View all', icon: <Ellipsis className="h-5 w-5" /> },
-];
+interface BlockCategory {
+    id: string;
+    name: string;
+    icon: React.ReactNode;
+}
+
+const iconMap: Record<string, React.ReactNode> = {
+    Suggested: <Lightbulb className="h-5 w-5" />,
+    Commerce: <Store className="h-5 w-5" />,
+    Social: <Heart className="h-5 w-5" />,
+    Media: <PlaySquare className="h-5 w-5" />,
+    Contact: <User className="h-5 w-5" />,
+    Events: <Calendar className="h-5 w-5" />,
+    Text: <Type className="h-5 w-5" />,
+    'View all': <Ellipsis className="h-5 w-5" />,
+};
+  
 
 const suggestedBlocks = [
   { name: 'Collection', icon: <Grid3x3 className="h-6 w-6" /> },
@@ -62,6 +73,44 @@ const socialIntegrations = [
 
 export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
   const [activeTab, setActiveTab] = useState('Suggested');
+  const [categories, setCategories] = useState<BlockCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+        try {
+            const categoriesCollection = collection(db, 'classes', 'BC001', 'categories');
+            const q = query(categoriesCollection, orderBy('__name__'));
+            const categoriesSnapshot = await getDocs(q);
+            const categoriesList = categoriesSnapshot.docs.map(doc => ({
+                id: doc.id,
+                name: doc.data().name as string,
+                icon: iconMap[doc.data().name as string] || <Grid3x3 className="h-5 w-5" />,
+            }));
+
+            // Sort to ensure "001" is at the top
+            categoriesList.sort((a, b) => {
+                if (a.id === '001') return -1;
+                if (b.id === '001') return 1;
+                return a.id.localeCompare(b.id);
+            });
+            
+            setCategories(categoriesList);
+
+            if (categoriesList.length > 0) {
+                setActiveTab(categoriesList[0].name);
+            }
+        } catch (error) {
+            console.error("Error fetching block categories: ", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (isOpen) {
+        fetchCategories();
+    }
+  }, [isOpen]);
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -81,20 +130,31 @@ export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
           <aside className="w-1/3 border-r pr-2">
             <ScrollArea className="h-full">
               <nav className="p-4 space-y-1">
-                {menuItems.map((item) => (
-                  <Button
-                    key={item.name}
-                    variant="ghost"
-                    className={cn(
-                      "w-full justify-start text-base",
-                      activeTab === item.name && "bg-muted font-semibold"
-                    )}
-                    onClick={() => setActiveTab(item.name)}
-                  >
-                    {item.icon}
-                    <span className="ml-3">{item.name}</span>
-                  </Button>
-                ))}
+                {loading ? (
+                    <div className="space-y-2">
+                        {[...Array(8)].map((_, i) => (
+                           <div key={i} className="flex items-center space-x-3 p-2">
+                                <Skeleton className="h-5 w-5 rounded" />
+                                <Skeleton className="h-4 w-24" />
+                           </div>
+                        ))}
+                    </div>
+                ) : (
+                    categories.map((item) => (
+                    <Button
+                        key={item.id}
+                        variant="ghost"
+                        className={cn(
+                        "w-full justify-start text-base",
+                        activeTab === item.name && "bg-muted font-semibold"
+                        )}
+                        onClick={() => setActiveTab(item.name)}
+                    >
+                        {item.icon}
+                        <span className="ml-3">{item.name}</span>
+                    </Button>
+                    ))
+                )}
               </nav>
             </ScrollArea>
           </aside>
@@ -148,3 +208,5 @@ export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
     </Sheet>
   );
 }
+
+    
