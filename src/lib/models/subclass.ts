@@ -52,3 +52,31 @@ export class ImageBlock extends Block {
     this.width = this.extraData.width;
   }
 }
+
+export interface TextBlockData extends BlockData {
+  extraData?: {
+    font?: string;
+    fontSize?: string;
+    color?: string;
+  };
+}
+
+export class TextBlock extends Block {
+  font: string;
+  fontSize: string;
+  color: string;
+
+  constructor(data: Partial<TextBlockData>) {
+    super(data);  // Inherit properties from Block class
+    this.type = 'text';  // Explicitly set the type to "text"
+    this.category = data.category || 'General'; // Explicitly set the category (default to 'General')
+    this.extraData.font = data.extraData?.font || 'Arial';     // Font style
+    this.extraData.fontSize = data.extraData?.fontSize || '16px'; // Font size
+    this.extraData.color = data.extraData?.color || '#333';    // Text color
+    
+    // Also assign to top-level for easier access if needed
+    this.font = this.extraData.font;
+    this.fontSize = this.extraData.fontSize;
+    this.color = this.extraData.color;
+  }
+}
