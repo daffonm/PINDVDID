@@ -18,6 +18,8 @@ import {
   Type,
   Wand2,
   Bell,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { PhonePreview } from '@/components/dashboard/phone-preview';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -159,6 +161,21 @@ export default function MyPinPage() {
       );
       debouncedUpdateBlock(blockId, newContent);
   };
+  
+  const handleToggleBlockVisibility = async (blockId: string, currentStatus: boolean) => {
+    if (!user || !selectedPage) return;
+    const blockRef = doc(db, `users/${user.uid}/createdPages/${selectedPage}/createdBlocks`, blockId);
+    try {
+        await updateDoc(blockRef, { isActive: !currentStatus });
+        setBlocks(prevBlocks => 
+            prevBlocks.map(b => b.id === blockId ? { ...b, isActive: !currentStatus } : b)
+        );
+        toast({ title: "Success", description: `Block visibility updated.` });
+    } catch (error) {
+        console.error("Error updating block visibility:", error);
+        toast({ title: "Error", description: "Failed to update visibility.", variant: "destructive" });
+    }
+  };
 
 
   const handlePageCreated = () => {
@@ -256,6 +273,9 @@ export default function MyPinPage() {
                       <Type className="h-5 w-5 text-primary" />
                     </div>
                     <p className="flex-grow font-semibold">{block.type.toUpperCase()}</p>
+                    <Button variant="ghost" size="icon" onClick={() => handleToggleBlockVisibility(block.id, block.isActive)}>
+                        {block.isActive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}
+                    </Button>
                     <Button variant="ghost" size="icon">
                       <MoreHorizontal className="h-5 w-5" />
                     </Button>
@@ -332,4 +352,5 @@ export default function MyPinPage() {
   );
 }
 
+    
     
