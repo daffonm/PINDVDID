@@ -33,7 +33,7 @@ export class LinkBlock extends Block {
     };
   }
 
-  toObject(): BlockData {
+  toObject(): object {
     return super.toObject();
   }
 }
@@ -64,7 +64,7 @@ export class ImageBlock extends Block {
     this.extraData.width = this.width;
   }
 
-  toObject(): BlockData {
+  toObject(): object {
     return super.toObject();
   }
 }
@@ -92,7 +92,7 @@ export class TextBlock extends Block {
     this.font = data.extraData?.font || 'Arial';
     this.fontSize = data.extraData?.fontSize || '16px';
     this.color = data.extraData?.color || '#333';
-    this.textAlign = data.extraData?.textAlign || 'right';
+    this.textAlign = data.extraData?.textAlign || 'left';
     this.extraData.font = this.font;
     this.extraData.fontSize = this.fontSize;
     this.extraData.color = this.color;
@@ -106,7 +106,7 @@ export class TextBlock extends Block {
     };
   }
   
-  toObject(): BlockData {
+  toObject(): object {
     return super.toObject();
   }
 }
@@ -149,7 +149,7 @@ export class HeadingBlock extends Block {
     };
   }
   
-  toObject(): BlockData {
+  toObject(): object {
     return super.toObject();
   }
 }
@@ -191,7 +191,8 @@ export class ButtonBlock extends Block {
     };
   }
   
-  toObject(): BlockData {
+  toObject(): object {
     return super.toObject();
   }
 }
+
