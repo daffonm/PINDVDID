@@ -72,7 +72,7 @@ const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, des
 };
   
 const availableBlocks = Object.keys(Subclasses)
-    .filter(key => key.endsWith('Block'))
+    .filter(key => key.endsWith('Block') && blockDisplayMap[key])
     .map(key => {
         const blockInfo = blockDisplayMap[key];
         const instance = new (Subclasses as any)[key]({});
@@ -261,3 +261,5 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
     </Sheet>
   );
 }
+
+    
