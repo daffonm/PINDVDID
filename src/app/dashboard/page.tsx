@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   Card,
@@ -30,7 +30,11 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
+import { auth, db } from '@/lib/firebase';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const chartData = [
   { date: '31 Aug', views: 0, clicks: 0 },
@@ -58,7 +62,31 @@ const chartData = [
 ];
 
 export default function DashboardPage() {
+  const [user, setUser] = useState<User | null>(null);
+  const [userData, setUserData] = useState<{ name: string; username: string } | null>(null);
+  const [loading, setLoading] = useState(true);
   const userImage = PlaceHolderImages.find((img) => img.id === 'creator-daffon');
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      setUser(currentUser);
+      if (currentUser) {
+        try {
+          const userDocRef = doc(db, 'users', currentUser.uid);
+          const userDoc = await getDoc(userDocRef);
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            setUserData({ name: data.name, username: data.username });
+          }
+        } catch (error) {
+          console.error("Error fetching user data: ", error);
+        }
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -88,12 +116,26 @@ export default function DashboardPage() {
                   data-ai-hint={userImage.imageHint}
                 />
               )}
-              <div>
-                <p className="font-semibold">Daffon</p>
-                <p className="text-sm text-muted-foreground">
-                  https://pindvd.com/daffonm
-                </p>
-              </div>
+              {loading ? (
+                <div className="space-y-2">
+                  <Skeleton className="h-6 w-24" />
+                  <Skeleton className="h-4 w-48" />
+                </div>
+              ) : userData ? (
+                 <div>
+                  <p className="font-semibold">{userData.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    https://pindvd.com/{userData.username}
+                  </p>
+                </div>
+              ) : (
+                <div>
+                    <p className="font-semibold">User</p>
+                    <p className="text-sm text-muted-foreground">
+                      https://pindvd.com/user
+                    </p>
+                </div>
+              )}
               <Button variant="outline" size="sm" className="ml-auto">
                 <Share className="h-4 w-4 mr-2" /> Share
               </Button>
@@ -205,3 +247,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

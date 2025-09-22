@@ -48,10 +48,14 @@ export function Header() {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
       if (currentUser) {
-        const userDocRef = doc(db, 'users', currentUser.uid);
-        const userDoc = await getDoc(userDocRef);
-        if (userDoc.exists()) {
-          setUsername(userDoc.data().username);
+        try {
+          const userDocRef = doc(db, 'users', currentUser.uid);
+          const userDoc = await getDoc(userDocRef);
+          if (userDoc.exists()) {
+            setUsername(userDoc.data().username);
+          }
+        } catch (error) {
+            console.error("Error fetching user data for header: ", error);
         }
       } else {
         setUsername('');
@@ -130,3 +134,5 @@ export function Header() {
     </header>
   );
 }
+
+    
