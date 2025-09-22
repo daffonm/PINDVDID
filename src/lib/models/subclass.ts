@@ -14,7 +14,7 @@ export class LinkBlock extends Block {
   displayName: string;
 
   constructor(data: Partial<LinkBlockData>) {
-    super({ ...data, category: 'Social' });
+    super({ ...data, category: 'basic' });
     this.type = 'link';
     this.displayName = 'LinkBlock';
     this.url = data.extraData?.url || '';
@@ -39,7 +39,7 @@ export class ImageBlock extends Block {
   displayName: string;
 
   constructor(data: Partial<ImageBlockData>) {
-    super({ ...data, category: 'Media' });
+    super({ ...data, category: 'basic' });
     this.type = 'image';
     this.displayName = 'ImageBlock';
     this.imageUrl = data.extraData?.imageUrl || '';
@@ -66,7 +66,7 @@ export class TextBlock extends Block {
   displayName: string;
 
   constructor(data: Partial<TextBlockData>) {
-    super({ ...data, category: 'Text' });
+    super({ ...data, category: 'basic' });
     this.type = 'text';
     this.displayName = 'TextBlock';
     this.font = data.extraData?.font || 'Arial';
@@ -91,7 +91,7 @@ export class ButtonBlock extends Block {
   displayName: string;
 
   constructor(data: Partial<ButtonBlockData>) {
-    super({ ...data, category: 'Commerce' });
+    super({ ...data, category: 'basic' });
     this.type = 'button';
     this.displayName = 'ButtonBlock';
     this.buttonLabel = data.extraData?.buttonLabel || 'Click Me';
