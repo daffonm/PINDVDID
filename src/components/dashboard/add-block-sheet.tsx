@@ -37,6 +37,7 @@ import { Skeleton } from '../ui/skeleton';
 interface AddBlockSheetProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  onAddBlock: (blockType: string) => void;
 }
 
 interface BlockCategory {
@@ -58,10 +59,10 @@ const iconMap: Record<string, React.ReactNode> = {
   
 
 const suggestedBlocks = [
-  { name: 'Text', icon: <Type className="h-6 w-6" /> },
-  { name: 'Link', icon: <LinkIcon className="h-6 w-6" /> },
-  { name: 'Product', icon: <Tag className="h-6 w-6" /> },
-  { name: 'Form', icon: <MessageSquare className="h-6 w-6" /> },
+  { name: 'Text', icon: <Type className="h-6 w-6" />, type: 'text' },
+  { name: 'Link', icon: <LinkIcon className="h-6 w-6" />, type: 'link' },
+  { name: 'Product', icon: <Tag className="h-6 w-6" />, type: 'product' },
+  { name: 'Form', icon: <MessageSquare className="h-6 w-6" />, type: 'form' },
 ];
 
 const socialIntegrations = [
@@ -71,7 +72,7 @@ const socialIntegrations = [
   { name: 'Spotify', description: 'Share your latest or favorite music', logoUrl: '/spotify-logo.svg' },
 ];
 
-export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
+export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetProps) {
   const [activeTab, setActiveTab] = useState('Suggested');
   const [categories, setCategories] = useState<BlockCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -169,6 +170,7 @@ export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
                         <div
                           key={block.name}
                           className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
+                          onClick={() => onAddBlock(block.type)}
                         >
                           <div className="text-primary">{block.icon}</div>
                           <p className="mt-2 font-semibold">{block.name}</p>
@@ -208,4 +210,3 @@ export function AddBlockSheet({ isOpen, setIsOpen }: AddBlockSheetProps) {
     </Sheet>
   );
 }
-

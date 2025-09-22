@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { collection, getDocs, type DocumentData } from 'firebase/firestore';
+import { collection, getDocs, type DocumentData, doc, updateDoc, arrayUnion } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -62,6 +62,32 @@ export default function MyPinPage() {
     });
     return () => unsubscribe();
   }, []);
+  
+  const handleAddBlock = async (blockType: string) => {
+    if (!user || !selectedPage) return;
+
+    const newBlock = { type: blockType, content: '' };
+
+    try {
+      const pageRef = doc(db, `users/${user.uid}/createdPages`, selectedPage);
+      await updateDoc(pageRef, {
+        blocks: arrayUnion(newBlock)
+      });
+      
+      setPages(prevPages => 
+        prevPages.map(p => 
+          p.id === selectedPage 
+            ? { ...p, blocks: [...(p.blocks || []), newBlock] } 
+            : p
+        )
+      );
+
+      setAddBlockSheetOpen(false);
+
+    } catch (error) {
+        console.error("Error adding block: ", error);
+    }
+  };
 
   const handlePageCreated = () => {
     if (user) {
@@ -141,7 +167,7 @@ export default function MyPinPage() {
             </div>
           </div>
           
-          {pages.length > 0 && hasBlocks && (
+          {hasBlocks && (
             <div className="space-y-4">
               <h2 className="font-semibold text-lg">Block List</h2>
               {currentPage.blocks.map((block: any, index: number) => (
@@ -222,7 +248,7 @@ export default function MyPinPage() {
           onPageCreated={handlePageCreated}
         />
       )}
-      <AddBlockSheet isOpen={isAddBlockSheetOpen} setIsOpen={setAddBlockSheetOpen} />
+      <AddBlockSheet isOpen={isAddBlockSheetOpen} setIsOpen={setAddBlockSheetOpen} onAddBlock={handleAddBlock} />
     </>
   );
 }
