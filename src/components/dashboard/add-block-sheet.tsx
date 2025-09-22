@@ -199,7 +199,7 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {mostUsedBlockDetails.map((block) => (
                                 <div
-                                    key={`most-used-${block.name}`}
+                                    key={`most-used-${block.type}`}
                                     className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                     onClick={() => onAddBlock(block.type)}
                                 >
@@ -215,34 +215,55 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                         </div>
                     </div>
                  )}
-
-                 {(activeTab === 'Basic' || activeTab === 'Suggested') && (
-                    <div>
-                        {activeTab === 'Suggested' && <h3 className="text-lg font-semibold my-4">Suggested</h3>}
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {blocksForTab.map((block) => (
-                                <div
-                                    key={block.name}
-                                    className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
-                                    onClick={() => onAddBlock(block.type)}
-                                >
-                                    <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
-                                        {block.icon}
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold">{block.name}</p>
-                                        <p className="text-sm text-muted-foreground">{block.description}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                 )}
-
 
                 {activeTab === 'Suggested' && (
                   <div>
-                    <h3 className="text-lg font-semibold mb-4">Social Integrations</h3>
+                    <h3 className="text-lg font-semibold my-4">Suggested</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {availableBlocks.filter(b => b.category === 'Basic').map((block) => (
+                            <div
+                                key={`suggested-${block.type}`}
+                                className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                onClick={() => onAddBlock(block.type)}
+                            >
+                                <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                    {block.icon}
+                                </div>
+                                <div>
+                                    <p className="font-semibold">{block.name}</p>
+                                    <p className="text-sm text-muted-foreground">{block.description}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                  </div>
+                )}
+                
+                {activeTab !== 'Suggested' && (
+                    <div>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {blocksForTab.map((block) => (
+                                <div
+                                    key={block.type}
+                                    className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                    onClick={() => onAddBlock(block.type)}
+                                >
+                                    <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                        {block.icon}
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold">{block.name}</p>
+                                        <p className="text-sm text-muted-foreground">{block.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                 )}
+
+                {activeTab === 'Suggested' && (
+                  <div>
+                    <h3 className="text-lg font-semibold mb-4 mt-8">Social Integrations</h3>
                     <div className="space-y-2">
                       {socialIntegrations.map((item) => (
                          <div key={item.name} className="flex items-center p-3 hover:bg-muted rounded-lg cursor-pointer">
