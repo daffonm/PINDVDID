@@ -64,12 +64,12 @@ const iconMap: Record<string, React.ReactNode> = {
     'View all': <Ellipsis className="h-5 w-5" />,
 };
 
-const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string }> = {
-    'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text' },
-    'HeadingBlock': { icon: <Heading className="h-6 w-6" />, name: 'Heading' },
-    'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link' },
-    'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image' },
-    'ButtonBlock': { icon: <MousePointerClick className="h-6 w-6" />, name: 'Button' },
+const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, description: string }> = {
+    'TextBlock': { icon: <Type className="h-6 w-6" />, name: 'Text', description: 'Add headlines and descriptions' },
+    'HeadingBlock': { icon: <Heading className="h-6 w-6" />, name: 'Heading', description: 'Add a section heading' },
+    'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link', description: 'Add a link shortcut' },
+    'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image', description: 'Add images' },
+    'ButtonBlock': { icon: <MousePointerClick className="h-6 w-6" />, name: 'Button', description: 'Add a call-to-action button' },
 };
   
 const availableBlocks = Object.keys(Subclasses)
@@ -82,6 +82,7 @@ const availableBlocks = Object.keys(Subclasses)
             icon: blockInfo?.icon || <Grid3x3 className="h-6 w-6" />,
             type: instance.type,
             category: instance.category,
+            description: blockInfo?.description || 'A standard block',
         };
 });
 
@@ -196,39 +197,53 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock, mostUsedBlocks = 
                  {showMostUsed && (
                     <div>
                         <h3 className="text-lg font-semibold mb-4">Most Used</h3>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {mostUsedBlockDetails.map((block) => (
                                 <div
-                                    key={block.name}
-                                    className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
+                                    key={`most-used-${block.name}`}
+                                    className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
                                     onClick={() => onAddBlock(block.type)}
                                 >
-                                    <div className="text-primary">{block.icon}</div>
-                                    <p className="mt-2 font-semibold">{block.name}</p>
+                                    <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                        {block.icon}
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold">{block.name}</p>
+                                        <p className="text-sm text-muted-foreground">{block.description}</p>
+                                    </div>
                                 </div>
                             ))}
                         </div>
                     </div>
                  )}
 
-                 {activeTab === 'Basic' && (
-                    <div className="grid grid-cols-2 gap-4">
-                        {blocksForTab.map((block) => (
-                            <div
-                            key={block.name}
-                            className="flex flex-col items-center justify-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer"
-                            onClick={() => onAddBlock(block.type)}
-                            >
-                            <div className="text-primary">{block.icon}</div>
-                            <p className="mt-2 font-semibold">{block.name}</p>
-                            </div>
-                        ))}
+                 {(activeTab === 'Basic' || activeTab === 'Suggested') && (
+                    <div>
+                        {activeTab === 'Suggested' && <h3 className="text-lg font-semibold my-4">Suggested</h3>}
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {blocksForTab.map((block) => (
+                                <div
+                                    key={block.name}
+                                    className="flex items-center p-4 bg-muted/50 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                                    onClick={() => onAddBlock(block.type)}
+                                >
+                                    <div className="p-2 bg-green-200/50 rounded-lg text-green-600 mr-4">
+                                        {block.icon}
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold">{block.name}</p>
+                                        <p className="text-sm text-muted-foreground">{block.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                  )}
 
+
                 {activeTab === 'Suggested' && (
                   <div>
-                    <h3 className="text-lg font-semibold mb-4">Suggested</h3>
+                    <h3 className="text-lg font-semibold mb-4">Social Integrations</h3>
                     <div className="space-y-2">
                       {socialIntegrations.map((item) => (
                          <div key={item.name} className="flex items-center p-3 hover:bg-muted rounded-lg cursor-pointer">
