@@ -186,6 +186,9 @@ export function AddBlockSheet({ isOpen, setIsOpen, onAddBlock }: AddBlockSheetPr
           <main className="w-2/3">
             <ScrollArea className="h-full">
               <div className="p-6 space-y-8">
+                 {activeTab === 'Suggested' && (
+                    <h3 className="text-lg font-semibold">Most Used</h3>
+                 )}
                 <div className="grid grid-cols-2 gap-4">
                   {blocksForTab.map((block) => (
                     <div
