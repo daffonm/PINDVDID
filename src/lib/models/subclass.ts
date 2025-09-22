@@ -147,3 +147,27 @@ export class SocialConnectBlock extends Block {
     return super.toObject();
   }
 }
+
+export interface VideoBlockData extends BlockData {
+    extraData?: {
+      videoUrl?: string;
+    };
+}
+  
+export class VideoBlock extends Block {
+    videoUrl: string;
+    displayName: string;
+
+    constructor(data: Partial<VideoBlockData>) {
+        super({ ...data, category: 'Basic' });
+        this.type = 'video';
+        this.displayName = 'VideoBlock';
+        this.videoUrl = data.extraData?.videoUrl || '';
+        this.content = data.content || 'My Video';
+        this.extraData.videoUrl = this.videoUrl;
+    }
+
+    toObject(): object {
+        return super.toObject();
+    }
+}

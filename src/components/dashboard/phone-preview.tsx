@@ -17,6 +17,26 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
   const renderBlock = (block: DocumentData) => {
     const style = block.style || {};
 
+    const getYouTubeEmbedUrl = (url: string) => {
+        if (!url) return null;
+        let videoId;
+        try {
+            const urlObj = new URL(url);
+            if (urlObj.hostname === 'youtu.be') {
+                videoId = urlObj.pathname.slice(1);
+            } else if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtube.com') {
+                videoId = urlObj.searchParams.get('v');
+            }
+        } catch (e) {
+            // Invalid URL, try regex
+            const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.match(regex);
+            if (match) videoId = match[1];
+        }
+
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+    };
+
     switch (block.type) {
       case 'text':
         return (
@@ -36,6 +56,25 @@ export function PhonePreview({ username = 'user', blocks = [], loading = false }
             {`Follow on ${block.extraData?.platform || 'Social Media'}`}
           </a>
         )
+      case 'video': {
+        const embedUrl = getYouTubeEmbedUrl(block.extraData?.videoUrl);
+        return embedUrl ? (
+            <div className="w-full aspect-video">
+                <p className="font-semibold mb-2">{block.content}</p>
+                <iframe
+                    width="100%"
+                    height="100%"
+                    src={embedUrl}
+                    title={block.content || "YouTube video player"}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                ></iframe>
+            </div>
+        ) : (
+            <p className="text-sm text-red-500">Invalid YouTube URL</p>
+        );
+      }
       default:
         return null;
     }

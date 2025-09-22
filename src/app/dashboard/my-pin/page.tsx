@@ -24,6 +24,7 @@ import {
   Trash2,
   Link as LinkIcon,
   Heart,
+  PlaySquare,
 } from 'lucide-react';
 import {
   Popover,
@@ -138,6 +139,7 @@ export default function MyPinPage() {
         'link': Subclasses.LinkBlock,
         'image': Subclasses.ImageBlock,
         'socialConnect': Subclasses.SocialConnectBlock,
+        'video': Subclasses.VideoBlock,
     };
 
     const BlockClass = blockClasses[blockType];
@@ -236,6 +238,7 @@ export default function MyPinPage() {
         case 'text': return <Type className="h-5 w-5 text-primary" />;
         case 'link': return <LinkIcon className="h-5 w-5 text-primary" />;
         case 'socialConnect': return <Heart className="h-5 w-5 text-primary" />;
+        case 'video': return <PlaySquare className="h-5 w-5 text-primary" />;
         default: return <Type className="h-5 w-5 text-primary" />;
     }
   }
@@ -405,6 +408,22 @@ export default function MyPinPage() {
                         className="bg-muted/50"
                         value={block.extraData?.url || ''}
                         onChange={(e) => handleBlockExtraDataChange(block.id, 'url', e.target.value)}
+                      />
+                    </div>
+                  )}
+                  {block.type === 'video' && (
+                    <div className="px-3 pb-3 space-y-2">
+                      <Input
+                        placeholder="Enter Video Title..."
+                        className="bg-muted/50"
+                        value={block.content || ''}
+                        onChange={(e) => handleBlockContentChange(block.id, e.target.value)}
+                      />
+                      <Input
+                        placeholder="Enter video URL (e.g., YouTube)"
+                        className="bg-muted/50"
+                        value={block.extraData?.videoUrl || ''}
+                        onChange={(e) => handleBlockExtraDataChange(block.id, 'videoUrl', e.target.value)}
                       />
                     </div>
                   )}

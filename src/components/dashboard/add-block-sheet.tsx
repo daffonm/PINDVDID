@@ -71,6 +71,7 @@ const blockDisplayMap: Record<string, { icon: React.ReactNode, name: string, des
     'LinkBlock': { icon: <LinkIcon className="h-6 w-6" />, name: 'Link', description: 'Add a link shortcut' },
     'ImageBlock': { icon: <ImageIcon className="h-6 w-6" />, name: 'Image', description: 'Add images' },
     'SocialConnectBlock': { icon: <Heart className="h-6 w-6" />, name: 'Social Connect', description: 'Link to your social profiles' },
+    'VideoBlock': { icon: <PlaySquare className="h-6 w-6" />, name: 'Video', description: 'Embed a video' },
 };
   
 const availableBlocks = Object.keys(Subclasses)
