@@ -1,40 +1,17 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
 import { Search } from 'lucide-react';
-import { auth, db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { DocumentData } from 'firebase/firestore';
 
-export function PhonePreview() {
-  const [username, setUsername] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+interface PhonePreviewProps {
+    username?: string | null;
+    blocks?: DocumentData[];
+    loading?: boolean;
+}
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        try {
-          const userDocRef = doc(db, 'users', currentUser.uid);
-          const userDoc = await getDoc(userDocRef);
-          if (userDoc.exists()) {
-            setUsername(userDoc.data().username);
-          } else {
-            setUsername('user');
-          }
-        } catch (error) {
-          console.error('Error fetching user data for preview: ', error);
-          setUsername('user');
-        }
-      } else {
-        setUsername('user');
-      }
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
+export function PhonePreview({ username = 'user', blocks = [], loading = false }: PhonePreviewProps) {
 
   return (
     <div className="lg:sticky top-6">
@@ -58,7 +35,7 @@ export function PhonePreview() {
               </div>
 
               {/* Screen Content */}
-              <div className="pt-24 p-4 space-y-4 bg-white min-h-full">
+              <div className="pt-24 p-4 space-y-4 bg-white min-h-full overflow-y-auto">
                 <div className="flex flex-col items-center text-center space-y-3 pt-8">
                   <div className="w-16 h-16 flex items-center justify-center">
                     <svg
@@ -78,10 +55,28 @@ export function PhonePreview() {
                       @{username}
                     </p>
                   )}
-                  <p className="text-sm text-center text-gray-400 self-start">
-                    jhhh
-                  </p>
                 </div>
+                
+                <div className="space-y-3">
+                  {loading ? (
+                    <>
+                      <Skeleton className="h-10 w-full" />
+                      <Skeleton className="h-20 w-full" />
+                    </>
+                  ) : (
+                    blocks.filter(block => block.isActive).map(block => (
+                      <div key={block.id}>
+                        {block.type === 'text' && (
+                          <p className="text-sm text-center text-gray-600">
+                            {block.content}
+                          </p>
+                        )}
+                        {/* Other block types will be rendered here */}
+                      </div>
+                    ))
+                  )}
+                </div>
+
               </div>
             </div>
           </div>
@@ -90,3 +85,5 @@ export function PhonePreview() {
     </div>
   );
 }
+
+    

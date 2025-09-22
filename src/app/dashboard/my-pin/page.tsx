@@ -3,7 +3,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, serverTimestamp, query, orderBy, where } from 'firebase/firestore';
+import { collection, getDocs, type DocumentData, doc, updateDoc, addDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -41,6 +41,7 @@ const debounce = <F extends (...args: any[]) => any>(func: F, delay: number) => 
 
 export default function MyPinPage() {
   const [user, setUser] = useState<User | null>(null);
+  const [userData, setUserData] = useState<{ username: string } | null>(null);
   const [pages, setPages] = useState<DocumentData[]>([]);
   const [blocks, setBlocks] = useState<DocumentData[]>([]);
   const [selectedPage, setSelectedPage] = useState<string | null>(null);
@@ -53,6 +54,11 @@ export default function MyPinPage() {
   const fetchPages = async (currentUser: User) => {
     setLoading(true);
     try {
+      const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+      if (userDoc.exists()) {
+        setUserData(userDoc.data() as { username: string });
+      }
+
       const pagesCollection = collection(db, `users/${currentUser.uid}/createdPages`);
       const pagesSnapshot = await getDocs(pagesCollection);
       const pagesList = pagesSnapshot.docs.map((doc) => ({
@@ -99,6 +105,7 @@ export default function MyPinPage() {
         setPages([]);
         setBlocks([]);
         setSelectedPage(null);
+        setUserData(null);
       }
     });
     return () => unsubscribe();
@@ -110,14 +117,13 @@ export default function MyPinPage() {
     } else {
         setBlocks([]);
     }
-  }, [selectedPage, user]);
+  }, [selectedPage]);
   
   const handleAddBlock = async (blockType: string) => {
     if (!user || !selectedPage) return;
     setAddBlockSheetOpen(false);
 
-    const newBlockData: Omit<Block, 'blockID'> = {
-        userID: user.uid,
+    const newBlockData: Omit<Block, 'blockID' | 'userID'> & { userID?: string } = {
         order: blocks.length,
         isActive: true,
         type: blockType,
@@ -129,9 +135,9 @@ export default function MyPinPage() {
     try {
       const pageRef = doc(db, `users/${user.uid}/createdPages`, selectedPage);
       const blocksCollectionRef = collection(pageRef, 'createdBlocks');
-      const docRef = await addDoc(blocksCollectionRef, newBlockData);
+      const docRef = await addDoc(blocksCollectionRef, { ...newBlockData, userID: user.uid });
       
-      setBlocks(prevBlocks => [...prevBlocks, { id: docRef.id, ...newBlockData }]);
+      setBlocks(prevBlocks => [...prevBlocks, { id: docRef.id, ...newBlockData, userID: user.uid }]);
       toast({ title: "Success", description: `${blockType.charAt(0).toUpperCase() + blockType.slice(1)} block added.` });
 
     } catch (error) {
@@ -305,7 +311,7 @@ export default function MyPinPage() {
         </div>
 
         <div>
-          <PhonePreview />
+          <PhonePreview username={userData?.username} blocks={blocks} loading={loading || loadingBlocks} />
           <div className="mt-8 flex justify-center items-center gap-4 text-sm text-muted-foreground">
             <a href="#" className="hover:underline">
               Terms & Conditions
@@ -352,5 +358,4 @@ export default function MyPinPage() {
   );
 }
 
-    
     

@@ -406,7 +406,8 @@ export default function AppearancePage() {
                   className="h-12 w-full"
                   style={{
                     backgroundImage:
-                      "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMzAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCA1MEwzMDAgNTBMMzAwIDIuNDE2MjdMMjcyLjI1IDguODMwMTJMMjU2LjUgMS42NTY4NUwyNDAuNzUgOC44MzAxMkwyMjUgMS42NTY4NUwyMDkuMjUgOC44MzAxMkwxOTMuNSAxLjY1Njg1TDE3Mi4jc1IDguODMwMTJMMTYyIDEuNjU2ODVMMTQ2LjI1IDguODMwMTJMMTMwLjUgMS42NTY4NUwyMTQgeDUgOC44MzAxMkw5OSAxLjY1Njg1TDgzLjI1IDguODMwMTJMNjQuMjUgMTQuMTQ1TDY3LjUgOC44MzAxMkwyMi41IDEuNjU2ODVMMCAyLjQxNjI3VjUwWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==')",
+                      "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMzAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCA1MEwzMDAgNTBMMzAwIDIuNDE2MjdMMjcyLjI1IDguODMwMTJMMjU2LjUgMS42NTY4NUwyNDAuNzUgOC44MzAxMkwyMjUgMS42NTY4NUwyMDkuMjUgOC4
+4MzAxMkwxOTMuNSAxLjY1Njg1TDE3Mi43NSIDguODMwMTJMMTYyIDEuNjU2ODVMMTQ2LjI1IDguODMwMTJMMTMwLjUgMS42NTY4NUwyMTQgeDUgOC44MzAxMkw5OSAxLjY1Njg1TDgzLjI1IDguODMwMTJMNjQuMjUgMTQuMTQ1TDY3LjUgOC44MzAxMkwyMi41IDEuNjU2ODVMMCAyLjQxNjI3VjUwWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg==')",
                   }}
                 ></div>
               </div>
@@ -502,3 +503,5 @@ export default function AppearancePage() {
     </div>
   );
 }
+
+    
